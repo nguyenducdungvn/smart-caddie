@@ -26,3 +26,13 @@ Khóa Claude API **chỉ** nằm ở Worker này, không bao giờ nằm trên �
 5. Người đổi điện thoại (máy mới bị chặn “quá nhiều máy”): mở `/reset?admin=<ADMIN_CODE>&who=<tên>` để xoá danh sách máy cũ.
 6. Lộ mã: đổi mã của người đó trong `ACCESS_CODES` → Deploy. Lộ khóa Claude API: xoá khóa trên Claude Console, tạo khóa mới, dán lại vào Worker.
 - Không gắn KV thì Worker vẫn chạy, chỉ ghi Logs (tên + mã máy + số token) – xem ở Worker → Observability/Logs.
+
+## Cập nhật mã máy chủ ngày 03/12/2026 (bản app 6.3.0 / Smart 1.2.0) – nên làm
+App mới vẫn chạy với mã máy chủ cũ, nhưng mã mới giúp đọc ảnh ổn định hơn và báo lỗi rõ hơn:
+- `max_tokens` 4000 khi có ảnh (trước 1500), có lời dặn hệ thống "đọc cẩn thận, không bịa số".
+- Trả về lý do lỗi của Claude (`detail`) và `stop` – app hiện ra để biết vì sao không đọc được.
+- Chặn sớm ảnh quá lớn (`image_too_large`), nhận cả PNG.
+- Tuỳ chọn biến **MODEL_VISION** (Text): model riêng cho việc đọc ảnh, ví dụ `claude-opus-5-5` nếu muốn đọc chữ viết tay chính xác hơn (đắt hơn). Không đặt = dùng MODEL.
+
+Cách cập nhật: Cloudflare → Workers & Pages → **smart-caddie-ai** → Edit code → xoá hết, dán toàn bộ nội dung tệp `backend/worker.js` (mở bản *Raw* trên GitHub) → Deploy. Các biến bí mật giữ nguyên.
+Xem nhật ký: Worker → Logs (Real-time) – mỗi lượt đọc ảnh ghi người, máy, KB ảnh, số token, `stop`; lỗi ghi `upstream` + `detail`.

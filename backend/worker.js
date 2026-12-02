@@ -6,6 +6,7 @@
  *   ANTHROPIC_API_KEY  (Secret)  – khóa Claude API
  *   ACCESS_CODES       (Secret)  – danh sách mã truy cập, dạng  "khach1:MA_BI_MAT_1,khach2:MA_BI_MAT_2"
  *   MODEL              (Text, tuỳ chọn) – mặc định claude-sonnet-5-5
+ *   MODEL_VISION       (Text, tuỳ chọn) – model dùng cho việc đọc ảnh (tier "complex"); mặc định = MODEL
  *   ALLOWED_ORIGINS    (Text, tuỳ chọn) – mặc định https://caddie.gieomamsuckhoe.com,https://nguyenducdungvn.github.io
  *   MAX_DEVICES        (Text, tuỳ chọn) – số máy tối đa cho mỗi mã, mặc định 2 (chỉ có tác dụng khi gắn KV)
  *   DAILY_LIMIT        (Text, tuỳ chọn) – số lượt hỏi AI tối đa mỗi mã mỗi ngày, mặc định 80 (khi gắn KV)
@@ -80,21 +81,38 @@ export default {
       await kv.put(qk, String(n + 1), { expirationTtl: 40 * 86400 });
     }
 
-    const prompt = String(body.prompt || "").slice(0, 8000);
-    const images = (Array.isArray(body.images) ? body.images : []).slice(0, 3);
-    const content = images.map(b64 => ({ type: "image", source: { type: "base64", media_type: "image/jpeg", data: b64 } }));
-    content.push({ type: "text", text: prompt + (body.json ? "\n\nChỉ trả về JSON hợp lệ, không thêm chữ nào khác." : "") });
+    const prompt = String(body.prompt || "").slice(0, 12000);
+    const images = (Array.isArray(body.images) ? body.images : []).slice(0, 3).filter(x => typeof x === "string" && x.length > 100);
+    // Anthropic giới hạn ~5 MB mỗi ảnh; app đã nén còn 150–450 KB, chặn sớm ảnh bất thường
+    if (images.some(b64 => b64.length > 6.5e6)) return json({ error: "image_too_large" }, 413, cors);
+    const content = images.map(b64 => ({ type: "image", source: { type: "base64", media_type: b64.startsWith("iVBOR") ? "image/png" : "image/jpeg", data: b64 } }));
+    content.push({ type: "text", text: prompt + (body.json ? "\n\nChỉ trả về JSON hợp lệ, không thêm chữ nào khác, không dùng ```." : "") });
+    const model = (body.tier === "complex" && env.MODEL_VISION) || env.MODEL || "claude-sonnet-5-5";
 
-    const r = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: { "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-      body: JSON.stringify({ model: env.MODEL || "claude-sonnet-5-5", max_tokens: 1500, messages: [{ role: "user", content }] }),
-    });
-    if (!r.ok) return json({ error: "upstream_" + r.status }, 502, cors);
+    let r;
+    try {
+      r = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: { "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+        body: JSON.stringify({
+          model, max_tokens: images.length ? 4000 : 2000,
+          system: "Bạn là trợ lý caddie golf, trả lời tiếng Việt. Khi đọc ảnh bảng điểm: đọc cẩn thận từng ô, không bịa số; ô không chắc thì đánh dấu là chưa chắc.",
+          messages: [{ role: "user", content }],
+        }),
+      });
+    } catch (e) {
+      return json({ error: "upstream_network" }, 502, cors);
+    }
+    if (!r.ok) {
+      let detail = "";
+      try { const e = await r.json(); detail = String((e.error && e.error.message) || "").slice(0, 200); } catch {}
+      console.log(JSON.stringify({ who, dev, upstream: r.status, detail }));
+      return json({ error: "upstream_" + r.status, detail }, 502, cors);
+    }
     const d = await r.json();
     const text = (d.content || []).filter(c => c.type === "text").map(c => c.text).join("\n");
-    console.log(JSON.stringify({ who, dev, in: d.usage?.input_tokens, out: d.usage?.output_tokens })); // theo dõi chi phí theo người + máy, không ghi nội dung
-    return json({ text }, 200, cors);
+    console.log(JSON.stringify({ who, dev, model, imgKB: images.map(x => Math.round(x.length * 0.75 / 1024)), in: d.usage?.input_tokens, out: d.usage?.output_tokens, stop: d.stop_reason })); // theo dõi chi phí theo người + máy, không ghi nội dung
+    return json({ text, stop: d.stop_reason }, 200, cors);
   },
 };
 function json(o, status, headers) { return new Response(JSON.stringify(o), { status, headers: { ...headers, "Content-Type": "application/json; charset=utf-8" } }); }

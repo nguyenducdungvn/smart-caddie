@@ -7,7 +7,7 @@ V = sys.argv[1] if len(sys.argv) > 1 else "1.0.0"
 NAME, SHORT, DOMAIN = "Smart Personal Caddie", "Smart Caddie", "caddie.gieomamsuckhoe.com"
 SRC = [("/*COURSES*/", "src/courses.js"), ("/*SAMPLES*/", None), ("/*QR*/", "src/vendor/qrcode-generator-1.4.4.min.js"),
        ("/*APP*/", "src/app.js"), ("/*FEAT*/", "src/features.js"), ("/*V4*/", "src/v4.js"), ("/*V5*/", "src/v5.js"),
-       ("/*V6*/", "src/v6.js"), ("/*V7*/", "src/v7.js")]
+       ("/*V6*/", "src/v6.js"), ("/*V7*/", "src/v7.js"), ("/*V8*/", "src/v8.js")]
 h = open("src/shell.html", encoding="utf8").read()
 for k, f in SRC:
     # Không đưa bảng điểm thật (tên người PHATECO) vào bản cho khách ngoài
@@ -24,6 +24,7 @@ REP = [("PHATECO Golf Caddie", NAME), ("PHATECO Caddie", SHORT), ("Caddie riêng
        ("anh Dũng cấp", "được cấp"), ("anh Dũng", "Dũng"), ("liên hệ người quản trị", "liên hệ Dũng – 0983 041 223"), ('var SAMPLE_ME="Tùng"', 'var SAMPLE_ME=""'), ('u.with=["Ngư","Hải"]', "u.with=u.with")]
 for a, b in REP: h = h.replace(a, b)
 h = re.sub(r"\bcác sếp\b", "các bạn", h)
+h = h.replace("__VER__", V)
 h = h.replace("Sếp", "Bạn").replace("sếp", "bạn")
 h = h.replace("<title>%s</title>" % NAME, '<title>%s</title>\n<meta name="description" content="Caddie thông minh của riêng bạn – ghi điểm, tư vấn từng lỗ, phân tích phong độ, sân golf, túi gậy.">' % NAME, 1)
 if "PHATECO" in h:

@@ -78,6 +78,14 @@ table.cmp a{color:var(--b2);font-weight:600;text-decoration:none}
 .sg td.nm{min-width:150px;max-width:190px;white-space:normal}.pn{width:120px;margin:0;padding:6px;font-size:14px}.pn.un,.sn.un{outline:2px solid #E8A23A;background:#FFF1DC}.nm small{display:inline-block;margin-left:4px;color:var(--ok);font-weight:700}
 .cx2{border:0;background:var(--soft);border-radius:8px;margin-left:4px;padding:4px 8px;font-size:14px}.sug{font-size:12px;margin-top:4px;color:var(--mu)}.sug button{border:1px solid var(--b2);background:none;color:var(--b2);border-radius:99px;padding:2px 8px;margin:2px;font-size:12px}
 .hl{background:#FFF1DC;outline:2px solid #E8A23A;padding:0 4px;border-radius:4px}
+#crop{position:fixed;inset:0;z-index:40;background:rgba(5,10,20,.88);display:flex;align-items:center;justify-content:center;padding:12px}
+.cbox{background:var(--card);border-radius:18px;padding:14px;max-width:560px;width:100%;max-height:96vh;overflow:auto}.cbox h2{font-size:17px;margin:0 0 4px}
+.cwrap{display:flex;justify-content:center;margin:8px 0}.cwrap canvas{touch-action:none;border-radius:10px;background:#000;max-width:100%}
+.crow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.crow .btn{margin:0;padding:10px 6px}.crow [data-k=ok]{grid-column:1/-1;font-size:17px}.cbox input[type=range]{padding:0;margin-top:6px}
+.phbox{display:flex;gap:12px;align-items:center;margin:4px 0 8px}.phv{width:76px;height:76px;border-radius:50%;overflow:hidden;background:var(--soft);flex:none;display:flex;align-items:center;justify-content:center;font-size:34px}.phv img{width:100%;height:100%;object-fit:cover}.phbox .btn.sm{margin:0 6px 6px 0}
+.imgbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
+.aiprog{margin-top:12px;background:var(--soft);border-radius:12px;padding:10px 12px;font-weight:600}.aiprog .bar{height:8px;background:var(--bd);border-radius:99px;overflow:hidden;margin-bottom:8px}.aiprog .bar i{display:block;height:100%;background:var(--b2);transition:width .3s}.aiprog .bar i.pulse{animation:pl 1.2s ease-in-out infinite}@keyframes pl{50%{opacity:.35}}
+.hint{border:2px solid var(--b2)}
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#14213D;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:30;max-width:90%}#toast.show{opacity:1;transform:translateX(-50%)}
 </style></head><body>
 <header><div id="logo"></div><h1>PHATECO Golf Caddie<small>Caddie riêng của sếp</small></h1><button id="focusBtn" class="fb">🎯 Tập trung</button><button id="whoBtn"><span id="who"></span><span id="whoName"></span></button></header>
@@ -94,4 +102,5 @@ table.cmp a{color:var(--b2);font-weight:600;text-decoration:none}
 /*V5*/
 /*V6*/
 /*V7*/
+/*V8*/
 </script></body></html>
