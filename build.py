@@ -18,10 +18,10 @@ smart = open("brand/smart.js", encoding="utf8").read().replace('/*LOGO_TPL*/""',
 h = h.replace("</script></body>", smart + "\n</script></body>", 1)
 
 # Đổi thương hiệu & xưng hô (sếp → bạn)
-REP = [("PHATECO Golf Caddie", NAME), ("PHATECO Caddie", SHORT), ("Caddie riêng của sếp", "Caddie riêng của bạn"),
+REP = [("PHATECO Golf Caddie", NAME), ("PHATECO Caddie", SHORT), ("Caddie riêng của sếp", "Caddie golf riêng của bạn"),
        ("phateco-gc-v2", "smart-caddie-v1"), ("phateco-golf-saoluu-", "smart-caddie-saoluu-"),
        ("@phateco.com", ""), ("máy chủ riêng của PHATECO", "máy chủ riêng"), ("https://ai.golf.phateco.vn", "https://…"),
-       ("anh Dũng cấp", "được cấp"), ("anh Dũng", "Dũng"), ('var SAMPLE_ME="Tùng"', 'var SAMPLE_ME=""'), ('u.with=["Ngư","Hải"]', "u.with=u.with")]
+       ("anh Dũng cấp", "được cấp"), ("anh Dũng", "Dũng"), ("liên hệ người quản trị", "liên hệ Dũng – 0983 041 223"), ('var SAMPLE_ME="Tùng"', 'var SAMPLE_ME=""'), ('u.with=["Ngư","Hải"]', "u.with=u.with")]
 for a, b in REP: h = h.replace(a, b)
 h = re.sub(r"\bcác sếp\b", "các bạn", h)
 h = h.replace("Sếp", "Bạn").replace("sếp", "bạn")
@@ -31,7 +31,7 @@ if "PHATECO" in h:
     print("CẢNH BÁO còn chữ PHATECO:", left[:10])
 
 os.makedirs("build", exist_ok=True); open("build/app.html", "w", encoding="utf8").write(h)
-subprocess.run([sys.executable, "-I", "tools/make_pwa.py", "build/app.html", "--out", "build/pwa", "--name", NAME, "--short", SHORT,
+subprocess.run([sys.executable, "-I", "tools/make_pwa.py", "build/app.html", "--out", "build/pwa", "--name", NAME, "--short", "Smart Golf",
                 "--color", "#0E5A4F", "--bg", "#F2F5FA", "--icon", "brand/logo.png", "--version", V, "--lang", "vi"], check=True)
 for f in ["index.html", "manifest.webmanifest", "sw.js", "_headers"]:
     if os.path.exists(os.path.join("build/pwa", f)): shutil.copy(os.path.join("build/pwa", f), f)

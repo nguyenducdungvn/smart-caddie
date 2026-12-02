@@ -17,3 +17,12 @@ Khóa Claude API **chỉ** nằm ở Worker này, không bao giờ nằm trên �
 - Xoá mã khỏi `ACCESS_CODES` rồi Deploy lại – hết hiệu lực ngay.
 - Worker → Logs ghi tên khách + số token (không ghi nội dung). Chi phí thật xem ở Claude Console.
 - Nên tách Worker và API key của Smart Caddie khỏi bản PHATECO để tính chi phí riêng.
+
+## Biết mã của ai bị lộ, giới hạn số máy (nên làm)
+1. Cloudflare → **Storage & databases → Workers KV → Create** → tên `caddie-kv`.
+2. Worker → **Settings → Bindings → Add → KV namespace** → Variable name `CADDIE_KV`, chọn `caddie-kv` → Deploy.
+3. (Tuỳ chọn) thêm Text `MAX_DEVICES` (mặc định 2 máy/mã), `DAILY_LIMIT` (mặc định 80 lượt/mã/ngày), Secret `ADMIN_CODE` (mã quản trị riêng).
+4. Xem thống kê: mở `https://<worker>.nddzungx.workers.dev/stats?admin=<ADMIN_CODE>` → mỗi người dùng trên mấy máy, mỗi ngày bao nhiêu lượt. Dấu hiệu lộ mã: số máy vượt số máy thật của người đó, số lượt tăng bất thường, lượt dùng vào giờ người đó không chơi.
+5. Người đổi điện thoại (máy mới bị chặn “quá nhiều máy”): mở `/reset?admin=<ADMIN_CODE>&who=<tên>` để xoá danh sách máy cũ.
+6. Lộ mã: đổi mã của người đó trong `ACCESS_CODES` → Deploy. Lộ khóa Claude API: xoá khóa trên Claude Console, tạo khóa mới, dán lại vào Worker.
+- Không gắn KV thì Worker vẫn chạy, chỉ ghi Logs (tên + mã máy + số token) – xem ở Worker → Observability/Logs.

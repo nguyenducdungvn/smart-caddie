@@ -1,12 +1,17 @@
 /**
  * Smart Personal Caddie – máy chủ AI (Cloudflare Worker)
- * Giữ khóa Claude API ở phía máy chủ. Điện thoại chỉ gửi "mã truy cập cá nhân".
+ * Giữ khóa Claude API ở phía máy chủ. Điện thoại chỉ gửi "mã truy cập cá nhân" + mã máy ẩn danh.
  *
  * Biến môi trường (Settings → Variables and Secrets):
- *   ANTHROPIC_API_KEY  (Secret)  – khóa Claude API của người quản trị
+ *   ANTHROPIC_API_KEY  (Secret)  – khóa Claude API
  *   ACCESS_CODES       (Secret)  – danh sách mã truy cập, dạng  "khach1:MA_BI_MAT_1,khach2:MA_BI_MAT_2"
  *   MODEL              (Text, tuỳ chọn) – mặc định claude-sonnet-5-5
  *   ALLOWED_ORIGINS    (Text, tuỳ chọn) – mặc định https://caddie.gieomamsuckhoe.com,https://nguyenducdungvn.github.io
+ *   MAX_DEVICES        (Text, tuỳ chọn) – số máy tối đa cho mỗi mã, mặc định 2 (chỉ có tác dụng khi gắn KV)
+ *   DAILY_LIMIT        (Text, tuỳ chọn) – số lượt hỏi AI tối đa mỗi mã mỗi ngày, mặc định 80 (khi gắn KV)
+ *   ADMIN_CODE         (Secret, tuỳ chọn) – mở  /stats?admin=...  để xem mỗi mã dùng trên mấy máy, bao nhiêu lượt;
+ *                      /reset?admin=...&who=khach1  để xoá danh sách máy của một người (khi họ đổi điện thoại)
+ * Gắn KV (tuỳ chọn, nên có): Settings → Bindings → Add → KV namespace, tên biến  CADDIE_KV
  */
 export default {
   async fetch(req, env) {
@@ -20,6 +25,34 @@ export default {
     };
     if (req.method === "OPTIONS") return new Response(null, { headers: cors });
     const url = new URL(req.url);
+    const kv = env.CADDIE_KV;
+    const today = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10); // giờ Việt Nam
+
+    // Trang thống kê cho người quản trị
+    if (req.method === "GET" && url.pathname === "/stats") {
+      if (!env.ADMIN_CODE || url.searchParams.get("admin") !== env.ADMIN_CODE) return json({ error: "not_found" }, 404, cors);
+      if (!kv) return json({ error: "no_kv", hint: "Gắn KV namespace tên CADDIE_KV để có thống kê" }, 200, cors);
+      const names = (env.ACCESS_CODES || "").split(",").map(x => x.split(":")[0].trim()).filter(Boolean);
+      const out = {};
+      for (const n of names) {
+        const devs = JSON.parse((await kv.get("dev:" + n)) || "{}");
+        const days = {};
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(Date.now() + 7 * 3600e3 - i * 86400e3).toISOString().slice(0, 10);
+          days[d] = +((await kv.get("q:" + n + ":" + d)) || 0);
+        }
+        out[n] = { so_may: Object.keys(devs).length, may: devs, luot_7_ngay: days };
+      }
+      return json(out, 200, cors);
+    }
+
+    if (req.method === "GET" && url.pathname === "/reset") {
+      if (!env.ADMIN_CODE || url.searchParams.get("admin") !== env.ADMIN_CODE || !kv) return json({ error: "not_found" }, 404, cors);
+      const who = url.searchParams.get("who") || "";
+      await kv.delete("dev:" + who);
+      return json({ ok: true, da_xoa_may_cua: who }, 200, cors);
+    }
+
     if (req.method !== "POST" || url.pathname !== "/ask") return json({ error: "not_found" }, 404, cors);
 
     let body;
@@ -27,6 +60,25 @@ export default {
     const codes = Object.fromEntries((env.ACCESS_CODES || "").split(",").map(x => x.split(":").map(s => s.trim())).filter(x => x[1]).map(x => [x[1], x[0]]));
     const who = codes[body.code];
     if (!who) return json({ error: "bad_code" }, 401, cors);
+    const dev = String(body.dev || "khong-ro").slice(0, 40);
+
+    if (kv) {
+      // Giới hạn số máy cho mỗi mã
+      const devs = JSON.parse((await kv.get("dev:" + who)) || "{}");
+      if (!devs[dev]) {
+        if (Object.keys(devs).length >= +(env.MAX_DEVICES || 2)) {
+          console.log(JSON.stringify({ who, dev, blocked: "too_many_devices" }));
+          return json({ error: "too_many_devices" }, 403, cors);
+        }
+        devs[dev] = { first: today };
+      }
+      devs[dev].last = today;
+      await kv.put("dev:" + who, JSON.stringify(devs));
+      // Giới hạn lượt mỗi ngày
+      const qk = "q:" + who + ":" + today, n = +((await kv.get(qk)) || 0);
+      if (n >= +(env.DAILY_LIMIT || 80)) return json({ error: "daily_limit" }, 429, cors);
+      await kv.put(qk, String(n + 1), { expirationTtl: 40 * 86400 });
+    }
 
     const prompt = String(body.prompt || "").slice(0, 8000);
     const images = (Array.isArray(body.images) ? body.images : []).slice(0, 3);
@@ -41,7 +93,7 @@ export default {
     if (!r.ok) return json({ error: "upstream_" + r.status }, 502, cors);
     const d = await r.json();
     const text = (d.content || []).filter(c => c.type === "text").map(c => c.text).join("\n");
-    console.log(JSON.stringify({ who, in: d.usage?.input_tokens, out: d.usage?.output_tokens })); // theo dõi chi phí, không ghi nội dung
+    console.log(JSON.stringify({ who, dev, in: d.usage?.input_tokens, out: d.usage?.output_tokens })); // theo dõi chi phí theo người + máy, không ghi nội dung
     return json({ text }, 200, cors);
   },
 };

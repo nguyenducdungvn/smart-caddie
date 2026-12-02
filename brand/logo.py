@@ -18,11 +18,11 @@ def svg(bg="#0E5A4F", bg2="#14806E", acc="#F4C430", uid="sc"):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="{uid}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{bg2}"/><stop offset="1" stop-color="{bg}"/></linearGradient><clipPath id="{uid}c"><rect width="512" height="512" rx="112"/></clipPath></defs>
 <rect width="512" height="512" rx="112" fill="url(#{uid}g)"/>
 <g clip-path="url(#{uid}c)"><path d="M-10 430C110 372 300 368 522 410V522H-10Z" fill="#3FA35B" opacity=".9"/><path d="M-10 470C140 430 330 436 522 462V522H-10Z" fill="#2E8048"/></g>
-<ellipse cx="256" cy="444" rx="70" ry="14" fill="#000" opacity=".18"/>
+<ellipse cx="93" cy="440" rx="24" ry="6" fill="#1F5E35"/><rect x="88" y="226" width="10" height="214" rx="5" fill="#fff"/><path d="M98 230L170 258L98 286Z" fill="#E5483F"/><g transform="translate(300 262) scale(.86) translate(-256 -262)"><ellipse cx="256" cy="444" rx="70" ry="14" fill="#000" opacity=".18"/>
 <path d="M256 82C170 82 108 146 108 226C108 330 256 440 256 440S404 330 404 226C404 146 342 82 256 82Z" fill="#fff"/>
 <circle cx="{cx}" cy="{cy}" r="{R}" fill="#F7FBFA" stroke="#CFE3DE" stroke-width="4"/>
-{lines}{''.join(dots)}
-{star(400,104,40)}{star(446,168,16)}
+{lines}{''.join(dots)}</g>
+{star(436,92,36)}{star(466,160,14)}
 </svg>'''
 if __name__=="__main__":
     open("logo.svg","w").write(svg())

@@ -23,8 +23,8 @@ function b64(dataUrl){return dataUrl.split(",")[1]}
 function aiAsk(prompt,opt){opt=opt||{};
   if(CAP.ai){return opt.json?CAP.ai.json(prompt,{images:(opt.images||[]).map(dataBlob),modelTier:opt.tier||"default"}).then(function(r){return{json:r}}):CAP.ai(prompt,{images:(opt.images||[]).map(dataBlob),modelTier:opt.tier||"default"}).then(function(r){return{text:r.text}})}
   var a=S.ai||{};if(!a.url||!a.code)return Promise.reject({code:"not_set"});
-  return fetch(a.url.replace(/\/$/,"")+"/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:a.code,prompt:prompt,images:(opt.images||[]).map(b64),json:!!opt.json})})
-   .then(function(r){if(!r.ok)throw{code:"http_"+r.status};return r.json()}).then(function(d){if(opt.json){var t=d.text||"",m=t.match(/\{[\s\S]*\}/);return{json:JSON.parse(m?m[0]:t)}}return{text:d.text||""}})}
+  return fetch(a.url.replace(/\/$/,"")+"/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:a.code,dev:devId(),prompt:prompt,images:(opt.images||[]).map(b64),json:!!opt.json})})
+   .then(function(r){if(!r.ok)return r.json().then(function(d){throw{code:(d&&d.error)||"http_"+r.status}},function(){throw{code:"http_"+r.status}});return r.json()}).then(function(d){if(opt.json){var t=d.text||"",m=t.match(/\{[\s\S]*\}/);return{json:JSON.parse(m?m[0]:t)}}return{text:d.text||""}})}
 A.aiTest=function(x,b){b.textContent="Đang kiểm tra…";aiAsk("Trả lời đúng một từ: OK").then(function(r){b.textContent="✅ Kết nối tốt";toast("PHATECO Caddie AI đã sẵn sàng")},function(e){b.textContent="❌ Chưa kết nối được ("+(e&&e.code||"lỗi")+")"})};
 var _oc=onChange;onChange=function(k,el){if(k=="ai.url"||k=="ai.code"){S.ai=S.ai||{};S.ai[k.slice(3)]=el.value.trim();save();toast("Đã lưu");return}if(k.indexOf("bagb|")==0||k.indexOf("bagm|")==0){var p=k.split("|"),c=bag()[p[1]];c[p[0]=="bagb"?"brand":"model"]=el.value;save();return}if(k=="bagAll"){var bb=bag();Object.keys(bb).forEach(function(n){if(bb[n].on&&!bb[n].brand)bb[n].brand=el.value});render();return}return _oc(k,el)};
 

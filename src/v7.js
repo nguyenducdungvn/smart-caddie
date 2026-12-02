@@ -86,3 +86,8 @@ function refreshDB(){var out=[];
 /* Lịch sử: đánh dấu trận nhập từ phiếu cũ */
 var _vHist7=vHist;vHist=function(){var h=_vHist7();return h.replace('<h2>Các trận</h2>','<h2>Các trận</h2><button class="btn g" data-a="goOld">📚 Nhập bảng điểm trận cũ</button>')};
 A.goOld=function(){UI.tab="play";UI.sub.play="scan";UI.scan=newScan(1);UI.oldQ=[];UI.oldDone=0;render()};
+
+/* ---------- Mã máy (ẩn danh) gửi kèm mỗi yêu cầu AI: máy chủ đếm mỗi mã truy cập đang dùng trên mấy máy ---------- */
+function devId(){var k="caddie-dev-id",v=null;try{v=localStorage.getItem(k);if(!v){v="d"+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);localStorage.setItem(k,v)}}catch(e){v="d-nostore"}return v}
+var AI_ERR={bad_code:"Mã truy cập không đúng hoặc đã bị thu hồi",too_many_devices:"Mã này đã dùng trên quá nhiều máy – liên hệ người quản trị",daily_limit:"Đã hết lượt dùng AI hôm nay – mai dùng tiếp",upstream_401:"Máy chủ AI chưa cài đúng khóa",upstream_429:"Máy chủ AI đang quá tải, thử lại sau"};
+var _aiAskE=aiAsk;aiAsk=function(p,o){return _aiAskE(p,o).catch(function(e){if(e&&e.code&&AI_ERR[e.code])toast(AI_ERR[e.code]);throw e})};
