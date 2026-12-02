@@ -91,3 +91,15 @@ A.goOld=function(){UI.tab="play";UI.sub.play="scan";UI.scan=newScan(1);UI.oldQ=[
 function devId(){var k="caddie-dev-id",v=null;try{v=localStorage.getItem(k);if(!v){v="d"+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);localStorage.setItem(k,v)}}catch(e){v="d-nostore"}return v}
 var AI_ERR={bad_code:"Mã truy cập không đúng hoặc đã bị thu hồi",too_many_devices:"Mã này đã dùng trên quá nhiều máy – liên hệ người quản trị",daily_limit:"Đã hết lượt dùng AI hôm nay – mai dùng tiếp",upstream_401:"Máy chủ AI chưa cài đúng khóa",upstream_429:"Máy chủ AI đang quá tải, thử lại sau"};
 var _aiAskE=aiAsk;aiAsk=function(p,o){return _aiAskE(p,o).catch(function(e){if(e&&e.code&&AI_ERR[e.code])toast(AI_ERR[e.code]);throw e})};
+
+/* ---------- Kết nối AI gọn: chỉ nhập mã kết nối, không hướng dẫn lấy API (03/12/2026) ---------- */
+var AI_DEFAULT_URL="https://ptc-golf-ai.nddzungx.workers.dev",AI_NAME="PHATECO Caddie AI",CONTACT_NAME="Dũng",CONTACT_TEL="0983041223";
+function aiUrl(){var a=S.ai||{};return a.url||AI_DEFAULT_URL}
+aiReady=function(){return!!(CAP.ai||(S.ai&&S.ai.code))};
+var _aiAskU=aiAsk;aiAsk=function(p,o){if(S.ai&&S.ai.code&&!S.ai.url){S.ai.url=AI_DEFAULT_URL;var r=_aiAskU(p,o);S.ai.url="";return r}return _aiAskU(p,o)};
+vAiSet=function(){var a=S.ai||{},tel=CONTACT_TEL.replace(/(\d{4})(\d{3})(\d{3})/,"$1 $2 $3");return'<div class="card"><h2>🤖 Kết nối '+AI_NAME+'</h2>'+
+  '<p class="tip">📞 Liên hệ <b>'+CONTACT_NAME+'</b> – SĐT <a href="tel:'+CONTACT_TEL+'"><b>'+tel+'</b></a> để nhận mã kết nối.</p>'+
+  '<label>Mã kết nối<input data-c="ai.code" type="password" autocomplete="off" placeholder="nhập mã được cấp" value="'+esc(a.code||"")+'"></label>'+
+  '<button class="btn g" data-a="aiTest">Kiểm tra kết nối</button>'+
+  '<details class="small"><summary class="mu">Nâng cao</summary><label>Địa chỉ máy chủ (để trống = mặc định)<input data-c="ai.url" placeholder="'+AI_DEFAULT_URL+'" value="'+esc(a.url||"")+'"></label></details>'+
+  '<p class="mu small">Trạng thái: '+(a.code?"đã nhập mã kết nối":"chưa kết nối – ứng dụng dùng tư vấn theo luật có sẵn")+'</p></div>'};

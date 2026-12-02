@@ -11,12 +11,8 @@ seed=function(){_seed();var p=me();p.name="Bạn (dữ liệu mẫu)";p.hcp=19;
   if(S.groups.indexOf("Bạn chơi")<0)S.groups.push("Bạn chơi");S.v5=1};
 claimCard=function(){return""};
 
-/* Kết nối AI: không hướng dẫn lấy API – chỉ ghi liên hệ */
-var CONTACT_NAME="Dũng",CONTACT_TEL="0983041223";
-vAiSet=function(){var a=S.ai||{};return'<div class="card"><h2>🤖 Kết nối Smart Caddie AI</h2><p class="small">Khi kết nối, Smart Caddie đọc ảnh bảng điểm, nhận diện túi gậy và tư vấn từng lỗ sát với lịch sử của bạn hơn.</p>'+
-  '<p class="tip">📞 Để được cấp địa chỉ máy chủ và mã truy cập, vui lòng liên hệ <b>'+CONTACT_NAME+'</b> – <a href="tel:'+CONTACT_TEL+'"><b>'+CONTACT_TEL.replace(/(\d{4})(\d{3})(\d{3})/,"$1 $2 $3")+'</b></a> để được hướng dẫn.</p>'+
-  '<label>Địa chỉ máy chủ AI<input data-c="ai.url" placeholder="https://…" value="'+esc(a.url||"")+'"></label><label>Mã truy cập cá nhân<input data-c="ai.code" type="password" placeholder="mã được cấp" value="'+esc(a.code||"")+'"></label>'+
-  '<button class="btn g" data-a="aiTest">Kiểm tra kết nối</button><p class="mu small">Trạng thái: '+(a.url&&a.code?"đã nhập máy chủ":"chưa kết nối – ứng dụng dùng tư vấn theo luật có sẵn")+'</p></div>'};
+/* Kết nối AI: dùng màn hình gọn chung (src/v7.js), chỉ đổi máy chủ mặc định và tên */
+AI_DEFAULT_URL="https://smart-caddie-ai.nddzungx.workers.dev";AI_NAME="Smart Caddie AI";
 
 /* Lưu dữ liệu: không nhắc tài khoản công ty */
 var _vData9=vData;vData=function(){return _vData9().replace(/<h3>Google Sheet[\s\S]*?<\/button>/,'<h3>Google Sheet (lưu lâu dài)</h3><p class="mu small">Sắp có: đăng nhập Google, ứng dụng ghi vào Google Sheet trong Drive của chính bạn.</p><button class="btn g" disabled>Kết nối Google Sheet (sắp có)</button>')};
