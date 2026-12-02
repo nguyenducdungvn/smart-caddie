@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Smart Personal Caddie</title>
+<meta name="description" content="Caddie thông minh của riêng bạn – ghi điểm, tư vấn từng lỗ, phân tích phong độ, sân golf, túi gậy.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#163A8C">
+<style>
+:root{--b:#163A8C;--b2:#2D5FC4;--r:#E0262E;--g:#2E8048;--bg:#F2F5FA;--card:#fff;--tx:#14213D;--mu:#5E6B85;--bd:#DCE3EF;--soft:#E8EEF9;--ok:#1E8A4C;--bad:#C8302F;--warn:#B7791F}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0D1526;--card:#16213A;--tx:#E8EEF9;--mu:#9AA8C4;--bd:#26365A;--soft:#1E2D4E;--ok:#58C487;--bad:#F07A6E;--warn:#E6B35C}}:root[data-theme=dark]{--bg:#0D1526;--card:#16213A;--tx:#E8EEF9;--mu:#9AA8C4;--bd:#26365A;--soft:#1E2D4E;--ok:#58C487;--bad:#F07A6E;--warn:#E6B35C}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--b);color:#fff;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 14px 8px}
+#logo svg{width:38px;height:38px;display:block;border-radius:10px}header h1{font-size:17px;margin:0;line-height:1.1}header h1 small{display:block;font-weight:400;font-size:12px;opacity:.8}@media(max-width:480px){header h1{font-size:15px;white-space:nowrap}header h1 small{display:none}#whoName{display:none}#whoBtn{padding:3px}}
+.fb{margin-left:auto;background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:99px;padding:7px 10px;font:inherit;font-size:12.5px;white-space:nowrap}#whoBtn{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:99px;padding:4px 10px 4px 4px;font:inherit;font-size:13px;max-width:52%}
+#whoName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#who{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--b);display:flex;align-items:center;justify-content:center;font-weight:700;overflow:hidden;flex:none}#who img{width:100%;height:100%;object-fit:cover}
+main{max-width:760px;margin:0 auto;padding:12px}
+nav#nav{position:fixed;bottom:0;left:0;right:0;z-index:6;background:var(--card);border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+#nav button{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-size:11.5px;padding:8px 0 9px;display:flex;flex-direction:column;align-items:center;gap:1px}#nav button span{font-size:21px;line-height:1.2}#nav button.on{color:var(--b2);font-weight:700}
+@media(prefers-color-scheme:dark){#nav button.on{color:#8DB0FF}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:12px}
+.card h2{font-size:17px;margin:0 0 8px}.card h3{font-size:15px;margin:14px 0 6px}
+.hero{background:linear-gradient(135deg,var(--b),var(--b2));color:#fff;border:0}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}.kp b{font-size:24px;display:block}.kp span{font-size:11.5px;opacity:.85}
+.card:not(.hero) .kp{grid-template-columns:repeat(3,1fr)}.card:not(.hero) .kp span{color:var(--mu)}
+.hero .ok{color:#9CF2BD}.hero .bad{color:#FFB4AC}
+.demo{background:#FFF4D6;color:#5A4300;border:1px solid #F1D48A;border-radius:12px;padding:10px 12px;font-size:13.5px;margin-bottom:12px}
+@media(prefers-color-scheme:dark){.demo{background:#3A3115;color:#F5DFA0;border-color:#6B5420}}
+.act{border-color:var(--r)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--b2);color:#fff;border:0;border-radius:12px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer;margin:6px 6px 0 0;min-height:44px}
+.btn.g{background:var(--soft);color:var(--b2)}@media(prefers-color-scheme:dark){.btn.g{color:#B9CCFF}}.btn.red{background:var(--r)}.btn.big{width:100%;margin:12px 0 0;font-size:17px}.btn.sm{padding:6px 12px;min-height:34px;font-size:14px;margin:0}.btn[disabled]{opacity:.5}
+.lnk{background:none;border:0;color:var(--b2);font:inherit;font-weight:600;padding:4px 0;margin-bottom:6px;cursor:pointer}
+label{display:block;font-size:13px;color:var(--mu);margin:8px 0}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px;margin-top:4px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}.row2 .btn{margin:0}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:4px;margin-bottom:12px}.seg button{flex:1;border:0;background:none;border-radius:9px;padding:9px 4px;font:inherit;font-size:14px;color:var(--tx)}.seg button.on{background:var(--card);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--bd);cursor:pointer}.li:last-child{border-bottom:0}.li small{display:block;color:var(--mu);font-size:12.5px}.li>div:first-child{flex:1;min-width:0}
+.ic{border:0;background:var(--soft);border-radius:10px;width:40px;height:40px;font-size:17px;flex:none}
+.sc2{text-align:right}.sc2 b{font-size:20px}
+.tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:99px;background:var(--soft);color:var(--mu);vertical-align:middle;font-weight:600}.tag.ok{color:var(--ok)}.tag.warn{color:var(--warn)}.tag.bad{color:var(--bad)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.mu{color:var(--mu)}.small{font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:8px 13px;font:inherit;font-size:14px;cursor:pointer;margin:0}.chip.on{background:var(--b2);border-color:var(--b2);color:#fff}
+.srch{display:inline-block;width:55%;padding:6px 10px;margin-left:6px;font-size:14px}
+.holes{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin:8px 0}.hb{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;height:38px;font:inherit;font-weight:600}.hb.on{background:var(--b2);color:#fff;border-color:var(--b2)}.hb.done{background:var(--soft)}
+.lh{display:flex;justify-content:space-between;align-items:center;gap:8px}.lh h2{margin:0}
+.sr{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}.sr small{display:block;color:var(--mu);font-size:12px}
+.stp{display:flex;align-items:center;gap:10px}.stp button{width:48px;height:48px;border-radius:14px;border:0;background:var(--soft);color:var(--b2);font-size:26px;font-weight:700}.stp b{font-size:26px;min-width:30px;text-align:center}
+.nav2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nav2 .btn{margin:10px 0 0}
+.hw{display:grid;grid-template-columns:minmax(140px,200px) 1fr;gap:12px;align-items:start}@media(max-width:420px){.hw{grid-template-columns:1fr}.hw svg{max-width:220px;margin:0 auto;display:block}}
+svg.hole{width:100%;height:auto}.ht{fill:#fff;font-size:12px;font-weight:700}.ht.sm{font-size:9.5px;font-weight:400;opacity:.85}
+.adv{padding-left:18px;margin:0}.adv li{margin-bottom:6px}
+.strip{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:8px 0}.mh{background:var(--soft);border-radius:8px;text-align:center;padding:4px 0;cursor:pointer;line-height:1.15}.mh small{display:block;font-size:10px;color:var(--mu)}.mh b{display:block;font-size:15px}.mh i{display:block;font-style:normal;font-size:10px;color:var(--mu)}
+.sc{overflow-x:auto;-webkit-overflow-scrolling:touch}table{border-collapse:collapse;font-size:13px;min-width:100%}th,td{padding:4px 3px;text-align:center;border-bottom:1px solid var(--bd);white-space:nowrap}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:var(--card);padding-right:8px;max-width:110px;overflow:hidden;text-overflow:ellipsis}tr.pr td{color:var(--mu)}
+.sn{width:34px;padding:5px 0;text-align:center;margin:0;font-size:15px}.sn.w{width:62px}.sn.bi{background:#D6F5E2;color:#0B5A2C}.sn.un{outline:2px solid #E8A23A}.sn.db{background:#FBDAD6;color:#8A1C14}
+.ck{display:flex;align-items:center;gap:8px;color:var(--tx);font-size:15px;margin:0}.ck input{width:22px;height:22px;margin:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px 10px;font:inherit;font-weight:600;color:var(--tx);display:flex;flex-direction:column;align-items:center;gap:6px}.tile span{font-size:30px}
+.tl div{padding:6px 0 6px 12px;border-left:3px solid var(--b2);margin-left:4px}.tl b{display:inline-block;min-width:52px;color:var(--b2)}
+.tip{background:var(--soft);border-radius:10px;padding:9px 11px;font-size:14px}
+svg.ch{width:100%;height:auto}svg.ch text{fill:var(--mu);font-size:9.5px}.ln{stroke:var(--b2);stroke-width:2.5}.dt{fill:var(--b2)}.gl{stroke:var(--r);stroke-dasharray:4 4}.br{fill:var(--b2)}.br.neg{fill:var(--ok)}
+details{border-bottom:1px solid var(--bd);padding:8px 0}summary{cursor:pointer;font-weight:600}
+img.sp{width:100%;border-radius:10px;margin-top:10px}
+#modal{display:none;position:fixed;inset:0;background:rgba(10,20,40,.55);z-index:20;align-items:flex-end;justify-content:center}#modal.on{display:flex}
+.sheet{background:var(--card);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+body.focus #nav,body.focus #whoBtn{display:none}body.focus{padding-bottom:20px}body.focus .fb{background:#fff;color:var(--b)}
+.fbar{background:var(--b);color:#fff;border-radius:12px;padding:10px 12px;margin-bottom:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}.fbar .btn{background:#fff;color:var(--b);margin-left:auto}
+.pf{display:flex;gap:12px;align-items:center;margin-bottom:6px}.pfl svg{width:72px;height:72px;border-radius:16px;display:block}
+.srch2{margin-bottom:6px}
+.rate{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.rate button{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:8px 2px;font:inherit;font-size:12px;display:flex;flex-direction:column;align-items:center}.rate button span{font-size:26px}.rate button.on{border-color:var(--b2);background:var(--soft);font-weight:700}
+.amts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.amts button{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:10px;font:inherit;text-align:left}.amts button small{display:block;color:var(--mu);font-size:12px}.amts button.on{border-color:var(--b2);background:var(--soft)}
+.qrbox{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:14px;padding:10px;margin:8px 0}.qr{width:150px;height:150px;flex:none;border-radius:8px}.qr rect+rect{fill:#000}
+a.chip{text-decoration:none}table.cmp td:first-child{max-width:130px}
+.club{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--bd)}.club select,.club input:not([type=checkbox]){margin:0;font-size:15px;padding:8px}.club.off{opacity:.55}
+.cx{border:0;background:rgba(255,255,255,.25);color:inherit;border-radius:50%;width:22px;height:22px;line-height:20px;padding:0;margin-left:4px;font-size:15px}
+.claim{border:2px solid var(--b2)}.chip small{opacity:.75;font-size:11.5px}
+.cs{display:block;font-size:11px;opacity:.75;font-weight:400}
+.gtabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.gtab{display:inline-flex;align-items:center;border:1px solid var(--bd);border-radius:99px;background:var(--card);overflow:hidden}.gtab button{border:0;background:none;color:var(--tx);font:inherit;font-size:14px;padding:8px 12px;min-height:38px}.gtab.on{background:var(--b2);border-color:var(--b2)}.gtab.on button{color:#fff}.gtab .gx{padding:8px 11px;font-size:18px;font-weight:700;border-left:1px solid rgba(255,255,255,.35)}.gtab.new{color:var(--b2);font:inherit;font-size:14px;padding:8px 12px;border-style:dashed}
+.addbox{background:var(--soft);border-radius:12px;padding:10px;margin-bottom:10px}.addbox input{background:var(--card)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+table.cmp a{color:var(--b2);font-weight:600;text-decoration:none}
+.sg td.nm{min-width:150px;max-width:190px;white-space:normal}.pn{width:120px;margin:0;padding:6px;font-size:14px}.pn.un,.sn.un{outline:2px solid #E8A23A;background:#FFF1DC}.nm small{display:inline-block;margin-left:4px;color:var(--ok);font-weight:700}
+.cx2{border:0;background:var(--soft);border-radius:8px;margin-left:4px;padding:4px 8px;font-size:14px}.sug{font-size:12px;margin-top:4px;color:var(--mu)}.sug button{border:1px solid var(--b2);background:none;color:var(--b2);border-radius:99px;padding:2px 8px;margin:2px;font-size:12px}
+.hl{background:#FFF1DC;outline:2px solid #E8A23A;padding:0 4px;border-radius:4px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#14213D;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:30;max-width:90%}#toast.show{opacity:1;transform:translateX(-50%)}
+</style><link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Smart Caddie">
+<link rel="icon" href="icons/favicon-32.png">
+</head><body>
+<header><div id="logo"></div><h1>Smart Personal Caddie<small>Caddie riêng của bạn</small></h1><button id="focusBtn" class="fb">🎯 Tập trung</button><button id="whoBtn"><span id="who"></span><span id="whoName"></span></button></header>
+<main id="main"></main>
+<nav id="nav"><button data-t="home"><span>🏠</span>Tổng quan</button><button data-t="play"><span>⛳</span>Trận</button><button data-t="hist"><span>📊</span>Lịch sử</button><button data-t="course"><span>🗺️</span>Sân</button><button data-t="more"><span>☰</span>Mục khác</button></nav>
+<div id="modal"></div><div id="toast"></div>
+<script>
+/* Dữ liệu sân – tra cứu 02/12/2026. y = yard từng lỗ ở tee Trắng (White). conf: real | partial | est */
+var COURSES={
+VT:{n:"Vân Trì",club:"Vân Trì Golf Club",area:"Kim Nỗ, Đông Anh, Hà Nội",des:"Peter Rousseau",yr:"2006–2007",
+par:[4,4,4,3,4,5,3,4,5,4,5,4,3,4,4,3,5,4],si:[13,15,5,11,1,9,17,3,7,12,6,10,18,2,16,14,4,8],
+y:[322,319,358,142,378,505,147,324,509,327,527,369,131,380,318,132,524,320],
+tees:[["Black / Tiger",7202,"74.5/148"],["Blue",6659,"72.0/143"],["White / Regular",6032,"69.1/138"],["Ladies",5356,"72.5/133"]],
+conf:"real",note:"Par, yard, chỉ số khó, rating/slope lấy từ BẢNG ĐIỂM IN của sân (ảnh 120926, 130826, 170326, 221125). Trước đó: yard tee Trắng đã ĐỐI CHIẾU với bảng điểm in của sân (ảnh bảng điểm cũ, tổng 6.032 yd – khớp GolfPass tee Regular); GolfPass ghi lỗ 9 = 506, lỗ 15 = 303 là lệch. Chỉ số khó từ GolfPass. Par 9 lỗ đầu từ 18Birdies; par 9 lỗ sau suy ra từ yard (cần đối chiếu scorecard của sân). Sân tư nhân, khách đi cùng hội viên.",
+src:[["GolfPass – Van Tri scorecard","https://www.golfpass.com/courses/22022-van-tri-golf-club/scorecard-and-layout"],["18Birdies – Van Tri","https://18birdies.com/golf-courses/club/d2c1f160-86ac-11e4-8c28-020000005b00/van-tri-golf-club"]]},
+KL:{n:"Đồng Mô – Lakeside",club:"BRG King's Island",area:"Đồng Mô, Sơn Tây, Hà Nội",des:"Robert McFarland",yr:"1993",
+par:[4,5,3,4,4,4,5,3,4,5,4,3,5,3,4,3,5,4],si:[15,9,13,5,7,17,1,11,3,18,10,12,2,16,4,6,14,8],
+y:[264,445,108,345,309,250,520,169,364,472,336,180,467,153,351,165,446,321],
+tees:[["Gold",6516,"72.7/129"],["Blue",6225,"69.4/123"],["White",5665,""],["Red",4838,""]],
+conf:"real",note:"Sân lâu đời nhất miền Bắc, ven hồ Đồng Mô.",
+src:[["GolfingRecord – King's Island Lakeside","https://www.golfingrecord.com/golf-scorecard/0c4f4ab5-4c82-4d03-9c39-97285003d1c2"],["GolfPass – Lakeside","https://www.golfpass.com/courses/21938-brg-kings-island-golf-resort-lakeside-course/"]]},
+KM:{n:"Đồng Mô – Mountain View",club:"BRG King's Island",area:"Đồng Mô, Sơn Tây, Hà Nội",des:"Pacific Coast Design",yr:"",
+par:[4,4,5,3,4,5,4,3,4,4,5,4,3,4,3,5,4,4],si:[9,5,7,11,13,1,3,15,17,18,6,4,10,16,14,2,12,8],
+y:[373,390,510,159,364,506,340,148,324,353,507,381,154,350,160,471,316,377],
+tees:[["Gold",6963,"71.9/130"],["Blue",6547,"71.2/125"],["White",6183,"70.6/122"],["Red",5777,"71.7/124"]],
+conf:"real",note:"Nguồn không ghi đơn vị; giả định là yard.",
+src:[["GolfingRecord – Mountain View","https://www.golfingrecord.com/golf-scorecard/78a652f2-813c-43c9-ade5-fbf57f58b4ad"]]},
+KK:{n:"Đồng Mô – King's Course",club:"BRG King's Island",area:"Đồng Mô, Sơn Tây, Hà Nội",des:"Jack Nicklaus II",yr:"2018",
+par:[4,5,4,3,4,3,4,5,4,4,5,4,4,3,4,4,3,5],si:null,
+y:[341,503,335,163,327,176,333,517,348,337,496,329,319,165,341,325,161,526],
+tees:[["Black",7218,"75.9/143"],["Gold",6644,"72.8/138"],["White",6041,"69.8/129"],["Pink",5260,"71.8/130"]],
+conf:"partial",note:"Par từng lỗ là thật. YARD TỪNG LỖ LÀ ƯỚC TÍNH (chia từ tổng 6.041 yard tee White). 9 lỗ đầu trong rừng, 9 lỗ sau nhiều nước.",
+src:[["GolfAdvisor – Kings Course","https://golfadvisor.com/courses/39911-brg-kings-island-golf-resort-kings-course/"],["Top100 – Kings","https://www.top100golfcourses.com/golf-course/brg-kings-island-kings/architects"]]},
+LBAB:{n:"Long Biên – A+B",club:"Long Biên Golf Course (27 lỗ)",area:"Long Biên, Hà Nội",des:"Nelson & Haworth",yr:"2014",
+par:[4,4,4,3,5,3,4,4,5,5,3,4,4,3,4,4,5,4],si:[5,11,13,15,3,9,17,1,7,6,14,16,18,12,4,10,8,2],
+y:[375,368,319,121,440,148,317,406,462,439,126,339,271,126,326,302,545,360],
+tees:[["Gold",7121,""],["Blue",6775,""],["White",5790,""],["Red",5211,""]],
+conf:"real",note:"Yard/par từ GolfPass (sân A và B). Chỉ số khó 9 lỗ sau là quy đổi gần đúng. Có đèn chơi đêm.",
+src:[["GolfPass – Long Bien A","https://www.golfpass.com/travel-advisor/courses/36484-long-bien-golf-course-a-course/scorecard-and-layout"],["GolfPass – Long Bien B","https://www.golfpass.com/courses/36485-long-bien-golf-course-b-course/scorecard-and-layout"]]},
+LBBC:{n:"Long Biên – B+C",club:"Long Biên Golf Course (27 lỗ)",area:"Long Biên, Hà Nội",des:"Nelson & Haworth",yr:"2014",
+par:[5,3,4,4,3,4,4,5,4,4,4,4,4,3,4,4,5,3],si:[5,13,15,17,11,3,9,7,1,10,4,16,18,6,14,2,12,8],
+y:[439,126,339,271,126,326,302,545,360,306,336,309,349,118,293,353,466,119],
+tees:[["White",5483,""]],conf:"partial",note:"Sân C: hai nguồn mâu thuẫn (GolfPass ghi par 35, GolfingRecord ghi par 36). Đang dùng GolfPass – CẦN XÁC MINH bằng scorecard của sân.",
+src:[["GolfPass – Long Bien C","https://www.golfpass.com/courses/36486-long-bien-golf-course-c-course/scorecard-and-layout"],["GolfingRecord – Long Bien C","https://www.golfingrecord.com/golf-scorecard/232cad40-c752-40f6-bc97-3c2f05510455"]]},
+LBCA:{n:"Long Biên – C+A",club:"Long Biên Golf Course (27 lỗ)",area:"Long Biên, Hà Nội",des:"Nelson & Haworth",yr:"2014",
+par:[4,4,4,4,3,4,4,5,3,4,4,4,3,5,3,4,4,5],si:[9,3,15,17,5,13,1,11,7,6,12,14,16,4,10,18,2,8],
+y:[306,336,309,349,118,293,353,466,119,375,368,319,121,440,148,317,406,462],
+tees:[["White",5605,""]],conf:"partial",note:"Sân C cần xác minh (xem ghi chú B+C).",
+src:[["GolfPass – Long Bien C/A","https://www.golfpass.com/courses/36486-long-bien-golf-course-c-course/scorecard-and-layout"]]},
+SLL:{n:"Sky Lake – Lake",club:"Sky Lake Resort & Golf Club",area:"Văn Sơn, Chương Mỹ, Hà Nội",des:"Ahn Moon Hwan (Hàn Quốc)",yr:"2010–2012",
+par:[4,4,5,3,5,4,4,3,4,4,4,5,3,4,4,3,4,5],si:[14,2,6,10,4,16,18,8,12,15,17,11,7,1,9,3,5,13],
+y:[375,456,570,160,528,361,300,135,376,365,245,509,165,415,396,154,357,489],
+tees:[["Gold",7557,"75.5/137"],["Black",7245,"74.9/131"],["Blue",6807,"73.1/123"],["White",6356,"70.7/121"],["Red",5484,"67.1/113"]],
+conf:"real",note:"Sân dài, nhiều hồ. Lỗ 14 khó nhất (SI 1).",
+src:[["GolfPass – Sky Lake Lake","https://www.golfpass.com/travel-advisor/courses/30710-sky-lake-resort-golf-club-lake-course"]]},
+SLS:{n:"Sky Lake – Sky",club:"Sky Lake Resort & Golf Club",area:"Văn Sơn, Chương Mỹ, Hà Nội",des:"Ahn Moon Hwan (Hàn Quốc)",yr:"2014",
+par:[4,4,3,5,4,4,5,3,4,4,5,3,4,4,4,5,3,4],si:[8,14,6,16,10,2,12,18,4,15,7,3,5,9,13,17,11,1],
+y:[344,320,175,502,350,374,455,132,366,369,530,177,369,346,304,501,135,370],
+tees:[["Gold",7313,"74.1/120"],["Black",7029,"72.9/127"],["Blue",6614,"71/123"],["White",6119,"68.8/119"],["Ladies",5587,"71.3/123"]],
+conf:"real",note:"Sân đồi, nhiều cây. Lỗ 15 nổi tiếng tên 'Điện Biên Phủ'.",
+src:[["GolfingRecord – Sky Lake Sky","https://www.golfingrecord.com/golf-scorecard/3156abd8-2f6f-499b-82d4-f9edc0ffea12"]]},
+DGLAB:{n:"Đồi Rồng – A+B",club:"Dragon Golf Links (27 lỗ: A, B, C)",area:"Đồ Sơn, Hải Phòng",des:"Greg Norman",yr:"2023",
+par:[4,4,3,5,4,4,5,3,4,4,4,3,5,4,4,3,4,5],si:[13,15,7,5,17,1,3,11,9,8,14,18,4,16,2,10,12,6],
+y:[320,320,170,508,268,327,464,160,361,354,330,103,552,315,405,166,387,490],
+tees:[["White",6000,"slope 122"]],
+conf:"real",note:"Par, yard tee Trắng, chỉ số khó lấy từ BẢNG ĐIỂM IN của sân (ảnh bảng điểm cũ). Chỉ số khó 18 lỗ quy đổi từ chỉ số 9 lỗ (9 lỗ đầu số lẻ, 9 lỗ sau số chẵn – giống mục Index after change trên phiếu). Sân links ven biển, gió mạnh.",
+src:[["Bảng điểm in Dragon Golf Links (ảnh 080226, 010326)",""],["Golfasian – Dragon Golf Links","https://www.golfasian.com/golf-courses/vietnam-golf-courses/haiphong-halong-bay/dragon-golf-links/"]]},
+DGLBC:{n:"Đồi Rồng – B+C",club:"Dragon Golf Links (27 lỗ: A, B, C)",area:"Đồ Sơn, Hải Phòng",des:"Greg Norman",yr:"2023",
+par:[4,4,3,5,4,4,3,4,5,4,4,5,3,4,5,4,3,4],si:[7,13,17,3,15,1,9,11,5,4,8,2,14,12,6,16,18,10],
+y:[354,330,103,552,315,405,166,387,490,377,318,496,140,313,487,286,132,325],
+tees:[["White",5976,"slope 125"]],
+conf:"real",note:"Par, yard tee Trắng, chỉ số khó lấy từ BẢNG ĐIỂM IN của sân (ảnh bảng điểm cũ). Chỉ số khó 18 lỗ quy đổi từ chỉ số 9 lỗ (9 lỗ đầu số lẻ, 9 lỗ sau số chẵn – giống mục Index after change trên phiếu). Sân links ven biển, gió mạnh.",
+src:[["Bảng điểm in Dragon Golf Links (ảnh 080226, 010326)",""],["Golfasian – Dragon Golf Links","https://www.golfasian.com/golf-courses/vietnam-golf-courses/haiphong-halong-bay/dragon-golf-links/"]]},
+DGLCA:{n:"Đồi Rồng – C+A",club:"Dragon Golf Links (27 lỗ: A, B, C)",area:"Đồ Sơn, Hải Phòng",des:"Greg Norman",yr:"2023",
+par:[4,4,5,3,4,5,4,3,4,4,4,3,5,4,4,5,3,4],si:[3,7,1,13,11,5,15,17,9,14,16,8,6,18,2,4,12,10],
+y:[377,318,496,140,313,487,286,132,325,320,320,170,508,268,327,464,160,361],
+tees:[["White",5772,"slope 125"]],
+conf:"real",note:"Par, yard tee Trắng, chỉ số khó lấy từ BẢNG ĐIỂM IN của sân (ảnh bảng điểm cũ). Chỉ số khó 18 lỗ quy đổi từ chỉ số 9 lỗ (9 lỗ đầu số lẻ, 9 lỗ sau số chẵn – giống mục Index after change trên phiếu). Sân links ven biển, gió mạnh.",
+src:[["Bảng điểm in Dragon Golf Links (ảnh 080226, 010326)",""],["Golfasian – Dragon Golf Links","https://www.golfasian.com/golf-courses/vietnam-golf-courses/haiphong-halong-bay/dragon-golf-links/"]]},
+DS:{n:"Đồ Sơn (BRG Ruby Tree)",club:"BRG Ruby Tree (tên cũ Đồ Sơn Seaside)",area:"Ngọc Xuyên, Đồ Sơn, Hải Phòng",des:"Pacific Coast Design",yr:"2008–2009",
+par:[4,3,5,4,5,3,4,4,4,4,4,3,4,4,5,3,4,5],si:[7,17,13,9,5,15,1,3,11,12,2,16,8,6,10,18,14,4],
+y:[349,150,456,326,487,135,363,361,325,319,360,120,376,331,470,126,336,473],
+tees:[["Gold",6836,"73.1/123"],["Blue",6320,"70.7/121"],["White",5863,"69.5/130 (nam)"],["Red",5486,"67.1/113"]],
+conf:"real",note:"Nước dọc gần như mọi lỗ. Chỉ số khó và rating/slope theo bảng điểm in của sân (ảnh 041026).",
+src:[["GolfPass – BRG Ruby Tree","https://www.golfpass.com/courses/22106-brg-ruby-tree-golf-resort/scorecard-and-layout"]]},
+VPL:{n:"Vũ Yên – sân Hồ (Lakeside)",club:"Vinpearl Golf Hải Phòng",area:"Đảo Vũ Yên, Hải Phòng",des:"IMG",yr:"2017",
+par:[4,5,4,4,3,5,4,3,4,4,5,4,3,4,4,5,3,4],si:[13,15,9,11,5,1,17,7,3,14,6,12,16,8,2,18,10,4],
+y:[273,472,332,377,137,500,270,141,351,278,447,265,141,344,335,474,151,388],
+tees:[["Gold",7319,"76.5/136"],["Blue",6672,"73.2/134"],["White",5676,"69.1/127"],["Red",4770,"69.6/124"]],
+conf:"real",note:"Nước ảnh hưởng ~12 lỗ. Có đèn chơi đêm. Chỉ số khó đã sửa theo bảng điểm in (ảnh 230526, 251126); rating/slope in trên các phiếu không thống nhất giữa sân Hồ và Đầm lầy.",
+src:[["GolfPass – Vinpearl Lakeside","https://www.golfpass.com/courses/38514-vinpearl-golf-hai-phong-lakeside-course/"],["Vinpearl Golf Hải Phòng","https://vinpearl.com/en/vinpearl-golf-hai-phong"]]},
+VPM:{n:"Vũ Yên – sân Đầm lầy (Marshland)",club:"Vinpearl Golf Hải Phòng",area:"Đảo Vũ Yên, Hải Phòng",des:"IMG",yr:"2017",
+par:[4,5,4,3,4,4,5,3,4,4,5,4,3,4,4,5,3,4],si:[11,3,9,15,7,1,5,17,13,4,2,8,14,16,6,10,18,12],
+y:[328,468,295,151,360,386,507,140,358,383,533,303,126,320,375,515,165,326],
+tees:[["Gold",7508,"75.6/135"],["Blue",6870,"71.9/132"],["White",6039,"67.2/123"],["Red",5094,"69.1/112"]],
+conf:"real",note:"Nhiều bunker mặt cỏ, green vừa và nhỏ – cần chính xác. Yard và chỉ số khó khớp bảng điểm in (ảnh 270926, 290826).",
+src:[["GolfPass – Vinpearl Marshland","https://www.golfpass.com/courses/38515-vinpearl-golf-hai-phong-marshland-course/"]]},
+SPDT:{n:"Silk Path Đông Triều",club:"Silk Path Đông Triều Golf & Country Club",area:"Đông Triều, Quảng Ninh",des:"Sir Nick Faldo",yr:"",
+par:[4,5,3,4,4,3,4,5,4,3,4,4,3,5,4,4,5,4],si:[13,5,17,1,9,15,11,3,7,8,6,18,14,2,16,4,10,12],
+y:[355,524,139,411,364,150,356,494,390,191,372,298,175,559,281,421,511,368],
+tees:[["Black",7320,"76.4/150"],["Blue",6885,"73.9/147"],["White",6359,"71.6/142"],["Red",5879,"75.0/139"],["Yellow",5361,"72.1/133"]],
+conf:"real",note:"Toàn bộ par, yard, chỉ số khó (nam), rating/slope lấy từ BẢNG ĐIỂM IN của sân (ảnh 300826). Sân Faldo Signature.",
+src:[["Bảng điểm in Silk Path Đông Triều (ảnh 300826)",""]]},
+BLF:{n:"The Bluffs Hồ Tràm",club:"The Bluffs Grand Hồ Tràm Strip",area:"Xuyên Mộc, Bà Rịa – Vũng Tàu",des:"Greg Norman",yr:"2014",
+par:[4,3,4,3,5,5,3,4,4,5,3,4,4,4,3,5,4,4],si:[18,10,8,14,2,16,4,12,6,1,17,15,7,9,5,13,11,3],
+y:[299,144,351,129,528,447,124,326,367,477,107,331,296,285,190,539,317,358],
+tees:[["Gold", 7007, "74.0/131"], ["Blue", 6287, "70.7/125"], ["White", 5615, "67.1/117"], ["Red", 4785, "68.5/117"]],
+conf:"real",note:"Sân links ven biển trên đồi cát, par 71, gió mạnh.",
+src:[["GolfPass – The Bluffs Ho Tram Strip scorecard", "https://www.golfpass.com/courses/35235-the-bluffs-ho-tram-strip/scorecard-and-layout"]]},
+VTPAB:{n:"Vũng Tàu Paradise – A+B",club:"Vũng Tàu Paradise Golf Resort (27 lỗ)",area:"Thùy Vân, TP. Vũng Tàu",des:"Taiwan Golf Corp.",yr:"1992",
+par:[4,3,4,4,5,4,5,4,3,4,4,3,4,5,4,3,5,4],si:[17,1,11,15,5,7,13,3,9,10,2,18,14,6,8,16,4,12],
+y:[355,145,345,305,530,350,530,360,170,400,400,140,360,570,345,135,510,315],
+tees:[["White", 6265, ""]],
+conf:"partial",note:"Sân ven biển đầu tiên của Việt Nam. Par/yard từng sân 9 lỗ theo GolfPass; chỉ số khó ghép từ 2 sân 9 lỗ (9 lỗ đầu lẻ, 9 lỗ sau chẵn) – cần bảng điểm in của sân để xác nhận.",
+src:[["GolfPass – Vung Tau Paradise A", "https://www.golfpass.com/courses/22108-vung-tau-paradise-golf-resort-a-course/scorecard-and-layout"]]},
+VTPBC:{n:"Vũng Tàu Paradise – B+C",club:"Vũng Tàu Paradise Golf Resort (27 lỗ)",area:"Thùy Vân, TP. Vũng Tàu",des:"Taiwan Golf Corp.",yr:"1992",
+par:[4,4,3,4,5,4,3,5,4,5,4,3,4,5,4,4,3,4],si:[10,2,18,14,6,8,16,4,12,5,7,15,17,1,3,13,9,11],
+y:[400,400,140,360,570,345,135,510,315,517,375,185,327,511,350,350,180,350],
+tees:[["White", 6320, ""]],
+conf:"partial",note:"Sân ven biển đầu tiên của Việt Nam. Par/yard từng sân 9 lỗ theo GolfPass; chỉ số khó ghép từ 2 sân 9 lỗ (9 lỗ đầu lẻ, 9 lỗ sau chẵn) – cần bảng điểm in của sân để xác nhận.",
+src:[["GolfPass – Vung Tau Paradise B", "https://www.golfpass.com/courses/32093-vung-tau-paradise-golf-resort-b-course/scorecard-and-layout"]]},
+VTPCA:{n:"Vũng Tàu Paradise – C+A",club:"Vũng Tàu Paradise Golf Resort (27 lỗ)",area:"Thùy Vân, TP. Vũng Tàu",des:"Taiwan Golf Corp.",yr:"1992",
+par:[5,4,3,4,5,4,4,3,4,4,3,4,4,5,4,5,4,3],si:[5,7,15,17,1,3,13,9,11,18,2,12,16,6,8,14,4,10],
+y:[517,375,185,327,511,350,350,180,350,355,145,345,305,530,350,530,360,170],
+tees:[["White", 6235, ""]],
+conf:"partial",note:"Sân ven biển đầu tiên của Việt Nam. Par/yard từng sân 9 lỗ theo GolfPass; chỉ số khó ghép từ 2 sân 9 lỗ (9 lỗ đầu lẻ, 9 lỗ sau chẵn) – cần bảng điểm in của sân để xác nhận.",
+src:[["GolfPass – Vung Tau Paradise C", "https://www.golfpass.com/courses/32092-vung-tau-paradise-golf-resort-c-course/scorecard-and-layout"]]},
+TSNAB:{n:"Tân Sơn Nhất – A+B",club:"Tân Sơn Nhất Golf Course (36 lỗ)",area:"Tân Bình / Gò Vấp, TP. Hồ Chí Minh",des:"Nelson & Haworth",yr:"2014–2015",
+par:[4,4,5,4,3,4,5,3,4,4,5,4,3,4,3,4,4,5],si:[7,3,11,15,17,9,1,13,5,8,4,16,14,2,10,6,18,12],
+y:[361,393,533,347,130,315,507,145,357,321,508,290,105,377,140,396,293,502],
+tees:[["White", 6020, ""]],
+conf:"partial",note:"Par/yard theo GolfPass từng sân 9 lỗ; chỉ số khó 9 lỗ sau quy đổi sang số chẵn (giống Đồi Rồng) – cần bảng điểm in. Sân sát sân bay, bên phải lỗ 3 sân C là OB. Sân C+D: GolfPass trùng dữ liệu sân D với sân A nên chưa đưa vào.",
+src:[["GolfPass – Tan Son Nhat A", "https://www.golfpass.com/courses/36479-tan-son-nhat-golf-a-course/scorecard-and-layout"], ["GolfPass – Tan Son Nhat B", "https://www.golfpass.com/courses/36480-tan-son-nhat-golf-b-course/scorecard-and-layout"]]},
+VGE:{n:"Thủ Đức VGCC – East",club:"Vietnam Golf & Country Club",area:"Long Thạnh Mỹ, TP. Thủ Đức, TP. Hồ Chí Minh",des:"Lee Trevino",yr:"1997",
+par:[5,4,3,4,4,5,4,3,4,5,4,4,3,4,4,5,3,4],si:[8,2,18,10,14,6,4,16,12,7,1,13,17,5,9,3,15,11],
+y:[478,335,97,320,316,511,354,147,331,472,329,361,124,339,348,522,138,342],
+tees:[["Gold", 6922, "72.9/130"], ["Blue", 6435, "71.1/124"], ["White", 5827, "68.0/115"], ["Red (nữ)", 5208, "70.1/120"]],
+conf:"partial",note:"Fairway rộng, nhiều bunker và hồ nước, green nhấp nhô. Cộng yard từng lỗ tee Trắng = 5.864, GolfPass ghi tổng 5.827 – cần đối chiếu bảng điểm in.",
+src:[["GolfPass – VGCC East scorecard", "https://www.golfpass.com/courses/22026-vietnam-golf-country-club-east-course/scorecard-and-layout"]]},
+VGW:{n:"Thủ Đức VGCC – West",club:"Vietnam Golf & Country Club",area:"Long Thạnh Mỹ, TP. Thủ Đức, TP. Hồ Chí Minh",des:"Chen King Shih",yr:"1994",
+par:[5,4,3,4,4,5,3,4,4,4,4,3,5,4,4,3,5,4],si:[16,4,12,6,8,14,18,2,10,3,1,13,9,5,11,17,15,7],
+y:[455,332,171,353,291,455,158,375,365,387,374,163,495,348,340,105,454,358],
+tees:[["Gold", 6835, "72.9/130"], ["Blue", 6343, "71.1/124"], ["White", 5879, "68.0/115"], ["Red (nữ)", 5264, "70.1/120"]],
+conf:"partial",note:"Fairway hẹp hai bên cây, green nhanh. Cộng yard từng lỗ tee Trắng = 5.979 nhưng GolfPass ghi tổng 5.879 – cần đối chiếu bảng điểm in. Từng tổ chức Vietnam Open 1995, 1997.",
+src:[["GolfPass – VGCC West scorecard", "https://www.golfpass.com/courses/22025-vietnam-golf-country-club-west-course/scorecard-and-layout"]]}
+};
+
+var N=null;var SAMPLE_ROUNDS=[];
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
+/* Smart Personal Caddie – bản xem thử v2 (02/12/2026). Một tệp, lưu trong máy (localStorage). */
+var KEY="smart-caddie-v1",S,UI={tab:"home",sub:{play:"live",more:"menu"},cid:"SLS",hole:0,rid:null,scan:null};
+var CLUBS=[["Driver",230],["Gỗ 3",210],["Gỗ 5",195],["Hybrid 4",185],["Sắt 5",170],["Sắt 6",160],["Sắt 7",150],["Sắt 8",140],["Sắt 9",130],["PW",115],["GW",100],["SW",85],["LW",65],["Putter",0]];
+var ACC=["Máy đo khoảng cách","Găng tay","Tee dự phòng","Bóng dự phòng","Ô / áo mưa","Kem chống nắng","Nước & đồ ăn nhẹ","Dụng cụ sửa divot"];
+
+/* ---------- tiện ích ---------- */
+function $(s){return document.querySelector(s)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function sum(a){return a.reduce(function(x,y){return x+(+y||0)},0)}
+function avg(a){return a.length?sum(a)/a.length:0}
+function uid(p){return (p||"x")+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function today(){var d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function pad(n){return(n<10?"0":"")+n}
+function fdate(d){if(!d)return"";var p=d.split("-");return p[2]+"/"+p[1]+"/"+p[0]}
+function sgn(x){x=Math.round(x*10)/10;return(x>0?"+":"")+x}
+function rnd(seed){var s=seed%2147483647;if(s<=0)s+=2147483646;return function(){s=s*16807%2147483647;return(s-1)/2147483646}}
+function hash(str){var h=0;for(var i=0;i<str.length;i++)h=(h*31+str.charCodeAt(i))|0;return Math.abs(h)+1}
+function toast(m){var t=$("#toast");t.textContent=m;t.className="show";clearTimeout(toast.t);toast.t=setTimeout(function(){t.className=""},2200)}
+
+/* ---------- sân ---------- */
+function course(id){return COURSES[id]||(S.customCourses||{})[id]}
+function allCourses(){var o={};for(var k in COURSES)o[k]=COURSES[k];var c=S.customCourses||{};for(var j in c)o[j]=c[j];return o}
+function teeFactor(c,tee){/* tee: "W" hoặc tên tee; tỷ lệ theo tổng yard */
+  if(!tee||tee=="W"||!c.tees)return 1;var w=sum(c.y),t=c.tees.filter(function(x){return x[0]==tee})[0];return t&&t[1]?t[1]/w:1}
+function yards(c,i,tee){return Math.round(c.y[i]*teeFactor(c,tee))}
+function confTag(c){return c.conf=="real"?'<span class="tag ok">Số liệu thật</span>':c.conf=="partial"?'<span class="tag warn">Một phần ước tính</span>':'<span class="tag bad">Ước tính / minh hoạ</span>'}
+
+/* ---------- dữ liệu mẫu ---------- */
+function seed(){
+  var pid="p_demo";
+  S={v:2,cur:pid,profiles:[{id:pid,name:"Bạn A (dữ liệu mẫu)",birth:1969,beforeTet:"0",hcp:18.4,goal:90,tee:"W",tipOn:"1",photo:"",demo:true}],
+  rounds:[],upcoming:[],friends:[],groups:["Bạn thân","Khách hàng thân"],caddies:[],notes:{},bags:{},acc:{},customCourses:{},live:null,demoCleared:{}};
+  S.friends=[{id:"f1",pid:pid,n:"Anh Minh",g:"Bạn thân",h:9,note:"Đánh chắc, putt tốt",demo:true},
+    {id:"f2",pid:pid,n:"Anh Hùng",g:"Bạn thân",h:24,note:"Đánh xa, hay lệch phải",demo:true},
+    {id:"f3",pid:pid,n:"Ông Tanaka (KH)",g:"Khách hàng thân",h:15,note:"Thích chơi sáng sớm",demo:true}];
+  S.caddies=[{id:"c1",pid:pid,n:"Caddie Lan",code:"068",cid:"SLS",star:5,note:"Đọc green tốt, nhắc gió chuẩn",demo:true},
+    {id:"c2",pid:pid,n:"Caddie Hoa",code:"112",cid:"VPL",star:4,note:"Nhanh nhẹn, nhớ khoảng cách hazard",demo:true}];
+  var R=rnd(7),plan=[["2026-11-28","06:30","SLS","c1"],["2026-11-21","13:10","VPL","c2"],["2026-11-14","07:00","LBAB",""],["2026-11-07","06:45","SLS","c1"],["2026-10-31","14:00","DGLAB",""],["2026-10-24","07:15","VT",""]];
+  plan.forEach(function(p,k){var c=COURSES[p[2]];function card(base){return c.par.map(function(pr,i){var x=R();return pr+base+(x<.15?-1:x<.55?0:x<.85?1:2)+(c.si&&c.si[i]&&c.si[i]<5&&R()<.4?1:0)})}
+    S.rounds.push({id:"r"+k,pid:pid,date:p[0],time:p[1],cid:p[2],tee:"W",cd:p[3],demo:true,note:"",
+    pl:[{n:"Tôi",me:1,s:card(0)},{n:"Anh Minh",s:card(-1)},{n:"Anh Hùng",s:card(1)}]})});
+  S.upcoming=[{id:"u1",pid:pid,date:addDays(3),time:"06:40",cid:"VPM",tee:"W",cd:"c2",with:["Anh Minh","Ông Tanaka (KH)"],note:"Tiếp khách Nhật – giữ nhịp nhanh",demo:true}];
+}
+function addDays(n){var d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}if(!S||S.v!=2)seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Không lưu được vào máy (bộ nhớ đầy?)")}}
+function me(){return S.profiles.filter(function(p){return p.id==S.cur})[0]||S.profiles[0]}
+function mine(col){return S[col].filter(function(x){return x.pid==S.cur})}
+function hasDemo(){return S.profiles.some(function(p){return p.demo})||["rounds","upcoming","friends","caddies"].some(function(c){return S[c].some(function(x){return x.demo})})}
+/* Khi người dùng nhập dữ liệu thật vào một mục: xoá dữ liệu mẫu của mục đó */
+function realize(col){var n=S[col].length;S[col]=S[col].filter(function(x){return!(x.demo&&!x.sample)});if(S[col].length<n)toast("Đã xoá dữ liệu mẫu ở mục này, thay bằng dữ liệu thật")}
+function clearAllDemo(){S.profiles.forEach(function(p){if(p.demo){p.demo=false;if(/mẫu/.test(p.name))p.name="Hồ sơ của tôi"}});["rounds","upcoming","friends","caddies"].forEach(function(c){S[c]=S[c].filter(function(x){return!x.demo})})}
+
+/* ---------- vẽ ---------- */
+var LOGO='<svg viewBox="0 0 512 512" aria-hidden="true"><defs><clipPath id="lc"><circle cx="256" cy="246" r="168"/></clipPath></defs><rect width="512" height="512" rx="112" fill="#163A8C"/><circle cx="256" cy="246" r="168" fill="#2D5FC4"/><g clip-path="url(#lc)" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="7"><ellipse cx="256" cy="246" rx="74" ry="168"/><ellipse cx="256" cy="246" rx="140" ry="168"/><path d="M88 186h336M88 120h336"/></g><g clip-path="url(#lc)"><path d="M60 330C150 262 250 268 330 300C380 320 420 300 460 284V440H60Z" fill="#3FA35B"/><path d="M60 372C170 318 300 330 460 352V440H60Z" fill="#2E8048"/></g><rect x="296" y="128" width="8" height="180" rx="4" fill="#fff"/><path d="M304 132L384 156L304 182Z" fill="#E0262E"/><circle cx="214" cy="318" r="22" fill="#fff"/><path d="M96 330A176 176 0 1 1 416 330" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/><path d="M120 404Q256 470 392 404" fill="none" stroke="#E0262E" stroke-width="12" stroke-linecap="round"/></svg>';
+
+function render(){
+  var p=me();
+  $("#who").innerHTML=(p.photo?'<img src="'+p.photo+'">':esc(p.name.charAt(0)));
+  $("#whoName").textContent=p.name;
+  document.querySelectorAll("#nav button").forEach(function(b){b.classList.toggle("on",b.dataset.t==UI.tab)});
+  applyTheme();var F=focusOn();document.body.classList.toggle("focus",F);if(S.focus&&S.focus.on&&!F)S.focus.on=false;if(F){UI.tab="play";UI.sub.play="live"}
+  $("#focusBtn").textContent=F?"🎯 Đang tập trung":"🎯 Tập trung";
+  var V={home:vHome,play:vPlay,hist:vHist,course:vCourse,more:vMore}[UI.tab];
+  if(F){$("#main").innerHTML=focusBar()+vLive();save();return}
+  $("#main").innerHTML=(hasDemo()&&!(UI.tab=="home"&&window.hasSample&&hasSample())?'<div class="demo">📌 Đang xem <b>dữ liệu mẫu</b>. Khi bạn nhập dữ liệu thật vào mục nào, mẫu ở mục đó tự xoá. <button class="lnk" data-a="clearDemo">Xoá hết mẫu</button></div>':"")+V();
+  save();window.scrollTo(0,0);
+}
+function seg(key,items){return'<div class="seg">'+items.map(function(it){return'<button class="'+(UI.sub[key]==it[0]?"on":"")+'" data-a="sub" data-x="'+key+'|'+it[0]+'">'+it[1]+'</button>'}).join("")+"</div>"}
+function sel(name,opts,cur,extra){return'<select data-c="'+name+'" '+(extra||"")+'>'+opts.map(function(o){return'<option value="'+esc(o[0])+'"'+(o[0]==cur?" selected":"")+">"+esc(o[1])+"</option>"}).join("")+"</select>"}
+function courseOpts(){var a=allCourses();return Object.keys(a).map(function(k){return[k,a[k].n]})}
+function caddieOpts(){return[["","— Không chọn —"]].concat(mine("caddies").map(function(c){return[c.id,c.n+(c.code?" ("+c.code+")":"")]}))}
+function caddieName(id){var c=S.caddies.filter(function(x){return x.id==id})[0];return c?c.n:""}
+function myScore(r){var m=r.pl.filter(function(x){return x.me})[0]||r.pl[0];return m}
+function tot(r,pl){var c=course(r.cid);return sum(pl.s.map(function(v,i){return v==null?c.par[i]:v}))}
+function over(r){var c=course(r.cid);return tot(r,myScore(r))-sum(c.par)}
+
+/* biểu đồ */
+function shortN(n){return n.replace("Đồng Mô – ","ĐM ").replace("Sky Lake – ","SL ").replace("Long Biên – ","LB ").replace("Vũ Yên – sân ","VY ").replace(/ \(.*\)/,"").slice(0,10)}
+function lineChart(lb,v,goal){if(!v.length)return'<p class="mu">Chưa có trận.</p>';var mn=Math.min.apply(0,v.concat(goal||v[0]))-3,mx=Math.max.apply(0,v.concat(goal||v[0]))+3,n=Math.max(1,v.length-1),Y=function(x){return 110-(x-mn)/(mx-mn)*92},X=function(i){return 24+i*290/n};
+  var h='<svg viewBox="0 0 330 140" class="ch">';if(goal)h+='<line x1="20" x2="318" y1="'+Y(goal)+'" y2="'+Y(goal)+'" class="gl"/><text x="318" y="'+(Y(goal)-4)+'" text-anchor="end">mục tiêu '+goal+'</text>';
+  h+='<polyline fill="none" class="ln" points="'+v.map(function(x,i){return X(i)+","+Y(x)}).join(" ")+'"/>';
+  v.forEach(function(x,i){h+='<circle cx="'+X(i)+'" cy="'+Y(x)+'" r="3.5" class="dt"/><text x="'+X(i)+'" y="'+(Y(x)-8)+'" text-anchor="middle">'+x+'</text><text x="'+X(i)+'" y="132" text-anchor="middle">'+lb[i]+"</text>"});return h+"</svg>"}
+function barChart(lb,v,fmt){if(!v.length)return"";var m=Math.max.apply(0,v.map(Math.abs))||1,w=300/v.length,h='<svg viewBox="0 0 330 140" class="ch">';
+  v.forEach(function(x,i){var b=Math.abs(x)/m*80,X=16+i*w;h+='<rect x="'+(X+w*.18)+'" y="'+(108-b)+'" width="'+w*.64+'" height="'+Math.max(1,b)+'" rx="4" class="br'+(x<0?" neg":"")+'"/><text x="'+(X+w/2)+'" y="'+(102-b)+'" text-anchor="middle">'+fmt(x)+'</text><text x="'+(X+w/2)+'" y="126" text-anchor="middle">'+esc(lb[i])+"</text>"});return h+"</svg>"}
+
+/* ---------- HOME ---------- */
+function vHome(){var p=me(),rs=mine("rounds").slice().sort(function(a,b){return a.date<b.date?-1:1}),tt=rs.map(function(r){return tot(r,myScore(r))}),
+  l5=tt.slice(-5),a5=l5.length?Math.round(avg(l5)):"–",best=tt.length?Math.min.apply(0,tt):"–",up=mine("upcoming").filter(function(u){return u.date>=today()}).sort(function(a,b){return(a.date+a.time)<(b.date+b.time)?-1:1})[0];
+  var h='<div class="card hero"><div class="kp"><div><b>'+p.hcp+'</b><span>Handicap</span></div><div><b>'+a5+'</b><span>TB 5 trận</span></div><div><b class="'+(a5<=p.goal?"ok":"bad")+'">'+(a5==="–"?"–":sgn(a5-p.goal))+'</b><span>so mục tiêu '+p.goal+'</span></div><div><b>'+best+'</b><span>Tốt nhất</span></div></div></div>';
+  if(S.live)h+='<div class="card act"><b>⛳ Đang có trận dở dang</b> – '+esc(course(S.live.cid).n)+', lỗ '+(S.live.i+1)+'<br><button class="btn" data-a="go" data-x="play|live">Tiếp tục ghi điểm</button></div>';
+  if(up){var c=course(up.cid);h+='<div class="card"><h2>📅 Trận sắp tới</h2><p><b>'+esc(c.n)+'</b> · '+fdate(up.date)+' · tee '+up.time+(up.cd?' · '+esc(caddieName(up.cd)):"")+'</p>'+miniCourse(up.cid,up.tee)+'<button class="btn" data-a="openPlan" data-x="'+up.id+'">Xem kế hoạch trước trận</button></div>'}
+  else h+='<div class="card"><h2>📅 Chưa có trận sắp tới</h2><button class="btn" data-a="editUp">+ Thêm trận sắp tới</button></div>';
+  h+='<div class="card"><h2>📈 Phong độ theo trận</h2>'+lineChart(rs.map(function(r){return r.date.slice(8)+"/"+r.date.slice(5,7)}),tt,p.goal)+'</div>';
+  if(rs.length){var by={};rs.forEach(function(r){(by[r.cid]=by[r.cid]||[]).push(over(r))});var ks=Object.keys(by);
+    h+='<div class="card"><h2>⛳ Theo sân (gậy trên par, TB)</h2>'+barChart(ks.map(function(k){return shortN(course(k).n)}),ks.map(function(k){return avg(by[k])}),function(x){return sgn(x)})+'<p class="mu small">'+ks.map(function(k){return esc(course(k).n)+": "+by[k].length+" trận"}).join(" · ")+'</p></div>';
+    var pt={3:[],4:[],5:[]},sl={s:[],m:[],c:[]};rs.forEach(function(r){var c=course(r.cid),m=myScore(r);m.s.forEach(function(v,i){if(v!=null)pt[c.par[i]].push(v-c.par[i])});var hh=+r.time.slice(0,2);(hh<9?sl.s:hh<13?sl.m:sl.c).push(over(r))});
+    h+='<div class="card"><h2>🎯 Theo loại lỗ (gậy trên par mỗi lỗ)</h2>'+barChart(["Par 3","Par 4","Par 5"],[avg(pt[3]),avg(pt[4]),avg(pt[5])],function(x){return sgn(x)})+'</div>';
+    var nm=["Sáng sớm","Giữa ngày","Chiều"],sv=[avg(sl.s),avg(sl.m),avg(sl.c)],ok=[sl.s.length,sl.m.length,sl.c.length];
+    h+='<div class="card"><h2>🕐 Theo khung giờ tee</h2>'+barChart(nm.map(function(n,i){return n+" ("+ok[i]+")"}),sv,function(x){return x?sgn(x):""})+insight(pt,sv,ok,nm)+'</div>'}
+  return h}
+function insight(pt,sv,ok,nm){var w=[3,4,5].sort(function(a,b){return avg(pt[b])-avg(pt[a])})[0],bi=-1;sv.forEach(function(x,i){if(ok[i]&&(bi<0||x<sv[bi]))bi=i});
+  return'<p class="tip">💡 Bạn mất nhiều gậy nhất ở <b>par '+w+'</b> ('+sgn(avg(pt[w]))+'/lỗ)'+(bi>=0?'; chơi tốt nhất khung <b>'+nm[bi]+'</b>':'')+'. Tập trung luyện phần này trước trận tới.</p>'}
+
+/* ---------- minh hoạ lỗ ---------- */
+function holeSVG(cid,i,tee,big){var c=course(cid),par=c.par[i],y=yards(c,i,tee),R=rnd(hash(cid+"-"+i)),dog=par==3?0:(R()<.35?-1:R()<.55?1:0),W=200,H=big?380:300;
+  var tx=100,ty=H-24,gx=100+dog*48,gy=58+(par==3?(H-60)*(1-Math.min(1,y/230))*.5:0),mx=100+dog*-6,my=(ty+gy)/2+(dog?20:0);
+  var fw='M'+(tx-16)+' '+(ty-14)+' Q'+(mx-38)+' '+my+' '+(gx-30)+' '+(gy+26)+' L'+(gx+30)+' '+(gy+26)+' Q'+(mx+38)+' '+my+' '+(tx+16)+' '+(ty-14)+'Z';
+  var h='<svg viewBox="0 0 '+W+' '+H+'" class="hole'+(big?" big":"")+'"><rect width="'+W+'" height="'+H+'" rx="14" fill="#2f6e44"/><rect width="'+W+'" height="26" rx="14" fill="#1d4a2d"/><rect y="14" width="'+W+'" height="12" fill="#1d4a2d"/>';
+  if(par>3)h+='<path d="'+fw+'" fill="#5fae6e"/>';
+  var water=R()<.45,bunk=1+Math.floor(R()*3);
+  if(water){var wy=par==3?gy+50:my+(R()<.5?-30:30),wx=R()<.5?28:W-28;h+='<ellipse cx="'+(par==3?gx:wx)+'" cy="'+wy+'" rx="'+(par==3?44:22)+'" ry="'+(par==3?14:40)+'" fill="#3d8fd1" opacity=".9"/>'}
+  for(var b=0;b<bunk;b++){var bx=gx+(b%2?34:-34),by=gy+10+b*6;h+='<ellipse cx="'+bx+'" cy="'+by+'" rx="11" ry="7" fill="#efe1b0"/>'}
+  if(par>3&&R()<.6)h+='<ellipse cx="'+(mx+(R()<.5?-30:30))+'" cy="'+(my+18)+'" rx="12" ry="8" fill="#efe1b0"/>';
+  h+='<ellipse cx="'+gx+'" cy="'+gy+'" rx="26" ry="19" fill="#86d08f"/><line x1="'+gx+'" y1="'+(gy-26)+'" x2="'+gx+'" y2="'+gy+'" stroke="#fff" stroke-width="2"/><path d="M'+gx+' '+(gy-26)+' l14 5 l-14 5z" fill="#E0262E"/>';
+  h+='<rect x="'+(tx-12)+'" y="'+(ty-6)+'" width="24" height="12" rx="3" fill="#86d08f"/><circle cx="'+tx+'" cy="'+ty+'" r="3" fill="#fff"/>';
+  h+='<text x="10" y="18" class="ht">Lỗ '+(i+1)+' · Par '+par+'</text><text x="'+(W-10)+'" y="18" text-anchor="end" class="ht">'+y+' yd</text>';
+  if(c.si&&c.si[i])h+='<text x="10" y="'+(H-8)+'" class="ht sm">Độ khó '+c.si[i]+'/18</text>';
+  h+='<text x="'+(W-10)+'" y="'+(H-8)+'" text-anchor="end" class="ht sm">minh hoạ giả định</text></svg>';return h}
+function miniCourse(cid,tee){var c=course(cid);return'<div class="strip">'+c.par.map(function(p,i){return'<div class="mh" data-a="openHole" data-x="'+cid+'|'+i+'"><small>'+(i+1)+'</small><b>'+p+'</b><i>'+yards(c,i,tee)+'</i></div>'}).join("")+'</div><p class="mu small">Par '+sum(c.par)+' · '+sum(c.par.map(function(_,i){return yards(c,i,tee)}))+' yard (tee '+(tee=="W"||!tee?"Trắng":esc(tee))+') · bấm số lỗ để xem minh hoạ '+confTag(c)+'</p>'}
+
+/* ---------- tư vấn ---------- */
+function bag(){var b=S.bags[S.cur];if(!b){b={};CLUBS.forEach(function(c,i){b[c[0]]={on:c[0]!="Gỗ 5",d:c[1]}});S.bags[S.cur]=b}return b}
+function clubFor(d){var b=bag(),a=CLUBS.filter(function(c){return b[c[0]]&&b[c[0]].on&&b[c[0]].d>0&&c[0]!="Driver"}).map(function(c){return[c[0],b[c[0]].d]});if(!a.length)return null;return a.sort(function(p,q){return Math.abs(p[1]-d)-Math.abs(q[1]-d)})[0]}
+function holeHistory(cid,i){var a=[];mine("rounds").forEach(function(r){if(r.cid==cid){var v=myScore(r).s[i];if(v!=null)a.push(v-course(cid).par[i])}});return a}
+function advice(cid,i,tee,form){var c=course(cid),par=c.par[i],y=yards(c,i,tee),si=c.si&&c.si[i],hist=holeHistory(cid,i),ha=hist.length?avg(hist):null,b=bag(),drv=b.Driver&&b.Driver.on?b.Driver.d:210,out=[];
+  if(par==3){var k=clubFor(y);out.push("<b>Chiến thuật:</b> nhắm giữa green, không nhắm cờ nếu cờ sát mép/nước.");if(k)out.push("<b>Gậy gợi ý:</b> "+k[0]+" (~"+k[1]+" yd) cho "+y+" yd. Gió ngược hoặc lên dốc: thêm 1 gậy.")}
+  else{var rem=y-drv;if(par==4&&y<=320){var k2=clubFor(Math.max(150,y-110));out.push("<b>Chiến thuật:</b> par 4 ngắn – không cần driver. Tee bằng "+(k2?k2[0]:"gậy chắc tay")+" để còn ~100 yd vào green.")}
+    else if(par==5){var k3=clubFor(100);out.push("<b>Chiến thuật:</b> chia 3 cú. Tee driver vào fairway, cú 2 đặt bóng còn ~100 yd, cú 3 "+(k3?k3[0]:"wedge")+" vào green.")}
+    else{var k4=clubFor(rem);out.push("<b>Chiến thuật:</b> tee driver (~"+drv+" yd) ưu tiên fairway; còn ~"+Math.max(0,rem)+" yd"+(k4?" → "+k4[0]:"")+". Hụt green thì để bóng phía trước green.")}}
+  if(si&&si<=4)out.push("⚠️ Đây là lỗ <b>khó</b> của sân (độ khó "+si+"/18): chấp nhận bogey, tránh mạo hiểm.");
+  if(si&&si>=15)out.push("✅ Lỗ <b>dễ</b> (độ khó "+si+"/18): cơ hội lấy par/birdie.");
+  if(ha!==null)out.push("📊 Lịch sử của bạn ở lỗ này: <b class='"+(ha>1?"bad":"ok")+"'>"+sgn(ha)+"</b> gậy/par ("+hist.length+" lần)."+(ha>1?" Hay mất điểm – đánh an toàn.":""));
+  if(form!=null){if(form>=3)out.push("🧘 Các lỗ gần nhất đang +"+form+": hít thở sâu, chọn gậy chắc, đừng cố gỡ trong một cú.");else if(form<=0)out.push("🔥 Phong độ tốt ("+(form==0?"đúng par":sgn(form))+" ở các lỗ gần nhất) – giữ nhịp và routine.")}
+  var hn=S.notes[S.cur+"|"+cid+"|"+i],cn=S.notes[S.cur+"|"+cid];if(hn)out.push("📝 <b>Ghi chú của bạn:</b> "+esc(hn));if(cn&&i==0)out.push("📝 <b>Ghi chú sân:</b> "+esc(cn));
+  return"<ul class='adv'>"+out.map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul>"}
+
+/* ---------- PLAY: hôm nay / sắp tới / quét ---------- */
+function vPlay(){var h=seg("play",[["live","▶️ Hôm nay"],["up","📅 Sắp tới"],["scan","📷 Ghi bảng điểm"]]);return h+({live:vLive,up:vUp,scan:vScan})[UI.sub.play]()}
+function vLive(){var L=S.live;if(!L){var p=me(),d=UI.start||(UI.start={cid:(mine("upcoming")[0]||{}).cid||"SLS",tee:p.tee||"W",time:new Date().toTimeString().slice(0,5),cd:"",pl:{}});
+  var c=course(d.cid),h='<div class="card"><h2>Bắt đầu trận hôm nay</h2><label>Sân'+sel("st.cid",courseOpts(),d.cid)+'</label><div class="row2"><label>Tee'+sel("st.tee",teeOpts(c),d.tee)+'</label><label>Giờ tee<input type="time" data-c="st.time" value="'+d.time+'"></label></div><label>Caddie'+sel("st.cd",caddieOpts(),d.cd)+'</label>';
+  h+='<p><b>Chơi cùng</b> <input class="srch" placeholder="Tìm tên…" data-i="fsearch" value="'+esc(UI.fq||"")+'"></p><div class="chips">'+mine("friends").filter(function(f){return!UI.fq||(f.n+f.g).toLowerCase().indexOf(UI.fq.toLowerCase())>=0}).map(function(f){return'<button class="chip'+(d.pl[f.n]?" on":"")+'" data-a="tgPl" data-x="'+esc(f.n)+'">'+esc(f.n)+'</button>'}).join("")+'</div>';
+  h+='<button class="btn big" data-a="startLive">Bắt đầu ghi điểm</button></div><div class="card"><h2>Sân '+esc(c.n)+'</h2>'+miniCourse(d.cid,d.tee)+'</div>';return h}
+  var c=course(L.cid),i=L.i,par=c.par[i],m=L.pl[0],x=[];m.s.forEach(function(v,j){if(v!=null)x.push(v-c.par[j])});var form=x.length?sum(x.slice(-3)):null;
+  var h='<div class="card"><div class="lh"><div><h2>'+esc(c.n)+'</h2><span class="mu small">'+fdate(L.date)+' · tee '+L.time+(L.cd?' · '+esc(caddieName(L.cd)):"")+'</span></div><button class="btn g sm" data-a="finishLive">Kết thúc & lưu</button></div><div class="holes">'+c.par.map(function(_,j){var dn=L.pl.every(function(p){return p.s[j]!=null});return'<button class="hb'+(j==i?" on":dn?" done":"")+'" data-a="liveHole" data-x="'+j+'">'+(j+1)+'</button>'}).join("")+'</div></div>';
+  h+='<div class="card"><div class="lh"><h2>Lỗ '+(i+1)+' · Par '+par+' · '+yards(c,i,L.tee)+' yd</h2></div>';
+  L.pl.forEach(function(p,k){var pl=0,pp=0;p.s.forEach(function(v,j){if(v!=null){pl+=v;pp+=c.par[j]}});h+='<div class="sr"><div><b>'+esc(p.n)+'</b><small>'+(pp?sgn(pl-pp)+" (tổng "+pl+")":"chưa có điểm")+'</small></div><div class="stp"><button data-a="adj" data-x="'+k+'|-1">−</button><b>'+(p.s[i]==null?"–":p.s[i])+'</b><button data-a="adj" data-x="'+k+'|1">+</button></div></div>'});
+  h+='<div class="nav2"><button class="btn g" data-a="liveHole" data-x="'+Math.max(0,i-1)+'">◀ Lỗ trước</button><button class="btn" data-a="liveHole" data-x="'+Math.min(17,i+1)+'">Lỗ sau ▶</button></div><p class="mu small">Bấm + lần đầu sẽ điền bằng par. Lỗ để trống khi lưu được tính bằng par.</p></div>';
+  h+='<div class="card"><h2>🎯 Tư vấn lỗ '+(i+1)+'</h2><div class="hw">'+holeSVG(L.cid,i,L.tee)+'<div>'+advice(L.cid,i,L.tee,form)+(CAP.ai&&!focusOn()?'<button class="btn g" data-a="aiHole" data-x="'+L.cid+'|'+i+'">🤖 Hỏi Smart Caddie</button><div id="aiOut" class="tip" style="display:none;white-space:pre-wrap;margin-top:8px"></div>':'')+'</div></div>'+(i<17&&!focusOn()?'<details><summary>Lỗ kế tiếp: '+(i+2)+' · Par '+c.par[i+1]+' · '+yards(c,i+1,L.tee)+' yd</summary>'+advice(L.cid,i+1,L.tee,null)+'</details>':"")+'</div>';return h}
+function teeOpts(c){return[["W","Trắng (mặc định)"]].concat((c.tees||[]).filter(function(t){return!/white|trắng|regular/i.test(t[0])}).map(function(t){return[t[0],t[0]+" ~ "+t[1]+" yd (ước tính theo tỷ lệ)"]}))}
+
+function vUp(){var u=mine("upcoming").sort(function(a,b){return(a.date+a.time)<(b.date+b.time)?-1:1}),h='<div class="card"><div class="lh"><h2>Trận sắp tới</h2><button class="btn sm" data-a="editUp">+ Thêm</button></div>';
+  if(!u.length)h+='<p class="mu">Chưa có trận nào.</p>';
+  u.forEach(function(x){var c=course(x.cid);h+='<div class="li"><div data-a="openPlan" data-x="'+x.id+'"><b>'+esc(c.n)+'</b>'+(x.demo?' <span class="tag">mẫu</span>':"")+'<small>'+fdate(x.date)+' · tee '+x.time+(x.with&&x.with.length?' · cùng '+esc(x.with.join(", ")):"")+'</small></div><button class="ic" data-a="editUp" data-x="'+x.id+'">✏️</button></div>'});h+='</div>';
+  if(UI.plan){var p=S.upcoming.filter(function(x){return x.id==UI.plan})[0];if(p)h+=plan(p)}return h}
+function plan(u){var c=course(u.cid),t=u.time.split(":"),tm=+t[0]*60+ +t[1],f=function(m){m=(m+1440)%1440;return pad(Math.floor(m/60))+":"+pad(m%60)};
+  var early=tm<8*60,after=tm>=12*60,hard=c.si?c.par.map(function(_,i){return i}).filter(function(i){return c.si[i]&&c.si[i]<=4}):[],hist=mine("rounds").filter(function(r){return r.cid==u.cid});
+  var h='<div class="card"><h2>📋 Kế hoạch: '+esc(c.n)+' – '+fdate(u.date)+'</h2>';
+  h+='<div class="tl"><div><b>'+f(tm-8*60-60)+'</b> Đi ngủ (ngủ đủ 7–8 tiếng)</div><div><b>'+f(tm-150)+'</b> Thức dậy, uống nước</div><div><b>'+f(tm-120)+'</b> Ăn sáng nhẹ: tinh bột + đạm, tránh đồ nhiều dầu mỡ</div><div><b>'+f(tm-60)+'</b> Có mặt ở sân, check-in, gặp caddie'+(u.cd?' <b>'+esc(caddieName(u.cd))+'</b>':"")+'</div><div><b>'+f(tm-40)+'</b> Khởi động 10 phút + tập 20–30 bóng + putt 10 phút</div><div><b>'+u.time+'</b> Phát bóng lỗ 1</div></div>';
+  h+='<p class="tip">'+(early?"🌅 Tee sớm: mặc thêm áo khoác mỏng, sương làm bóng lăn ít – đánh dư khoảng cách tiếp cận.":after?"☀️ Tee chiều: chống nắng, uống nước mỗi 2–3 lỗ, mang muối/điện giải.":"🌤️ Tee giữa buổi: chú ý nắng và nước uống.")+' <i>(Gợi ý chung, không phải tư vấn y tế. Bản sau sẽ lấy dự báo thời tiết thật.)</i></p>';
+  if(hist.length)h+='<p>📊 Anh đã chơi sân này <b>'+hist.length+'</b> lần, TB '+sgn(avg(hist.map(over)))+' so với par.</p>';
+  if(hard.length)h+='<p>⚠️ Lỗ khó nhất (theo chỉ số khó): '+hard.map(function(i){return"lỗ "+(i+1)+" (par "+c.par[i]+")"}).join(", ")+'.</p>';
+  if(u.with&&u.with.length)h+='<p>👥 Chơi cùng: '+u.with.map(function(n){var fr=S.friends.filter(function(x){return x.n==n})[0];return esc(n)+(fr&&fr.h!=null?" (HC "+fr.h+")":"")+(fr&&fr.note?" – "+esc(fr.note):"")}).join("; ")+'</p>';
+  if(u.note)h+='<p>📝 '+esc(u.note)+'</p>';
+  var cn=S.notes[S.cur+"|"+u.cid];if(cn)h+='<p>📝 Ghi chú sân: '+esc(cn)+'</p>';
+  var b=bag(),n=CLUBS.filter(function(x){return b[x[0]]&&b[x[0]].on}).length,ac=S.acc[S.cur]||{};h+='<p>🎒 Túi gậy: <b>'+n+'/14</b> gậy'+(n>14?' <b class="bad">– quá 14 gậy!</b>':"")+'. Phụ kiện còn thiếu: '+(ACC.filter(function(a){return!ac[a]}).join(", ")||"đủ")+'.</p>';
+  h+='<h3>Sân hôm đó</h3>'+miniCourse(u.cid,u.tee)+'<button class="btn big" data-a="startFromUp" data-x="'+u.id+'">▶️ Bắt đầu trận này</button></div>';return h}
+
+function vScan(){var d=UI.scan,h='<div class="card"><h2>📷 Ghi bảng điểm giấy</h2><p class="mu">Chụp hoặc chọn ảnh bảng điểm để lưu kèm, rồi nhập số vào lưới. Ở bản xem thử, Smart Caddie đọc ảnh trực tiếp trong trang này (bạn sẽ được hỏi cho phép). Bản cài đặt chính thức sẽ dùng Claude API qua máy chủ riêng.</p><label class="btn g">Chọn / chụp ảnh<input type="file" accept="image/*" capture="environment" hidden data-f="scanImg"></label>'+(d&&d.img?'<img class="sp" src="'+d.img+'">'+(CAP.ai?'<button class="btn big" data-a="aiRead">🤖 Smart Caddie đọc ảnh</button>':'<p class="mu small">Đọc bằng AI chưa khả dụng ở trình xem này – bạn nhập tay bên dưới.</p>'):"")+(d&&d.ai?'<p class="tip">'+esc(d.ai)+'</p>':"")+'</div>';
+  if(!d){UI.scan=d={cid:"SLS",date:today(),time:"07:00",tee:"W",img:"",pl:[{n:(S.claimed||"Bạn"),me:1,s:Array(18).fill(null)}]}}
+  var c=course(d.cid);h+='<div class="card"><label>Sân'+sel("sc.cid",courseOpts(),d.cid)+'</label><div class="row2"><label>Ngày<input type="date" data-c="sc.date" value="'+d.date+'"></label><label>Giờ tee<input type="time" data-c="sc.time" value="'+d.time+'"></label></div>'+scoreGrid(c,d.pl,"sc")+'<div class="row2"><input placeholder="Thêm người chơi" data-i="scName"><button class="btn g" data-a="scAdd">+ Người</button></div><button class="btn big" data-a="scSave">Lưu trận vào lịch sử</button></div>';return h}
+function scoreGrid(c,pl,pre){var h='<div class="sc"><table><tr><th>Lỗ</th>'+c.par.map(function(_,i){return"<th>"+(i+1)+"</th>"}).join("")+'<th>Σ</th></tr><tr class="pr"><td>Par</td>'+c.par.map(function(p){return"<td>"+p+"</td>"}).join("")+"<td>"+sum(c.par)+"</td></tr>";
+  pl.forEach(function(p,k){h+="<tr><td>"+esc(p.n)+"</td>"+p.s.map(function(v,i){var cl=(p.u&&p.u.indexOf(i)>=0?" un":"")+(v==null?"":v<c.par[i]?" bi":v>c.par[i]+1?" db":"");return'<td><input class="sn'+cl+'" inputmode="numeric" value="'+(v==null?"":v)+'" data-c="'+pre+'.s|'+k+'|'+i+'"></td>'}).join("")+"<td><b>"+sum(p.s)+"</b></td></tr>"});return h+"</table></div>"}
+
+/* ---------- LỊCH SỬ ---------- */
+function vHist(){var rs=mine("rounds").sort(function(a,b){return a.date<b.date?1:-1});if(UI.rid){var r=S.rounds.filter(function(x){return x.id==UI.rid})[0];if(r)return roundDetail(r)}
+  var tt=rs.map(function(r){return tot(r,myScore(r))}),h='<div class="card"><div class="kp"><div><b>'+rs.length+'</b><span>Trận</span></div><div><b>'+(tt.length?Math.round(avg(tt)):"–")+'</b><span>Điểm TB</span></div><div><b>'+(tt.length?Math.min.apply(0,tt):"–")+'</b><span>Tốt nhất</span></div></div></div><div class="card"><h2>Các trận</h2>';
+  if(!rs.length)h+='<p class="mu">Chưa có trận. Ghi ở mục Trận → Hôm nay hoặc Ghi bảng điểm.</p>';
+  rs.forEach(function(r){var c=course(r.cid);h+='<div class="li" data-a="openRound" data-x="'+r.id+'"><div><b>'+esc(c.n)+'</b>'+(r.demo?' <span class="tag">mẫu</span>':"")+'<small>'+fdate(r.date)+' · '+r.time+(r.cd?' · '+esc(caddieName(r.cd)):"")+'</small></div><div class="sc2"><b>'+tot(r,myScore(r))+'</b><small>'+sgn(over(r))+'</small></div></div>'});h+='</div>';
+  var opp={};rs.forEach(function(r){var mt=tot(r,myScore(r));r.pl.forEach(function(p){if(p.me)return;var o=opp[p.n]=opp[p.n]||{w:0,l:0,d:0};var t=tot(r,p);if(mt<t)o.w++;else if(mt>t)o.l++;else o.d++})});
+  var ks=Object.keys(opp);if(ks.length)h+='<div class="card"><h2>Đối đầu</h2>'+ks.map(function(k){var o=opp[k];return'<div class="li"><div><b>'+esc(k)+'</b></div><div>Thắng '+o.w+' · Thua '+o.l+(o.d?' · Hoà '+o.d:"")+'</div></div>'}).join("")+'</div>';
+  var hl={};rs.forEach(function(r){var c=course(r.cid);myScore(r).s.forEach(function(v,i){if(v==null)return;var k=r.cid+"|"+i;(hl[k]=hl[k]||[]).push(v-c.par[i])})});
+  var worst=Object.keys(hl).filter(function(k){return hl[k].length>1}).sort(function(a,b){return avg(hl[b])-avg(hl[a])}).slice(0,5);
+  if(worst.length)h+='<div class="card"><h2>Lỗ hay mất điểm</h2>'+worst.map(function(k){var p=k.split("|");return'<div class="li" data-a="openHole" data-x="'+p[0]+'|'+p[1]+'"><div>'+esc(course(p[0]).n)+' – lỗ '+(+p[1]+1)+'</div><div class="bad">'+sgn(avg(hl[k]))+'/lần</div></div>'}).join("")+'</div>';
+  return h}
+function roundDetail(r){var c=course(r.cid);return'<div class="card"><button class="lnk" data-a="closeRound">◀ Lịch sử</button><h2>'+esc(c.n)+'</h2><div class="row2"><label>Ngày<input type="date" data-c="rd.date" value="'+r.date+'"></label><label>Giờ tee<input type="time" data-c="rd.time" value="'+r.time+'"></label></div><label>Caddie'+sel("rd.cd",caddieOpts(),r.cd)+'</label><label>Ghi chú<textarea data-c="rd.note" rows="2">'+esc(r.note||"")+'</textarea></label>'+scoreGrid(c,r.pl,"rd")+'<p class="mu small">Sửa trực tiếp các ô, tự lưu. Ô xanh: dưới par; ô đỏ: từ double bogey.</p><button class="btn red" data-a="delRound">Xoá trận này</button></div>'}
+
+/* ---------- SÂN ---------- */
+function vCourse(){var a=allCourses(),c=course(UI.cid)||COURSES.SLS,i=UI.hole,tee=me().tee||"W";
+  var h='<div class="card"><label>Chọn sân'+sel("cs.cid",courseOpts(),UI.cid)+'</label><h2>'+esc(c.n)+' '+confTag(c)+'</h2><p class="mu small">'+esc(c.club)+' · '+esc(c.area)+(c.des?' · TK: '+esc(c.des):"")+(c.yr?' · '+esc(c.yr):"")+'</p>';
+  if(c.tees)h+='<div class="sc"><table><tr><th>Tee</th><th>Yard</th><th>Rating/Slope</th></tr>'+c.tees.map(function(t){return"<tr><td>"+esc(t[0])+"</td><td>"+t[1]+"</td><td>"+(t[2]||"–")+"</td></tr>"}).join("")+'</table></div>';
+  h+='<p class="mu small">'+esc(c.note||"")+'</p>'+miniCourse(UI.cid,tee)+'<label>📝 Ghi chú của bạn về sân<textarea rows="2" data-c="note.c" placeholder="VD: green nhanh, gió chiều mạnh…">'+esc(S.notes[S.cur+"|"+UI.cid]||"")+'</textarea></label></div>';
+  h+='<div class="card" id="hc"><div class="holes">'+c.par.map(function(_,j){return'<button class="hb'+(j==i?" on":"")+'" data-a="cHole" data-x="'+j+'">'+(j+1)+'</button>'}).join("")+'</div><div class="hw">'+holeSVG(UI.cid,i,tee,1)+'<div>'+advice(UI.cid,i,tee,null)+(CAP.ai?'<button class="btn g" data-a="aiHole" data-x="'+UI.cid+'|'+i+'">🤖 Hỏi Smart Caddie về lỗ này</button><div id="aiOut" class="tip" style="display:none;white-space:pre-wrap;margin-top:8px"></div>':'')+'<label>📝 Ghi chú lỗ '+(i+1)+'<textarea rows="2" data-c="note.h" placeholder="VD: green dốc trái-phải, cờ sau thì đánh dư">'+esc(S.notes[S.cur+"|"+UI.cid+"|"+i]||"")+'</textarea></label></div></div><p class="mu small">Hình lỗ là <b>minh hoạ giả định</b> (vị trí nước/bunker không phải thật). Par, yard, độ khó lấy theo nguồn bên dưới.</p></div>';
+  h+='<div class="card"><h3>Nguồn số liệu (tra cứu 02/12/2026)</h3><ul class="small">'+(c.src||[]).map(function(s){return'<li>'+(s[1]?'<a href="'+s[1]+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>':esc(s[0]))+'</li>'}).join("")+'</ul><button class="btn g" data-a="addCourse">+ Thêm sân khác</button></div>';return h}
+
+/* ---------- THÊM ---------- */
+function vMore(){var s=UI.sub.more;if(s!="menu"){var f={fr:vFriends,cd:vCaddie,bag:vBag,prof:vProf,learn:vLearn,data:vData}[s];return'<button class="lnk" data-a="sub" data-x="more|menu">◀ Mục khác</button>'+f()}
+  return'<div class="grid">'+[["prof","⚙️","Cài đặt người dùng"],["fr","👥","Bạn chơi & khách"],["cd","🧢","Caddie"],["bag","🏌️","Túi gậy"],["learn","🎓","Học & hướng dẫn"],["data","💾","Sao lưu / đổi máy"]].map(function(x){return'<button class="tile" data-a="sub" data-x="more|'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+'</button>'}).join("")+'</div>'}
+function vProf(){var h='<div class="card"><h2>Hồ sơ người chơi</h2><p class="mu small">Mỗi bạn một hồ sơ; dữ liệu tách riêng theo hồ sơ. Anh Dũng có thể tạo hồ sơ để ghi nhận thay (cần bạn đồng ý).</p>';
+  S.profiles.forEach(function(p){h+='<div class="li"><div data-a="useProf" data-x="'+p.id+'"><b>'+esc(p.name)+'</b>'+(p.id==S.cur?' <span class="tag ok">đang dùng</span>':"")+'<small>HC '+p.hcp+' · mục tiêu '+p.goal+'</small></div><button class="ic" data-a="editProf" data-x="'+p.id+'">✏️</button></div>'});
+  return h+'<button class="btn" data-a="editProf">+ Thêm hồ sơ</button></div>'}
+function vFriends(){var fs=mine("friends"),h='<div class="card"><div class="lh"><h2>Bạn chơi & khách hàng</h2><button class="btn sm" data-a="editFr">+ Thêm</button></div>';
+  S.groups.forEach(function(g){var m=fs.filter(function(f){return f.g==g});h+='<h3>'+esc(g)+' ('+m.length+')</h3>'+(m.length?m.map(frRow).join(""):'<p class="mu small">Chưa có ai.</p>')});
+  var other=fs.filter(function(f){return S.groups.indexOf(f.g)<0});if(other.length)h+='<h3>Khác</h3>'+other.map(frRow).join("");
+  return h+'<div class="row2"><input placeholder="Tên nhóm mới" data-i="grpName"><button class="btn g" data-a="addGrp">+ Nhóm</button></div></div>'}
+function frRow(f){return'<div class="li"><div><b>'+esc(f.n)+'</b>'+(f.demo?' <span class="tag">mẫu</span>':"")+'<small>HC '+(f.h==null?"?":f.h)+(f.note?' · '+esc(f.note):"")+'</small></div><button class="ic" data-a="editFr" data-x="'+f.id+'">✏️</button></div>'}
+function vCaddie(){var cs=mine("caddies"),h='<div class="card"><div class="lh"><h2>Caddie</h2><button class="btn sm" data-a="editCd">+ Thêm</button></div><p class="mu small">Chỉ lưu thông tin công việc: tên/mã, sân, đánh giá, ghi chú.</p>';
+  var all=mine("rounds"),ga=all.length?avg(all.map(over)):0;
+  cs.forEach(function(c){var rr=all.filter(function(r){return r.cd==c.id}),a=rr.length?avg(rr.map(over)):null;h+='<div class="li"><div><b>'+esc(c.n)+'</b>'+(c.code?' #'+esc(c.code):"")+(c.demo?' <span class="tag">mẫu</span>':"")+'<small>'+"★".repeat(c.star||0)+"☆".repeat(5-(c.star||0))+(c.cid&&course(c.cid)?' · '+esc(course(c.cid).n):"")+(c.note?' · '+esc(c.note):"")+'<br>'+(rr.length?rr.length+' trận cùng, TB '+sgn(a)+' (chung '+sgn(ga)+')':'Chưa đi trận nào')+'</small></div><button class="ic" data-a="editCd" data-x="'+c.id+'">✏️</button></div>'});
+  if(!cs.length)h+='<p class="mu">Chưa có caddie.</p>';return h+'</div>'}
+function vBag(){var b=bag(),n=CLUBS.filter(function(c){return b[c[0]].on}).length,ac=S.acc[S.cur]||(S.acc[S.cur]={});
+  var h='<div class="card"><h2>Túi gậy ('+n+'/14)</h2>'+(n>14?'<p class="bad">Quá 14 gậy – vi phạm luật.</p>':"")+'<p class="mu small">Nhập khoảng cách bay (carry) thật của bạn – dùng để gợi ý chọn gậy.</p>';
+  CLUBS.forEach(function(c){var x=b[c[0]];h+='<div class="li"><label class="ck"><input type="checkbox" '+(x.on?"checked":"")+' data-c="bag.on|'+c[0]+'"> '+c[0]+'</label>'+(c[0]=="Putter"?"":'<span><input class="sn w" inputmode="numeric" value="'+x.d+'" data-c="bag.d|'+c[0]+'"> yd</span>')+'</div>'});
+  h+='</div><div class="card"><h2>Phụ kiện</h2>'+ACC.map(function(a){return'<div class="li"><label class="ck"><input type="checkbox" '+(ac[a]?"checked":"")+' data-c="acc|'+esc(a)+'"> '+esc(a)+'</label></div>'}).join("")+'</div>';return h}
+function vLearn(){var T=[["Chiến thuật sân (course management)","Mỗi lỗ quyết định một kế hoạch trước khi lên tee: điểm rơi an toàn, khoảng cách còn lại ưa thích (thường 90–110 yd). Với lỗ khó, chấp nhận bogey."],["Khoảng cách wedge","Đo carry thật của PW/GW/SW/LW, các gậy cách nhau đều 10–15 yd. Nhập ở Túi gậy để app gợi ý đúng."],["Routine putt","Đọc độ dốc từ phía thấp, chọn điểm nhắm, 2 lần vung thử, putt. Lặp lại cùng một nhịp mỗi lần."],["Nhịp swing","Tỷ lệ backswing:downswing khoảng 3:1 giúp chạm bóng ổn định. Tập với máy đếm nhịp."],["Chơi sân gió biển (Đồi Rồng, Vũ Yên)","Gió ngược: thêm 1–2 gậy, đánh bóng thấp, cầm gậy ngắn lại. Gió xuôi: bóng lăn xa, nhắm phía trước green."],["Sức khoẻ trên sân","Uống nước đều, khởi động kỹ, nghỉ đủ. Đây là gợi ý chung, không thay tư vấn y tế."]];
+  return'<div class="card"><h2>📖 Cách dùng nhanh</h2><ol class="small"><li><b>Trận → Hôm nay:</b> chọn sân, bạn chơi, caddie → ghi điểm từng lỗ, xem tư vấn và hình lỗ.</li><li><b>Trận → Sắp tới:</b> thêm lịch, xem kế hoạch giờ ngủ/đến sân/khởi động.</li><li><b>Trận → Ghi bảng điểm:</b> nhập lại bảng điểm giấy.</li><li><b>Sân:</b> số liệu thật từng lỗ, ghi chú riêng cho sân/lỗ.</li><li><b>Mục khác:</b> bạn chơi, caddie, túi gậy, sao lưu.</li><li>Mọi mục đều sửa được bằng nút ✏️.</li></ol></div><div class="card"><h2>🎓 Chuyên đề</h2>'+T.map(function(x){return"<details><summary>"+x[0]+"</summary><p>"+x[1]+"</p></details>"}).join("")+'<p class="mu small">Nội dung mẫu; bản thật nên có HLV cập nhật định kỳ kèm nguồn.</p></div>'}
+function fbList(){var f=(S.feedback||[]).filter(function(x){return x.pid==S.cur});if(!f.length)return'<p class="mu small">Chưa có.</p>';return f.slice(-5).reverse().map(function(x){return'<div class="li"><div>'+fdate(x.date)+' · trận '+RATE1[x.game-1][1]+' · app '+RATE2[x.app-1][1]+(x.tip?' · ☕ '+x.tip.toLocaleString("vi-VN")+"đ":"")+(x.txt?'<small>'+esc(x.txt)+'</small>':"")+'</div></div>'}).join("")}
+function vData(){return'<div class="card"><h2>💾 Dữ liệu của bạn</h2><p>Mặc định mọi dữ liệu lưu <b>ngay trên máy này</b>, dùng được khi mất mạng.</p><h3>Đổi điện thoại</h3><ol class="small"><li>Máy cũ: bấm <b>Tải tệp sao lưu</b> (gửi tệp qua Zalo/email cho chính mình).</li><li>Máy mới: mở ứng dụng → mục này → <b>Khôi phục từ tệp</b>.</li></ol><button class="btn" data-a="exportFile">⬇️ Tải tệp sao lưu</button><button class="btn g" data-a="copyBackup">📋 Sao chép mã sao lưu</button><p class="mu small">Nếu không tải được tệp (một số trình xem chặn tải xuống), dùng “Sao chép mã” rồi dán vào Zalo/Ghi chú. Máy mới: dán mã vào ô dưới và bấm Khôi phục.</p><textarea data-i="restoreTxt" rows="3" placeholder="Dán mã sao lưu vào đây"></textarea><button class="btn g" data-a="restoreTxt">Khôi phục từ mã đã dán</button><label class="btn g">⬆️ Khôi phục từ tệp<input type="file" accept=".json,application/json" hidden data-f="importFile"></label><h3>Google Sheet (lưu lâu dài)</h3><p class="mu small">Sẽ có ở bản cài đặt chính thức: bạn đăng nhập tài khoản Google , ứng dụng ghi vào Google Sheet trong Drive của chính bạn. Chưa bật ở bản xem thử.</p><button class="btn g" disabled>Kết nối Google Sheet (sắp có)</button><h3>Đánh giá & góp ý đã nhận</h3>'+fbList()+'<button class="btn g" data-a="previewTip">Xem thử màn hình mời ủng hộ</button><h3>Khác</h3><button class="btn g" data-a="clearDemo">Xoá dữ liệu mẫu</button><button class="btn red" data-a="resetAll">Xoá toàn bộ & nạp lại mẫu</button></div>'}
+
+/* ---------- FORM (sheet sửa thông tin) ---------- */
+function form(title,fields,val,onSave,onDel){var h='<div class="sheet"><h2>'+esc(title)+'</h2>';fields.forEach(function(f){var v=val[f.k]==null?"":val[f.k];h+='<label>'+f.l;
+  if(f.t=="select")h+='<select name="'+f.k+'">'+f.o.map(function(o){return'<option value="'+esc(o[0])+'"'+(o[0]==v?" selected":"")+'>'+esc(o[1])+'</option>'}).join("")+'</select>';
+  else if(f.t=="multi")h+=(f.o.length>5?'<input class="srch2" placeholder="🔍 Tìm tên người chơi cùng…" oninput="var q=this.value.toLowerCase();[].forEach.call(this.nextElementSibling.children,function(c){c.style.display=c.textContent.toLowerCase().indexOf(q)<0?\'none\':\'\'})">':'')+'<div class="chips">'+f.o.map(function(o){return'<label class="chip'+(v.indexOf(o)>=0?" on":"")+'"><input type="checkbox" name="'+f.k+'" value="'+esc(o)+'"'+(v.indexOf(o)>=0?" checked":"")+' hidden onchange="this.parentNode.classList.toggle(\'on\',this.checked)">'+esc(o)+(f.k=="with"&&window.statTxt?'<small class="cs">'+esc(statTxt(o))+'</small>':'')+'</label>'}).join("")+'</div><div class="row2"><input class="addn" placeholder="Thêm tên mới" list="dlNames"><button type="button" class="btn g" data-a="formAddName" data-x="'+f.k+'">+ Thêm</button></div>';
+  else if(f.t=="area")h+='<textarea name="'+f.k+'" rows="3">'+esc(v)+'</textarea>';
+  else if(f.t=="photo")h+='<input type="file" accept="image/*" name="'+f.k+'">';
+  else h+='<input name="'+f.k+'" type="'+(f.t||"text")+'"'+(f.t=="number"?' step="any" inputmode="decimal"':"")+' value="'+esc(v)+'">';h+='</label>'});
+  h+='<div class="row2"><button class="btn g" data-a="closeSheet">Huỷ</button><button class="btn" id="fsave">Lưu</button></div>'+(onDel?'<button class="btn red" id="fdel">Xoá</button>':"")+'</div>';
+  var m=$("#modal");m.innerHTML=h;m.className="on";
+  $("#fsave").onclick=function(){var o={};fields.forEach(function(f){if(f.t=="multi"){o[f.k]=[].slice.call(m.querySelectorAll('input[name="'+f.k+'"]:checked')).map(function(x){return x.value})}else if(f.t=="photo"){}else{var el=m.querySelector('[name="'+f.k+'"]');o[f.k]=f.t=="number"?(el.value===""?null:+el.value):el.value.trim()}});
+    var ph=fields.filter(function(f){return f.t=="photo"})[0],fi=ph&&m.querySelector('[name="'+ph.k+'"]').files[0];
+    if(fi){shrink(fi,160,function(d){o[ph.k]=d;done()})}else done();function done(){if(onSave(o)!==false){closeSheet();render()}}};
+  if(onDel)$("#fdel").onclick=function(){if($("#fdel").dataset.sure){onDel();closeSheet();render()}else{$("#fdel").dataset.sure=1;$("#fdel").textContent="Bấm lần nữa để xác nhận xoá"}}}
+function fallbackCopy(t){var a=document.querySelector('[data-i="restoreTxt"]');if(a){a.value=t;a.select();toast("Đã đưa mã vào ô bên dưới – nhấn giữ để sao chép")}}
+var CAP={};
+function dataBlob(u){var p=u.split(","),bin=atob(p[1]),a=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:"image/jpeg"})}
+function closeSheet(){$("#modal").className="";$("#modal").innerHTML=""}
+function shrink(file,max,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,max/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=im.width*k;cv.height=im.height*k;cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);cb(cv.toDataURL("image/jpeg",.8))};im.src=r.result};r.readAsDataURL(file)}
+
+/* ---------- HÀNH ĐỘNG ---------- */
+var A={
+sub:function(x){var p=x.split("|");UI.sub[p[0]]=p[1];if(p[0]=="play")UI.plan=null;render()},
+go:function(x){var p=x.split("|");UI.tab=p[0];if(p[1])UI.sub[p[0]]=p[1];UI.rid=null;render()},
+clearDemo:function(){clearAllDemo();toast("Đã xoá toàn bộ dữ liệu mẫu");render()},
+resetAll:function(x,b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Bấm lần nữa để xoá toàn bộ";return}localStorage.removeItem(KEY);seed();UI.tab="home";render()},
+openHole:function(x){var p=x.split("|");UI.tab="course";UI.cid=p[0];UI.hole=+p[1];closeSheet();render();setTimeout(function(){var e=$("#hc");e&&e.scrollIntoView()},50)},
+cHole:function(x){UI.hole=+x;render();setTimeout(function(){var e=$("#hc");e&&e.scrollIntoView()},30)},
+tgPl:function(n){var d=UI.start;d.pl[n]=!d.pl[n];render()},
+startLive:function(){var d=UI.start;S.live={id:uid("r"),pid:S.cur,date:today(),time:d.time,cid:d.cid,tee:d.tee,cd:d.cd,i:0,note:"",pl:[{n:(S.claimed||"Bạn"),me:1,s:Array(18).fill(null)}].concat(Object.keys(d.pl).filter(function(k){return d.pl[k]}).map(function(n){return{n:n,s:Array(18).fill(null)}}))};UI.start=null;var t=d.time.split(":"),dd=new Date();dd.setHours(+t[0],+t[1],0,0);S.focus={on:true,until:Math.max(Date.now()+30*60000,dd.getTime()+EST_MIN*60000)};toast("Đã bật chế độ tập trung – bấm 🎯 để tắt bất cứ lúc nào");render()},
+adj:function(x){var p=x.split("|"),L=S.live,a=L.pl[+p[0]].s,par=course(L.cid).par[L.i];a[L.i]=a[L.i]==null?par:Math.max(1,a[L.i]+ +p[1]);render()},
+liveHole:function(x){S.live.i=+x;render()},
+finishLive:function(x,b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Bấm lần nữa để lưu";return}var L=S.live,c=course(L.cid);L.pl.forEach(function(p){p.s=p.s.map(function(v,i){return v==null?c.par[i]:v})});delete L.i;realize("rounds");S.rounds.push(L);S.live=null;S.focus={on:false,until:0};UI.tab="hist";render();rateSheet(L.id)},
+openPlan:function(x){UI.tab="play";UI.sub.play="up";UI.plan=x;render();setTimeout(function(){var c=document.querySelectorAll(".card");c[c.length-1].scrollIntoView()},50)},
+startFromUp:function(x){var u=S.upcoming.filter(function(v){return v.id==x})[0],pl={};(u.with||[]).forEach(function(n){pl[n]=true});UI.start={cid:u.cid,tee:u.tee||"W",time:u.time,cd:u.cd||"",pl:pl};UI.sub.play="live";UI.plan=null;render()},
+editUp:function(x){var u=x?S.upcoming.filter(function(v){return v.id==x})[0]:{date:addDays(7),time:"06:30",cid:"SLS",tee:me().tee||"W",cd:"",with:[],note:""};
+  form(x?"Sửa trận sắp tới":"Thêm trận sắp tới",[{k:"date",l:"Ngày",t:"date"},{k:"time",l:"Giờ tee",t:"time"},{k:"cid",l:"Sân",t:"select",o:courseOpts()},{k:"cd",l:"Caddie",t:"select",o:caddieOpts()},{k:"with",l:"Chơi cùng",t:"multi",o:mine("friends").map(function(f){return f.n})},{k:"note",l:"Ghi chú",t:"area"}],u,
+  function(o){(o.with||[]).forEach(function(n){ensureFriend(n)});if(x){for(var k in o)u[k]=o[k];u.demo=false}else{realize("upcoming");o.id=uid("u");o.pid=S.cur;o.tee=me().tee||"W";S.upcoming.push(o)}},x?function(){S.upcoming=S.upcoming.filter(function(v){return v.id!=x});UI.plan=null}:null)},
+openRound:function(x){UI.rid=x;render()},closeRound:function(){UI.rid=null;render()},
+delRound:function(x,b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Bấm lần nữa để xoá";return}S.rounds=S.rounds.filter(function(r){return r.id!=UI.rid});UI.rid=null;render()},
+scAdd:function(){var e=document.querySelector('[data-i="scName"]'),n=e.value.trim();if(n){UI.scan.pl.push({n:n,s:Array(18).fill(null)});render()}},
+scSave:function(){var d=UI.scan,c=course(d.cid);if(!d.pl[0].s.some(function(v){return v!=null})){toast("Chưa nhập điểm nào");return}realize("rounds");S.rounds.push({id:uid("r"),pid:S.cur,date:d.date,time:d.time,cid:d.cid,tee:d.tee,cd:"",note:"",pl:d.pl.map(function(p,k){return{n:p.n,me:k==0?1:0,s:p.s.map(function(v,i){return v==null?c.par[i]:v})}})});UI.scan=null;UI.tab="hist";toast("Đã lưu trận");render()},
+useProf:function(x){S.cur=x;UI.start=null;render();toast("Đang dùng hồ sơ "+me().name)},
+editProf:function(x){var p=x?S.profiles.filter(function(v){return v.id==x})[0]:{name:"",hcp:20,goal:95,tee:"W"};
+  form(x?"Sửa hồ sơ":"Thêm hồ sơ",[{k:"name",l:"Tên hiển thị"},{k:"hcp",l:"Handicap",t:"number"},{k:"goal",l:"Mục tiêu điểm/trận",t:"number"},{k:"tee",l:"Tee hay đánh",t:"select",o:[["W","Trắng"],["Blue","Xanh"],["Red","Đỏ"],["Gold","Vàng"]]},{k:"photo",l:"Ảnh đại diện",t:"photo"}],p,
+  function(o){if(!o.name){toast("Cần nhập tên");return false}if(x){for(var k in o)if(k!="photo")p[k]=o[k];if(o.photo)p.photo=o.photo;p.demo=false}else{var np={id:uid("p"),photo:""};for(var k2 in o)np[k2]=o[k2];if(!np.photo)np.photo="";S.profiles.push(np);
+    var dp=S.profiles.filter(function(v){return v.demo})[0];if(dp){S.profiles=S.profiles.filter(function(v){return!v.demo});["rounds","upcoming","friends","caddies"].forEach(function(c){S[c]=S[c].filter(function(v){return v.pid!=dp.id})})}S.cur=np.id}},
+  x&&S.profiles.length>1?function(){S.profiles=S.profiles.filter(function(v){return v.id!=x});["rounds","upcoming","friends","caddies"].forEach(function(c){S[c]=S[c].filter(function(v){return v.pid!=x})});S.cur=S.profiles[0].id}:null)},
+editFr:function(x){var f=x?S.friends.filter(function(v){return v.id==x})[0]:{n:"",g:S.groups[0],h:null,note:""};
+  form(x?"Sửa bạn chơi":"Thêm bạn chơi / khách",[{k:"n",l:"Tên"},{k:"g",l:"Nhóm",t:"select",o:S.groups.map(function(g){return[g,g]})},{k:"h",l:"Handicap",t:"number"},{k:"note",l:"Ghi chú (lối chơi, sở thích)",t:"area"}],f,
+  function(o){if(!o.n){toast("Cần nhập tên");return false}if(x){var old=f.n;for(var k in o)f[k]=o[k];f.demo=false;if(old!=o.n)S.rounds.forEach(function(r){r.pl.forEach(function(p){if(p.n==old)p.n=o.n})})}else{realize("friends");o.id=uid("f");o.pid=S.cur;S.friends.push(o)}},
+  x?function(){S.friends=S.friends.filter(function(v){return v.id!=x})}:null)},
+addGrp:function(){var e=document.querySelector('[data-i="grpName"]'),n=e.value.trim();if(n&&S.groups.indexOf(n)<0){S.groups.push(n);render()}},
+editCd:function(x){var c=x?S.caddies.filter(function(v){return v.id==x})[0]:{n:"",code:"",cid:UI.cid,star:4,note:""};
+  form(x?"Sửa caddie":"Thêm caddie",[{k:"n",l:"Tên caddie"},{k:"code",l:"Mã số"},{k:"cid",l:"Sân",t:"select",o:courseOpts()},{k:"star",l:"Đánh giá",t:"select",o:[[5,"★★★★★"],[4,"★★★★"],[3,"★★★"],[2,"★★"],[1,"★"]]},{k:"note",l:"Ghi chú công việc",t:"area"}],c,
+  function(o){if(!o.n){toast("Cần nhập tên");return false}o.star=+o.star;if(x){for(var k in o)c[k]=o[k];c.demo=false}else{realize("caddies");o.id=uid("c");o.pid=S.cur;S.caddies.push(o)}},
+  x?function(){S.caddies=S.caddies.filter(function(v){return v.id!=x})}:null)},
+addCourse:function(){form("Thêm sân (nhập từ scorecard)",[{k:"n",l:"Tên sân"},{k:"area",l:"Địa điểm"},{k:"par",l:"Par 18 lỗ, cách nhau dấu phẩy"},{k:"y",l:"Yard 18 lỗ (tee trắng), dấu phẩy"},{k:"si",l:"Chỉ số khó 18 lỗ (không bắt buộc)"}],{},
+  function(o){var par=o.par.split(/[ ,;]+/).map(Number),y=o.y.split(/[ ,;]+/).map(Number),si=o.si?o.si.split(/[ ,;]+/).map(Number):null;if(!o.n||par.length!=18||y.length!=18){toast("Cần tên + đủ 18 par và 18 yard");return false}
+    var id=uid("C");S.customCourses[id]={n:o.n,club:o.n,area:o.area,par:par,y:y,si:si&&si.length==18?si:null,conf:"real",note:"Do người dùng nhập từ scorecard.",src:[]};UI.cid=id;UI.hole=0})},
+closeSheet:closeSheet,
+copyBackup:function(){var t=JSON.stringify(S);try{navigator.clipboard.writeText(t).then(function(){toast("Đã sao chép mã sao lưu")},function(){fallbackCopy(t)})}catch(e){fallbackCopy(t)}},
+restoreTxt:function(){var v=document.querySelector('[data-i="restoreTxt"]').value;try{var d=JSON.parse(v);if(d.v!=2||!d.profiles)throw 0;S=d;render();toast("Đã khôi phục dữ liệu")}catch(e){toast("Mã không hợp lệ")}},
+exportFile:function(){var t=JSON.stringify(S,null,1),fn="smart-caddie-saoluu-"+today()+".json";if(CAP.dl){CAP.dl.save({filename:fn,data:new Blob([t],{type:"application/json"})}).then(function(){toast("Đã lưu tệp sao lưu")},function(){toast("Chưa lưu được tệp – dùng Sao chép mã")})}else{try{var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"application/json"}));a.download=fn;document.body.appendChild(a);a.click();a.remove();toast("Đã tạo tệp sao lưu")}catch(e){fallbackCopy(t)}}},
+aiRead:function(x,b){var d=UI.scan;if(!CAP.ai||!d.img)return;b.disabled=true;b.textContent="Smart Caddie đang đọc ảnh…";var names=Object.keys(allCourses()).map(function(k){return k+"="+allCourses()[k].n}).join("; ");
+  CAP.ai.json("Đây là ảnh một bảng điểm golf (có thể viết tay, tiếng Việt). Hãy đọc và trả về DUY NHẤT JSON dạng {\"course\":mã sân đoán được hoặc null,\"date\":\"YYYY-MM-DD\" hoặc null,\"players\":[{\"name\":tên,\"scores\":[18 số gậy, null nếu không đọc được],\"unsure\":[chỉ số lỗ 0-17 đọc không chắc]}],\"unclear_names\":[tên viết tay không rõ]}. Danh sách mã sân: "+names+". Không bịa số: ô không rõ để null.",{images:[dataBlob(d.img)],modelTier:"complex"}).then(function(r){try{if(r.course&&course(r.course))d.cid=r.course;if(r.date&&/^\d{4}-\d\d-\d\d$/.test(r.date))d.date=r.date;d.pl=(r.players||[]).map(function(p,k){var sc=(p.scores||[]).slice(0,18).map(function(v){return v==null||isNaN(+v)?null:+v});while(sc.length<18)sc.push(null);return{n:String(p.name||("Người "+(k+1))).slice(0,40),me:k==0?1:0,s:sc,u:p.unsure||[]}});if(!d.pl.length)throw 0;d.ai="Smart Caddie đã đọc "+d.pl.length+" người chơi. Ô viền cam là chỗ chưa chắc – bạn kiểm tra rồi bấm Lưu."+((r.unclear_names||[]).length?" Tên chưa rõ: "+r.unclear_names.join(", "):"");render()}catch(e){d.ai="Không đọc được bảng điểm từ ảnh này – bạn nhập tay giúp em.";render()}},function(e){d.ai=e&&e.code=="not_granted"?"Chưa cho phép dùng Smart Caddie trên trang này.":"Smart Caddie chưa đọc được ảnh (lỗi "+(e&&e.code||"")+").";render()})},
+aiHole:function(x,b){if(!CAP.ai)return;var p=x.split("|"),cid=p[0],i=+p[1],c=course(cid),m=me(),bg=bag(),hist=holeHistory(cid,i);b.disabled=true;b.textContent="Claude đang suy nghĩ…";
+  var ctx={san:c.n,lo:i+1,par:c.par[i],yard_tee_trang:c.y[i],do_kho:c.si?c.si[i]:null,handicap:m.hcp,tui_gay:CLUBS.filter(function(k){return bg[k[0]].on}).map(function(k){return k[0]+" "+bg[k[0]].d+"yd"}),lich_su_tren_par:hist,ghi_chu_lo:S.notes[S.cur+"|"+cid+"|"+i]||"",ghi_chu_san:S.notes[S.cur+"|"+cid]||"",ghi_chu_nguon:c.note};
+  CAP.ai("Bạn là Smart Caddie – caddie golf chuyên nghiệp, nói tiếng Việt, xưng em, gọi người chơi là bạn. Dựa trên dữ liệu sau, cho lời khuyên ngắn gọn (tối đa 6 gạch đầu dòng): chiến thuật, chọn gậy cụ thể theo túi gậy, điều cần tránh, một lưu ý kỹ thuật. Không bịa chi tiết địa hình (vị trí nước/bunker) vì không có dữ liệu – nếu cần thì nói bạn hỏi caddie tại sân. Dữ liệu: "+JSON.stringify(ctx),{modelTier:"default"}).then(function(r){var o=document.getElementById("aiOut");if(o){o.textContent=r.text;o.style.display="block"}b.textContent="Hỏi lại Smart Caddie";b.disabled=false},function(e){b.textContent=e&&e.code=="not_granted"?"Chưa cho phép dùng Smart Caddie":"Smart Caddie chưa trả lời được";b.disabled=false})},
+
+};
+/* thay đổi ô nhập */
+function onChange(k,el){var v=el.type=="checkbox"?el.checked:el.value,p=k.split("|"),num=function(){return v===""?null:+v};
+  if(k.indexOf("st.")==0){UI.start[k.slice(3)]=v;if(k=="st.cid")UI.start.tee="W";render();return}
+  if(k.indexOf("sc.s")==0){UI.scan.pl[+p[1]].s[+p[2]]=num();render();return}
+  if(k.indexOf("sc.")==0){UI.scan[k.slice(3)]=v;render();return}
+  if(k.indexOf("rd.")==0){var r=S.rounds.filter(function(x){return x.id==UI.rid})[0];r.demo=false;if(p[0]=="rd.s")r.pl[+p[1]].s[+p[2]]=num();else r[k.slice(3)]=v;render();return}
+  if(k=="cs.cid"){UI.cid=v;UI.hole=0;render();return}
+  if(k=="note.c"){S.notes[S.cur+"|"+UI.cid]=v;save();toast("Đã lưu ghi chú");return}
+  if(k=="note.h"){S.notes[S.cur+"|"+UI.cid+"|"+UI.hole]=v;save();toast("Đã lưu ghi chú");return}
+  if(p[0]=="bag.on"){bag()[p[1]].on=v;render();return}if(p[0]=="bag.d"){bag()[p[1]].d=+v||0;save();return}
+  if(p[0]=="acc"){(S.acc[S.cur]=S.acc[S.cur]||{})[p[1]]=v;save();return}}
+function onFile(k,el){var f=el.files[0];if(!f)return;
+  if(k=="scanImg"){shrink(f,1800,function(d){UI.scan.img=d;UI.scan.ai="";render()})}
+  if(k=="importFile"){var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(d.v!=2||!d.profiles)throw 0;S=d;render();toast("Đã khôi phục dữ liệu")}catch(e){toast("Tệp không hợp lệ")}};r.readAsText(f)}}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(b){e.preventDefault();A[b.dataset.a](b.dataset.x,b)}if(e.target.id=="modal")closeSheet()});
+document.addEventListener("change",function(e){var t=e.target;if(t.dataset.c)onChange(t.dataset.c,t);if(t.dataset.f)onFile(t.dataset.f,t)});
+document.addEventListener("input",function(e){if(e.target.dataset.i=="fsearch"){UI.fq=e.target.value;var p=e.target.selectionStart;render();var n=document.querySelector('[data-i="fsearch"]');n.focus();n.setSelectionRange(p,p)}});
+document.addEventListener("DOMContentLoaded",function(){load();render();$("#focusBtn").onclick=function(){A.focusToggle()};
+  document.querySelectorAll("#nav button").forEach(function(b){b.onclick=function(){UI.tab=b.dataset.t;UI.rid=null;if(b.dataset.t=="more")UI.sub.more="menu";render()}});
+  if(window.claude&&claude.use){claude.use("downloads").then(function(d){CAP.dl=d}).catch(function(){});claude.use("sample").then(function(a){if(a&&a.limits){a.limits().then(function(l){if(l&&l.images){CAP.ai=a;render()}else{CAP.ai=a;render()}},function(){})}else if(a){CAP.ai=a;render()}}).catch(function(){})}
+  $("#whoBtn").onclick=function(){UI.tab="more";UI.sub.more="prof";render()}});
+
+/* ===== v3: mệnh & màu, cài đặt người dùng, chế độ tập trung, so sánh bạn chơi, đánh giá & ủng hộ ===== */
+var CAN=["Giáp","Ất","Bính","Đinh","Mậu","Kỷ","Canh","Tân","Nhâm","Quý"],CHI=["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"];
+var NAPAM=["Hải Trung Kim","Lư Trung Hỏa","Đại Lâm Mộc","Lộ Bàng Thổ","Kiếm Phong Kim","Sơn Đầu Hỏa","Giản Hạ Thủy","Thành Đầu Thổ","Bạch Lạp Kim","Dương Liễu Mộc","Tuyền Trung Thủy","Ốc Thượng Thổ","Tích Lịch Hỏa","Tùng Bách Mộc","Trường Lưu Thủy","Sa Trung Kim","Sơn Hạ Hỏa","Bình Địa Mộc","Bích Thượng Thổ","Kim Bạch Kim","Phú Đăng Hỏa","Thiên Hà Thủy","Đại Trạch Thổ","Thoa Xuyến Kim","Tang Đố Mộc","Đại Khê Thủy","Sa Trung Thổ","Thiên Thượng Hỏa","Thạch Lựu Mộc","Đại Hải Thủy"];
+/* Màu theo quan niệm ngũ hành dân gian: màu bản mệnh + màu của hành tương sinh */
+var THEME={
+ "Thổ":{b:"#6E3F17",b2:"#B5782C",a:"#D7322E",sky:"#C9913F",hint:"vàng đất, nâu (bản mệnh); đỏ, cam (Hỏa sinh Thổ)"},
+ "Kim":{b:"#4A5160",b2:"#8C96A8",a:"#C9A227",sky:"#A9B2C2",hint:"trắng, xám, bạc (bản mệnh); vàng, nâu đất (Thổ sinh Kim)"},
+ "Thủy":{b:"#0B1F4D",b2:"#1F57B8",a:"#C3CAD6",sky:"#2D63C4",hint:"đen, xanh dương (bản mệnh); trắng, bạc (Kim sinh Thủy)"},
+ "Mộc":{b:"#14532D",b2:"#2E8B57",a:"#1F57B8",sky:"#3A9A63",hint:"xanh lá (bản mệnh); đen, xanh dương (Thủy sinh Mộc)"},
+ "Hỏa":{b:"#7F1D1D",b2:"#C0392B",a:"#7B3FA0",sky:"#D0533F",hint:"đỏ, hồng, tím (bản mệnh); xanh lá (Mộc sinh Hỏa)"}};
+function menh(year,beforeTet){year=+year;if(!year||year<1900)return null;var y=(beforeTet===true||beforeTet==="1"||beforeTet===1)?year-1:year,i=((y-4)%60+60)%60,na=NAPAM[Math.floor(i/2)];
+  return{can:CAN[i%10],chi:CHI[i%12],napam:na,hanh:na.split(" ").pop(),year:y}}
+function curMenh(){var p=me();return menh(p.birth||1969,p.beforeTet)||menh(1969)}
+function logoSVG(t){return'<svg viewBox="0 0 512 512" aria-hidden="true"><defs><clipPath id="lc"><circle cx="256" cy="246" r="168"/></clipPath></defs><rect width="512" height="512" rx="112" fill="'+t.b+'"/><circle cx="256" cy="246" r="168" fill="'+t.sky+'"/><g clip-path="url(#lc)" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="7"><ellipse cx="256" cy="246" rx="74" ry="168"/><ellipse cx="256" cy="246" rx="140" ry="168"/><path d="M88 186h336M88 120h336"/></g><g clip-path="url(#lc)"><path d="M60 330C150 262 250 268 330 300C380 320 420 300 460 284V440H60Z" fill="#3FA35B"/><path d="M60 372C170 318 300 330 460 352V440H60Z" fill="#2E8048"/></g><rect x="296" y="128" width="8" height="180" rx="4" fill="#fff"/><path d="M304 132L384 156L304 182Z" fill="'+t.a+'"/><circle cx="214" cy="318" r="22" fill="#fff"/><path d="M96 330A176 176 0 1 1 416 330" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/><path d="M120 404Q256 470 392 404" fill="none" stroke="'+t.a+'" stroke-width="12" stroke-linecap="round"/></svg>'}
+function applyTheme(){var m=curMenh(),t=THEME[m.hanh],r=document.documentElement.style;r.setProperty("--b",t.b);r.setProperty("--b2",t.b2);r.setProperty("--r",t.a);
+  $("#logo").innerHTML=logoSVG(t);var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=t.b}
+
+/* ---------- Cài đặt người dùng ---------- */
+function vProf(){var p=me(),m=curMenh(),t=THEME[m.hanh];
+  var h='<div class="card"><h2>⚙️ Cài đặt người dùng</h2><div class="pf"><div class="pfl">'+logoSVG(t)+'</div><div><b>'+esc(p.name)+'</b><br><span class="mu small">Sinh năm '+(p.birth||"?")+' · tuổi '+m.can+' '+m.chi+' · mệnh <b>'+m.hanh+'</b> ('+m.napam+')</span><br><span class="small">Màu hợp: '+t.hint+'</span><br><span class="small">HDC hiện tại: <b>'+p.hcp+'</b> · mục tiêu '+p.goal+'</span></div></div><button class="btn" data-a="editProf" data-x="'+p.id+'">✏️ Sửa thông tin của bạn</button><p class="mu small">Màu ứng dụng và logo đổi theo mệnh của người đang dùng (theo quan niệm ngũ hành dân gian, chỉ để tham khảo). Mặc định: mệnh Thổ – tuổi 1969. Sinh trước Tết âm lịch thì chọn "Có" để tính đúng tuổi âm.</p></div>';
+  h+='<div class="card"><h2>👤 Các hồ sơ trên máy này</h2><p class="mu small">Mỗi bạn một hồ sơ, dữ liệu tách riêng. Anh Dũng chỉ ghi nhận thay khi bạn đồng ý.</p>';
+  S.profiles.forEach(function(x){var mm=menh(x.birth||1969,x.beforeTet);h+='<div class="li"><div data-a="useProf" data-x="'+x.id+'"><b>'+esc(x.name)+'</b>'+(x.id==S.cur?' <span class="tag ok">đang dùng</span>':"")+'<small>'+(x.birth||"?")+' · mệnh '+mm.hanh+' · HDC '+x.hcp+'</small></div><button class="ic" data-a="editProf" data-x="'+x.id+'">✏️</button></div>'});
+  return h+'<button class="btn g" data-a="editProf">+ Thêm hồ sơ</button></div>'}
+A.editProf=function(x){var p=x?S.profiles.filter(function(v){return v.id==x})[0]:{name:"",birth:1969,beforeTet:"0",hcp:20,goal:95,tee:"W",tipOn:"1"};
+  form(x?"Cài đặt người dùng":"Thêm hồ sơ",[{k:"name",l:"Tên hiển thị (VD: Bạn Hùng)"},{k:"birth",l:"Năm sinh (dương lịch)",t:"number"},{k:"beforeTet",l:"Sinh trước Tết âm lịch năm đó?",t:"select",o:[["0","Không"],["1","Có (tính tuổi năm trước)"]]},{k:"hcp",l:"Điểm HDC hiện tại",t:"number"},{k:"goal",l:"Mục tiêu điểm/trận",t:"number"},{k:"tee",l:"Tee hay đánh",t:"select",o:[["W","Trắng"],["Blue","Xanh"],["Red","Đỏ"],["Gold","Vàng"]]},{k:"tipOn",l:"Hiện lời mời ủng hộ sau trận",t:"select",o:[["1","Có (tối đa 1 lần/14 ngày)"],["0","Không hiện"]]},{k:"photo",l:"Ảnh đại diện",t:"photo"}],p,
+  function(o){if(!o.name){toast("Cần nhập tên");return false}if(o.birth&&(o.birth<1920||o.birth>2015)){toast("Năm sinh chưa đúng");return false}
+    if(x){for(var k in o)if(k!="photo")p[k]=o[k];if(o.photo)p.photo=o.photo;p.demo=false}
+    else{var np={id:uid("p"),photo:""};for(var k2 in o)np[k2]=o[k2];if(!np.photo)np.photo="";S.profiles.push(np);var dp=S.profiles.filter(function(v){return v.demo})[0];
+      if(dp){S.profiles=S.profiles.filter(function(v){return!v.demo});["rounds","upcoming","friends","caddies"].forEach(function(c){S[c]=S[c].filter(function(v){return v.pid!=dp.id})})}S.cur=np.id}},
+  x&&S.profiles.length>1?function(){S.profiles=S.profiles.filter(function(v){return v.id!=x});["rounds","upcoming","friends","caddies"].forEach(function(c){S[c]=S[c].filter(function(v){return v.pid!=x})});S.cur=S.profiles[0].id}:null)};
+
+/* ---------- So sánh bạn chơi ---------- */
+function frStats(name){var r=mine("rounds").filter(function(r){return r.pl.some(function(p){return!p.me&&p.n==name})}),w=0,l=0,d=0,mt=[],ft=[];
+  r.forEach(function(x){var a=tot(x,myScore(x)),b=tot(x,x.pl.filter(function(p){return!p.me&&p.n==name})[0]);mt.push(a);ft.push(b);if(a<b)w++;else if(a>b)l++;else d++});
+  return{n:r.length,w:w,l:l,d:d,my:mt.length?avg(mt):null,fr:ft.length?avg(ft):null}}
+function vFriends(){var fs=mine("friends"),tabs=S.groups.concat(["Tất cả"]),g=UI.fg||S.groups[0];if(tabs.indexOf(g)<0)g=tabs[0];
+  var m=g=="Tất cả"?fs:fs.filter(function(f){return f.g==g}),all=mine("rounds").map(function(r){return tot(r,myScore(r))}),myAvg=all.length?Math.round(avg(all)):null;
+  var h='<div class="card"><div class="lh"><h2>👥 So sánh với bạn chơi</h2><button class="btn sm" data-a="editFr">+ Thêm</button></div><div class="chips">'+tabs.map(function(t){return'<button class="chip'+(t==g?" on":"")+'" data-a="fGroup" data-x="'+esc(t)+'">'+esc(t)+'</button>'}).join("")+'</div>';
+  var st=m.map(function(f){return[f,frStats(f.n)]}),withData=st.filter(function(x){return x[1].n});
+  if(withData.length)h+=barChart(["Bạn"].concat(withData.map(function(x){return x[0].n.replace(/^(Anh|Chị|Ông|Bà) /,"").split(" (")[0].slice(0,9)})),[myAvg].concat(withData.map(function(x){return Math.round(x[1].fr)})),function(v){return v})+'<p class="mu small">Điểm trung bình (gậy/trận). Của bạn là TB mọi trận; của bạn là TB các trận chơi chung.</p>';
+  h+='<div class="sc"><table class="cmp"><tr><th>Bạn chơi</th><th>Trận chung</th><th>Thắng</th><th>Thua</th><th>Hoà</th><th>Chênh TB</th></tr>'+(st.length?st.map(function(x){var s=x[1],dd=s.n?s.my-s.fr:null;return'<tr><td>'+esc(x[0].n)+'</td><td>'+s.n+'</td><td class="ok">'+s.w+'</td><td class="bad">'+s.l+'</td><td>'+s.d+'</td><td class="'+(dd==null?"":dd<0?"ok":dd>0?"bad":"")+'">'+(dd==null?"–":(dd<0?"Bạn hơn "+(-dd).toFixed(1):dd>0?"Bạn kém "+dd.toFixed(1):"Ngang"))+'</td></tr>'}).join(""):'<tr><td colspan="6" class="mu">Nhóm chưa có ai.</td></tr>')+'</table></div><p class="mu small">Thắng/thua tính theo tổng gậy (gross) trong các trận đã lưu có cả hai người.</p></div>';
+  h+='<div class="card"><h2>Danh sách – '+esc(g)+'</h2>'+(m.length?m.map(frRow).join(""):'<p class="mu small">Chưa có ai.</p>')+'<div class="row2"><input placeholder="Tên nhóm mới" data-i="grpName"><button class="btn g" data-a="addGrp">+ Nhóm</button></div>'+(S.groups.indexOf(g)>1?'<button class="btn red" data-a="delGrp" data-x="'+esc(g)+'">Xoá nhóm '+esc(g)+'</button>':'')+'<p class="mu small">Nhóm "Bạn thân" và "Khách hàng thân" luôn có sẵn.</p></div>';return h}
+A.fGroup=function(x){UI.fg=x;render()};
+A.delGrp=function(x,b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Bấm lần nữa để xoá nhóm (người trong nhóm chuyển sang Bạn thân)";return}S.groups=S.groups.filter(function(g){return g!=x});S.friends.forEach(function(f){if(f.g==x)f.g=S.groups[0]});UI.fg=null;render()};
+
+/* ---------- Chế độ tập trung ---------- */
+var EST_MIN=270; /* ước tính 18 lỗ ~4 giờ 30 phút */
+function focusOn(){return!!(S.focus&&S.focus.on&&Date.now()<S.focus.until)}
+function setFocus(on,until){S.focus={on:on,until:until||0};if(on){UI.tab="play";UI.sub.play="live"}render()}
+A.focusToggle=function(){if(focusOn()){setFocus(false);toast("Đã về chế độ bình thường")}else{var u=Date.now()+EST_MIN*60000;if(S.live){var t=S.live.time.split(":"),d=new Date();d.setHours(+t[0],+t[1],0,0);u=Math.max(Date.now()+30*60000,d.getTime()+EST_MIN*60000)}setFocus(true,u);toast("Chế độ tập trung: ẩn mục gây sao nhãng")}};
+setInterval(function(){if(S&&S.focus&&S.focus.on&&Date.now()>=S.focus.until){S.focus.on=false;render();toast("Hết giờ ước tính – đã về chế độ bình thường")}},60000);
+function focusBar(){var d=new Date(S.focus.until);return'<div class="fbar">🎯 <b>Chế độ tập trung</b> · tự tắt lúc '+pad(d.getHours())+':'+pad(d.getMinutes())+' <button class="btn sm" data-a="focusToggle">Về bình thường</button></div>'}
+
+/* ---------- Đánh giá sau trận & ủng hộ ---------- */
+var PAYEE={bank:"BIDV",bin:"970418",acc:"3210256468",name:"Nguyễn Đức Dũng",app:"bidv"};
+var BANKAPPS=[["bidv","BIDV SmartBanking"],["icb","VietinBank iPay"],["mb","MB Bank"],["acb","ACB ONE"],["ocb","OCB OMNI"]];
+function tlv(id,v){v=String(v);return id+(v.length<10?"0":"")+v.length+v}
+function crc16(s){var c=0xFFFF,b=new TextEncoder().encode(s);for(var i=0;i<b.length;i++){c^=b[i]<<8;for(var j=0;j<8;j++){c=(c&0x8000)?((c<<1)^0x1021):(c<<1);c&=0xFFFF}}return("000"+c.toString(16).toUpperCase()).slice(-4)}
+function vietqr(amount,note){var p=tlv("00","01")+tlv("01",amount?"12":"11")+tlv("38",tlv("00","A000000727")+tlv("01",tlv("00",PAYEE.bin)+tlv("01",PAYEE.acc))+tlv("02","QRIBFTTA"))+tlv("53","704")+(amount?tlv("54",amount):"")+tlv("58","VN")+(note?tlv("62",tlv("08",note)):"")+"6304";return p+crc16(p)}
+function qrSVG(text){if(typeof qrcode!="function")return'<p class="mu small">(Không tạo được mã QR – bạn chuyển theo số tài khoản bên dưới)</p>';var q=qrcode(0,"M");q.addData(text);q.make();var n=q.getModuleCount(),c=6,s=(n+8)*c,h='<svg viewBox="0 0 '+s+' '+s+'" class="qr"><rect width="'+s+'" height="'+s+'" fill="#fff"/>';for(var r=0;r<n;r++)for(var k=0;k<n;k++)if(q.isDark(r,k))h+='<rect x="'+(k+4)*c+'" y="'+(r+4)*c+'" width="'+c+'" height="'+c+'"/>';return h+'</svg>'}
+var RATE1=[["1","😕","Chưa như ý"],["2","🙂","Tạm ổn"],["3","😊","Vui"],["4","🤩","Tuyệt vời"]],RATE2=[["1","😕","Cần cải thiện"],["2","🙂","Tạm được"],["3","😊","Hài lòng"],["4","🤩","Rất hài lòng"]];
+function rateSheet(rid){var r=S.rounds.filter(function(x){return x.id==rid})[0];UI.rate={rid:rid,a:null,b:null};var cd=r&&r.cd?caddieName(r.cd):"";
+  var h='<div class="sheet"><h2>⛳ Trận đã được lưu!</h2><p>Hôm nay bạn chơi <b>'+(r?tot(r,myScore(r)):"")+'</b> gậy. Em xin hỏi bạn hai câu thôi ạ:</p>'+
+   '<p><b>1. Bạn thấy trận đấu hôm nay thế nào?</b></p><div class="rate" data-q="a">'+RATE1.map(function(x){return'<button data-a="rate" data-x="a|'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+'</button>'}).join("")+'</div>'+
+   '<p><b>2. Smart Caddie (em) phục vụ bạn có chu đáo không ạ?</b></p><div class="rate" data-q="b">'+RATE2.map(function(x){return'<button data-a="rate" data-x="b|'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+'</button>'}).join("")+'</div>'+
+   '<label>Góp ý cho em (không bắt buộc)<textarea id="fbTxt" rows="2" placeholder="VD: tư vấn lỗ 7 chưa đúng, nên thêm…"></textarea></label>'+
+   (cd?'<p class="tip">🧢 Bạn nhớ gửi lời cảm ơn caddie <b>'+esc(cd)+'</b> nhé – ở sân golf, bồi dưỡng caddie sau trận là thông lệ quen thuộc.</p>':'')+
+   '<div class="row2"><button class="btn g" data-a="rateSkip">Để sau</button><button class="btn" data-a="rateSend">Gửi đánh giá</button></div></div>';
+  var m=$("#modal");m.innerHTML=h;m.className="on"}
+A.rate=function(x,b){var p=x.split("|");UI.rate[p[0]]=+p[1];[].forEach.call(b.parentNode.children,function(e){e.classList.toggle("on",e==b)})};
+A.rateSkip=function(){closeSheet();render()};
+function tipAllowed(){var p=me();if(p.tipOn==="0")return false;var last=S.lastTipAsk||0;return Date.now()-last>14*864e5}
+A.rateSend=function(){var R=UI.rate;if(!R.a||!R.b){toast("Bạn chọn giúp em cả hai mục ạ");return}
+  S.feedback=S.feedback||[];S.feedback.push({rid:R.rid,pid:S.cur,date:today(),game:R.a,app:R.b,txt:($("#fbTxt").value||"").trim()});save();
+  if(R.b==4&&tipAllowed()){S.lastTipAsk=Date.now();save();tipSheet(null);return}
+  var msg=R.b<=2?"Em cảm ơn bạn đã góp ý thẳng thắn. Em sẽ sửa để lần sau phục vụ bạn tốt hơn ạ! 🙏":"Em cảm ơn bạn nhiều ạ! Chúc bạn nghỉ ngơi thật tốt, hẹn bạn trận sau. ⛳";
+  $("#modal").innerHTML='<div class="sheet"><h2>🙏 Cảm ơn bạn</h2><p>'+msg+'</p><button class="btn big" data-a="closeSheet">Đóng</button></div>'};
+function tipSheet(amt){UI.tip=amt;var amts=[[50000,"☕ 50.000đ","Một ly cà phê"],[100000,"☕☕ 100.000đ","Cà phê cho cả nhóm"],[200000,"🍜 200.000đ","Bữa sáng trước trận"]];
+  var h='<div class="sheet tipS"><h2>🤩 Em cảm ơn bạn nhiều ạ!</h2><p>Được bạn chấm “Rất hài lòng” là niềm vui lớn của em. Smart Caddie do <b>Dũng</b> tự làm và chăm chút ngoài giờ để phục vụ bạn.</p><p>Nếu thấy em có ích, bạn có thể <b>mời Dũng một ly cà phê</b> để em có thêm động lực làm tốt hơn. <i>Hoàn toàn tuỳ bạn ạ</i> – lời khen của bạn hôm nay đã là phần thưởng rồi.</p>'+
+  '<div class="amts">'+amts.map(function(a){return'<button class="'+(amt==a[0]?"on":"")+'" data-a="tipAmt" data-x="'+a[0]+'"><b>'+a[1]+'</b><small>'+a[2]+'</small></button>'}).join("")+'<button class="'+(amt&&amts.every(function(a){return a[0]!=amt})?"on":"")+'" data-a="tipAmt" data-x="custom"><b>✍️ Tuỳ bạn</b><small>Tự nhập</small></button></div>';
+  if(UI.tipCustom)h+='<label>Số tiền (đồng)<input id="tipIn" inputmode="numeric" placeholder="VD: 150000" value="'+(amt||"")+'"></label><button class="btn g" data-a="tipCustomOk">Xác nhận số tiền</button>';
+  if(amt){var note="Smart Caddie cam on",qr=vietqr(amt,note);h+='<div class="qrbox">'+qrSVG(qr)+'<div><b>'+amt.toLocaleString("vi-VN")+'đ</b><br>'+PAYEE.name+'<br>'+PAYEE.bank+' · '+PAYEE.acc+'<br><span class="mu small">Nội dung: '+note+'</span></div></div><p class="mu small">Bạn mở app ngân hàng → Quét QR (hoặc chụp màn hình rồi chọn ảnh QR). Hoặc bấm mở thẳng app:</p><div class="chips">'+BANKAPPS.map(function(b){return'<a class="chip" target="_blank" rel="noopener" href="https://dl.vietqr.io/pay?app='+b[0]+'&ba='+PAYEE.acc+'@'+PAYEE.app+'&am='+amt+'&tn='+encodeURIComponent(note)+'&bn='+encodeURIComponent("NGUYEN DUC DUNG")+'&url='+encodeURIComponent("https://claude.ai")+'">'+b[1]+'</a>'}).join("")+'</div><button class="btn g" data-a="copyAcc">📋 Sao chép số tài khoản</button><button class="btn big" data-a="tipDone">Em đã nhận được tấm lòng của bạn ✓</button>'}
+  h+='<button class="btn g big" data-a="tipLater">Cảm ơn em, để khi khác nhé 😊</button></div>';var m=$("#modal");m.innerHTML=h;m.className="on"}
+A.tipAmt=function(x){if(x=="custom"){UI.tipCustom=1;tipSheet(UI.tip);return}UI.tipCustom=0;tipSheet(+x)};
+A.tipCustomOk=function(){var v=parseInt(($("#tipIn").value||"").replace(/\D/g,""),10);if(!v||v<1000){toast("Số tiền chưa hợp lệ");return}tipSheet(v)};
+A.copyAcc=function(){var t=PAYEE.acc;try{navigator.clipboard.writeText(t).then(function(){toast("Đã sao chép "+t)},function(){toast("STK: "+t)})}catch(e){toast("STK: "+t)}};
+A.tipDone=function(){S.feedback&&S.feedback.length&&(S.feedback[S.feedback.length-1].tip=UI.tip);save();$("#modal").innerHTML='<div class="sheet"><h2>💛 Em cảm ơn bạn!</h2><p>Tấm lòng của bạn là động lực rất lớn để em làm Smart Caddie ngày càng tốt hơn. Chúc bạn sức khoẻ và những trận golf thật hay!</p><button class="btn big" data-a="closeSheet">Đóng</button></div>'};
+A.tipLater=function(){$("#modal").innerHTML='<div class="sheet"><h2>😊 Dạ vâng ạ!</h2><p>Em cảm ơn bạn đã tin dùng Smart Caddie. Chúc bạn nghỉ ngơi thật tốt, hẹn bạn ở trận sau nhé!</p><button class="btn big" data-a="closeSheet">Đóng</button></div>'};
+A.previewTip=function(){tipSheet(null)};
+
+/* ===== v4: 1 máy = 1 hồ sơ, mệnh chạy ngầm, xưng hô theo tuổi, túi gậy theo hãng, biểu đồ theo sân, thêm/bớt người chơi, cài đặt AI, chuyên đề có nguồn ===== */
+var DUNG_YEAR=1977;
+function dungCall(){var p=me(),y=+p.birth||1969;if(y<DUNG_YEAR)return"em Dũng";if(y>DUNG_YEAR)return"Dũng";
+  var n=(p.name||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/gi,"d").toLowerCase();return/\bhuong\b/.test(n)?"ông Dũng":"bạn Dũng"}
+function capFirst(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+
+/* ---------- Cài đặt: chỉ một hồ sơ, không hiện mệnh ---------- */
+function vProf(){var p=me();
+  var h='<div class="card"><h2>⚙️ Cài đặt người dùng</h2><div class="pf"><div class="pfl">'+(p.photo?'<img src="'+p.photo+'" style="width:72px;height:72px;border-radius:16px;object-fit:cover">':logoSVG(THEME[curMenh().hanh]))+'</div><div><b>'+esc(p.name)+'</b><br><span class="mu small">Năm sinh: '+(p.birth||"–")+'</span><br><span class="small">HDC hiện tại: <b>'+p.hcp+'</b> · mục tiêu '+p.goal+' gậy/trận</span></div></div><button class="btn" data-a="editProf" data-x="'+p.id+'">✏️ Sửa thông tin</button></div>';
+  return h+vAiSet()}
+A.editProf=function(){var p=me();
+  form("Cài đặt người dùng",[{k:"name",l:"Tên hiển thị"},{k:"birth",l:"Năm sinh",t:"number"},{k:"beforeTet",l:"Sinh trước Tết âm lịch năm đó?",t:"select",o:[["0","Không"],["1","Có"]]},{k:"hcp",l:"Điểm HDC hiện tại",t:"number"},{k:"goal",l:"Mục tiêu điểm/trận",t:"number"},{k:"tee",l:"Tee hay đánh",t:"select",o:[["W","Trắng"],["Blue","Xanh"],["Red","Đỏ"],["Gold","Vàng"]]},{k:"tipOn",l:"Hiện lời mời ủng hộ sau trận",t:"select",o:[["1","Có (tối đa 1 lần/14 ngày)"],["0","Không hiện"]]},{k:"photo",l:"Ảnh đại diện",t:"photo"}],p,
+  function(o){if(!o.name){toast("Cần nhập tên");return false}if(o.birth&&(o.birth<1920||o.birth>2015)){toast("Năm sinh chưa đúng");return false}
+    for(var k in o)if(k!="photo")p[k]=o[k];if(o.photo)p.photo=o.photo;if(p.demo){p.demo=false}},null)};
+A.useProf=function(){};
+
+/* ---------- Cài đặt AI (khóa Claude API nằm ở máy chủ, không nằm trên điện thoại) ---------- */
+function aiReady(){return!!(CAP.ai||(S.ai&&S.ai.url&&S.ai.code))}
+function vAiSet(){var a=S.ai||{};return'<div class="card"><h2>🤖 Kết nối Smart Caddie AI</h2><p class="small">Khi kết nối, Smart Caddie dùng Claude để đọc ảnh bảng điểm, nhận diện túi gậy và tư vấn từng lỗ sát với lịch sử của bạn hơn.</p><p class="small"><b>Khóa Claude API được cài ở máy chủ riêng</b> (Dũng cài một lần), không lưu trên điện thoại. Lý do: khóa nằm trên điện thoại thì ai cầm máy hoặc xem mã trang cũng lấy được và dùng tốn tiền. Bạn chỉ cần nhập địa chỉ máy chủ và mã truy cập do được cấp.</p>'+
+  '<label>Địa chỉ máy chủ AI<input data-c="ai.url" placeholder="https://…" value="'+esc(a.url||"")+'"></label><label>Mã truy cập cá nhân<input data-c="ai.code" type="password" placeholder="do được cấp" value="'+esc(a.code||"")+'"></label>'+
+  '<button class="btn g" data-a="aiTest">Kiểm tra kết nối</button><p class="mu small">Trạng thái: '+(CAP.ai?"đang chạy trong trang xem thử claude.ai – dùng Claude trực tiếp":(a.url&&a.code?"đã nhập máy chủ":"chưa kết nối – ứng dụng dùng tư vấn theo luật có sẵn"))+'</p></div>'}
+function b64(dataUrl){return dataUrl.split(",")[1]}
+function aiAsk(prompt,opt){opt=opt||{};
+  if(CAP.ai){return opt.json?CAP.ai.json(prompt,{images:(opt.images||[]).map(dataBlob),modelTier:opt.tier||"default"}).then(function(r){return{json:r}}):CAP.ai(prompt,{images:(opt.images||[]).map(dataBlob),modelTier:opt.tier||"default"}).then(function(r){return{text:r.text}})}
+  var a=S.ai||{};if(!a.url||!a.code)return Promise.reject({code:"not_set"});
+  return fetch(a.url.replace(/\/$/,"")+"/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:a.code,prompt:prompt,images:(opt.images||[]).map(b64),json:!!opt.json})})
+   .then(function(r){if(!r.ok)throw{code:"http_"+r.status};return r.json()}).then(function(d){if(opt.json){var t=d.text||"",m=t.match(/\{[\s\S]*\}/);return{json:JSON.parse(m?m[0]:t)}}return{text:d.text||""}})}
+A.aiTest=function(x,b){b.textContent="Đang kiểm tra…";aiAsk("Trả lời đúng một từ: OK").then(function(r){b.textContent="✅ Kết nối tốt";toast("Smart Caddie AI đã sẵn sàng")},function(e){b.textContent="❌ Chưa kết nối được ("+(e&&e.code||"lỗi")+")"})};
+var _oc=onChange;onChange=function(k,el){if(k=="ai.url"||k=="ai.code"){S.ai=S.ai||{};S.ai[k.slice(3)]=el.value.trim();save();toast("Đã lưu");return}if(k.indexOf("bagb|")==0||k.indexOf("bagm|")==0){var p=k.split("|"),c=bag()[p[1]];c[p[0]=="bagb"?"brand":"model"]=el.value;save();return}if(k=="bagAll"){var bb=bag();Object.keys(bb).forEach(function(n){if(bb[n].on&&!bb[n].brand)bb[n].brand=el.value});render();return}return _oc(k,el)};
+
+/* đọc ảnh bảng điểm & tư vấn lỗ: dùng aiAsk (trang xem thử hoặc máy chủ) */
+A.aiRead=function(x,b){var d=UI.scan;if(!aiReady()||!d.img)return;b.disabled=true;b.textContent="Smart Caddie đang đọc ảnh…";var all=allCourses(),names=Object.keys(all).map(function(k){return k+"="+all[k].n}).join("; ");
+  aiAsk("Đây là ảnh một bảng điểm golf (có thể viết tay, tiếng Việt). Trả về DUY NHẤT JSON {\"course\":mã sân hoặc null,\"date\":\"YYYY-MM-DD\" hoặc null,\"players\":[{\"name\":tên,\"scores\":[18 số gậy, null nếu không đọc được],\"unsure\":[chỉ số lỗ 0-17 chưa chắc]}],\"unclear_names\":[tên viết tay không rõ]}. Mã sân: "+names+". Không bịa số.",{images:[d.img],json:true,tier:"complex"}).then(function(o){var r=o.json;try{if(r.course&&course(r.course))d.cid=r.course;if(r.date&&/^\d{4}-\d\d-\d\d$/.test(r.date))d.date=r.date;d.pl=(r.players||[]).map(function(p,k){var sc=(p.scores||[]).slice(0,18).map(function(v){return v==null||isNaN(+v)?null:+v});while(sc.length<18)sc.push(null);return{n:String(p.name||("Người "+(k+1))).slice(0,40),me:k==0?1:0,s:sc,u:p.unsure||[]}});if(!d.pl.length)throw 0;d.ai="Đã đọc "+d.pl.length+" người chơi. Ô viền cam là chỗ chưa chắc – bạn kiểm tra rồi bấm Lưu."+((r.unclear_names||[]).length?" Tên chưa rõ: "+r.unclear_names.join(", "):"")}catch(e){d.ai="Chưa đọc được bảng điểm từ ảnh này – bạn nhập tay giúp em."}render()},function(e){d.ai=e&&e.code=="not_set"?"Chưa kết nối Smart Caddie AI (Mục khác → Cài đặt).":"Smart Caddie chưa đọc được ảnh ("+(e&&e.code||"lỗi")+").";render()})};
+A.aiHole=function(x,b){if(!aiReady())return;var p=x.split("|"),cid=p[0],i=+p[1],c=course(cid),m=me(),bg=bag(),hist=holeHistory(cid,i);b.disabled=true;b.textContent="Smart Caddie đang suy nghĩ…";
+  var ctx={san:c.n,lo:i+1,par:c.par[i],yard:yards(c,i,m.tee),do_kho:c.si?c.si[i]:null,hdc:m.hcp,tui_gay:CLUBS.filter(function(k){return bg[k[0]].on}).map(function(k){var z=bg[k[0]];return k[0]+" "+z.d+"yd"+(z.brand?" ("+z.brand+(z.model?" "+z.model:"")+")":"")}),lich_su_tren_par:hist,ghi_chu_lo:S.notes[S.cur+"|"+cid+"|"+i]||"",ghi_chu_san:S.notes[S.cur+"|"+cid]||"",ghi_chu_nguon:c.note};
+  aiAsk("Bạn là Smart Caddie – caddie golf chuyên nghiệp, nói tiếng Việt, xưng em, gọi người chơi là bạn. Cho lời khuyên ngắn gọn (tối đa 6 gạch đầu dòng): chiến thuật, chọn gậy cụ thể theo túi gậy, điều cần tránh, một lưu ý kỹ thuật. Không bịa địa hình (vị trí nước/bunker) – nếu cần thì nhắc bạn hỏi caddie tại sân. Dữ liệu: "+JSON.stringify(ctx)).then(function(r){var o=document.getElementById("aiOut");if(o){o.textContent=r.text;o.style.display="block"}b.textContent="Hỏi lại Smart Caddie";b.disabled=false},function(e){b.textContent=e&&e.code=="not_set"?"Chưa kết nối AI – vào Cài đặt":"Smart Caddie chưa trả lời được";b.disabled=false})};
+
+/* ---------- Túi gậy theo hãng + nhận diện từ ảnh ---------- */
+var BRANDS=["Honma","Titleist","Callaway","TaylorMade","Ping","Mizuno","Srixon","Cleveland","XXIO","Yamaha","PXG","Cobra","Bridgestone","Wilson","Majesty","Epon","Ben Hogan","Odyssey","Scotty Cameron","Khác"];
+function vBag(){var b=bag(),n=CLUBS.filter(function(c){return b[c[0]].on}).length,ac=S.acc[S.cur]||(S.acc[S.cur]={});
+  var h='<div class="card"><h2>🏌️ Túi gậy ('+n+'/14)</h2>'+(n>14?'<p class="bad">Quá 14 gậy – vi phạm luật.</p>':"")+'<p class="mu small">Chọn hãng, mẫu và khoảng cách bay (carry) thật của bạn – dùng để gợi ý chọn gậy.</p>'+
+  '<div class="row2"><label>Đặt nhanh một hãng cho cả bộ'+'<select data-c="bagAll"><option value="">— chọn hãng —</option>'+BRANDS.map(function(x){return"<option>"+x+"</option>"}).join("")+'</select></label><label class="btn g" style="margin:0">📷 Chụp túi gậy<input type="file" accept="image/*" capture="environment" hidden data-f="bagImg"></label></div>'+(UI.bagMsg?'<p class="tip">'+esc(UI.bagMsg)+'</p>':"");
+  CLUBS.forEach(function(c){var x=b[c[0]];h+='<div class="club'+(x.on?"":" off")+'"><label class="ck"><input type="checkbox" '+(x.on?"checked":"")+' data-c="bag.on|'+c[0]+'"> <b>'+c[0]+'</b></label>'+(c[0]=="Putter"?"<span></span>":'<span><input class="sn w" inputmode="numeric" value="'+x.d+'" data-c="bag.d|'+c[0]+'"> yd</span>')+
+    '<select data-c="bagb|'+c[0]+'"><option value="">Hãng</option>'+BRANDS.map(function(br){return'<option'+(x.brand==br?" selected":"")+'>'+br+'</option>'}).join("")+'</select><input placeholder="Mẫu (VD: TW757)" value="'+esc(x.model||"")+'" data-c="bagm|'+c[0]+'"></div>'});
+  h+='</div><div class="card"><h2>Phụ kiện</h2>'+ACC.map(function(a){return'<div class="li"><label class="ck"><input type="checkbox" '+(ac[a]?"checked":"")+' data-c="acc|'+esc(a)+'"> '+esc(a)+'</label></div>'}).join("")+'</div>';return h}
+var _of=onFile;onFile=function(k,el){if(k!="bagImg")return _of(k,el);var f=el.files[0];if(!f)return;
+  if(!aiReady()){UI.bagMsg="Chưa kết nối Smart Caddie AI nên chưa tự nhận diện được – bạn chọn hãng/mẫu bằng tay, hoặc vào Cài đặt để kết nối.";render();return}
+  UI.bagMsg="Smart Caddie đang nhận diện túi gậy…";render();shrink(f,1600,function(img){
+   aiAsk("Ảnh chụp túi gậy golf / các đầu gậy. Nhận diện từng gậy nhìn thấy. Trả về DUY NHẤT JSON {\"clubs\":[{\"type\":một trong "+JSON.stringify(CLUBS.map(function(c){return c[0]}))+",\"brand\":hãng hoặc null,\"model\":mẫu hoặc null,\"sure\":true/false}]}. Không đoán bừa: không chắc thì sure=false.",{images:[img],json:true,tier:"complex"}).then(function(o){var b=bag(),k=0,u=[];(o.json.clubs||[]).forEach(function(c){var x=b[c.type];if(!x)return;x.on=true;if(c.brand)x.brand=BRANDS.indexOf(c.brand)>=0?c.brand:"Khác";if(c.model)x.model=String(c.model).slice(0,30);k++;if(!c.sure)u.push(c.type)});UI.bagMsg="Đã nhận diện "+k+" gậy."+(u.length?" Chưa chắc: "+u.join(", ")+" – bạn kiểm tra lại.":"")+" Khoảng cách bay vẫn cần bạn nhập.";render()},function(e){UI.bagMsg="Chưa nhận diện được ("+(e&&e.code||"lỗi")+"). Bạn chọn tay giúp em.";render()})})};
+
+/* ---------- Sân: biểu đồ điểm của bạn ở sân này ---------- */
+var _vc=vCourse;vCourse=function(){var h=_vc(),cid=UI.cid,c=course(cid),rs=mine("rounds").filter(function(r){return r.cid==cid}).sort(function(a,b){return a.date<b.date?-1:1});
+  var block='<div class="card"><h2>📈 Điểm của bạn ở '+esc(c.n)+'</h2>';
+  if(!rs.length)block+='<p class="mu">Bạn chưa có trận nào ở sân này. Sau khi lưu trận, biểu đồ sẽ hiện ở đây.</p>';
+  else{var tt=rs.map(function(r){return tot(r,myScore(r))});block+='<div class="kp"><div><b>'+rs.length+'</b><span>Trận</span></div><div><b>'+Math.round(avg(tt))+'</b><span>TB</span></div><div><b>'+Math.min.apply(0,tt)+'</b><span>Tốt nhất</span></div></div>'+lineChart(rs.map(function(r){return r.date.slice(8)+"/"+r.date.slice(5,7)}),tt,me().goal);
+    var hv=c.par.map(function(p,i){var a=holeHistory(cid,i);return a.length?avg(a):0});
+    block+='<h3>Theo lỗ (gậy trên par, trung bình)</h3>'+holeBars(hv)+'<p class="mu small">Cột đỏ: lỗ bạn hay mất gậy. Bấm số lỗ bên dưới để xem minh hoạ và ghi chú lưu ý cho lỗ đó.</p>'}
+  block+='</div>';var cut=h.indexOf('<div class="card" id="hc">');return cut>0?h.slice(0,cut)+block+h.slice(cut):h+block};
+function holeBars(v){var mx=Math.max.apply(0,v.map(Math.abs).concat([1])),w=310/18,h='<svg viewBox="0 0 330 130" class="ch">';
+  v.forEach(function(x,i){var bh=Math.abs(x)/mx*70,X=12+i*w,y=x>=0?80-bh:80;h+='<rect x="'+(X+1.5)+'" y="'+y+'" width="'+(w-3)+'" height="'+Math.max(1,bh)+'" rx="2" style="fill:'+(x>1?"var(--bad)":x<=0?"var(--ok)":"var(--b2)")+'"/><text x="'+(X+w/2)+'" y="118" text-anchor="middle">'+(i+1)+'</text>'+(x>=.5?'<text x="'+(X+w/2)+'" y="'+(x>=0?y-3:y+bh+9)+'" text-anchor="middle">'+(x>0?"+":"")+x.toFixed(1)+'</text>':"")});
+  return h+'<line x1="10" x2="322" y1="80" y2="80" stroke="var(--bd)"/></svg>'}
+
+/* ---------- Người chơi cùng: × để bỏ, thêm tên mới ---------- */
+function ensureFriend(n){if(!S.friends.some(function(f){return f.pid==S.cur&&f.n==n})){realize("friends");S.friends.push({id:uid("f"),pid:S.cur,n:n,g:S.groups[0],h:null,note:""})}}
+var _vl=vLive;vLive=function(){if(S.live){var L=S.live,h=_vl(),pl='<div class="card"><h3 style="margin-top:0">Người chơi cùng</h3><div class="chips">'+L.pl.map(function(p,k){return'<span class="chip on">'+esc(p.n)+(k?' <button class="cx" data-a="livePlDel" data-x="'+k+'" aria-label="Bỏ">×</button>':'')+'</span>'}).join("")+'</div><div class="row2"><input placeholder="Thêm người chơi" data-i="livePlName"><button class="btn g" data-a="livePlAdd">+ Thêm</button></div></div>';return focusOn()?h:h+pl}
+  var h=_vl(),d=UI.start,sel=Object.keys(d.pl).filter(function(k){return d.pl[k]});
+  var box='<p><b>Đã chọn ('+sel.length+'):</b></p><div class="chips">'+(sel.length?sel.map(function(n){return'<span class="chip on">'+esc(n)+' <button class="cx" data-a="tgPl" data-x="'+esc(n)+'" aria-label="Bỏ">×</button></span>'}).join(""):'<span class="mu small">Chưa chọn ai</span>')+'</div><div class="row2"><input placeholder="Tên người chơi mới" data-i="newPl"><button class="btn g" data-a="addPl">+ Thêm vào danh sách</button></div>';
+  return h.replace('<p><b>Chơi cùng</b>',box+'<p><b>Chọn từ danh sách</b>')};
+A.addPl=function(){var e=document.querySelector('[data-i="newPl"]'),n=(e.value||"").trim();if(!n)return;ensureFriend(n);UI.start.pl[n]=true;render()};
+A.livePlAdd=function(){var e=document.querySelector('[data-i="livePlName"]'),n=(e.value||"").trim();if(!n)return;ensureFriend(n);S.live.pl.push({n:n,s:Array(18).fill(null)});render()};
+A.livePlDel=function(x,b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Bỏ?";return}S.live.pl.splice(+x,1);render()};
+
+/* ---------- Chuyên đề học (tóm tắt có nguồn, tra cứu 02/12/2026) ---------- */
+var LEARN=[
+ ["Strokes Gained – biết mình mất gậy ở đâu","Phương pháp do GS. Mark Broadie (ĐH Columbia) phát triển: so từng cú với mức trung bình từ cùng vị trí để biết mất/được bao nhiêu gậy ở tee, tiếp cận, quanh green và putt. Kết luận đáng nhớ: cú tiếp cận (đánh vào green từ xa) thường quyết định điểm số nhiều hơn putt. Gợi ý cho bạn: ghi lại lỗ nào hụt green, từ bao xa – app sẽ chỉ ra phần cần luyện.",[["Columbia Business School – Insights gained (Broadie)","https://business.columbia.edu/insights/chazen-global-insights/insights-gained"],["Titleist Learning Lab – Strokes Gained","https://www.titleist.com/learning-lab/performance/strokes-gained"],["Practical Golf – Pros vs Joes","https://practical-golf.com/pros-vs-joes"]]],
+ ["Chiến thuật sân kiểu DECADE (chọn điểm nhắm)","Hệ thống quản lý sân của Scott Fawcett dựa trên dữ liệu: mỗi cú đánh có vùng tản bóng như “súng hoa cải” chứ không phải súng trường, nên nhắm vào chỗ mà cả vùng tản bóng ít bị phạt nhất. Với người chơi phong trào: cờ sát nước/bunker sâu thì nhắm giữa green; chọn phương án an toàn, chấp nhận bogey ở lỗ khó.",[["Golf Digest – Scott Fawcett: play smarter golf","https://www.golfdigest.com/story/course-management-expert-scott-fawcett-tips-smarter-golf"],["USGA – Picking Targets Into Greens (PDF)","https://championships.usga.org/content/dam/championships/usndp/images/2025-images/grant-management-center-/Picking-Targets-Into-Greens.pdf"],["GOLF.com – vì sao lay-up là lựa chọn khôn ngoan","https://golf.com/instruction/mathematician-explains-why-its-smart-lay-up/"]]],
+ ["Handicap theo Hệ thống Handicap Thế giới (WHS)","Handicap Index tính bằng trung bình 8 Score Differential tốt nhất trong 20 trận gần nhất (Score Differential dùng Course Rating và Slope của tee đã đánh). Điểm tối đa mỗi lỗ khi tính handicap là net double bogey. Có thể có Handicap Index từ 54 lỗ (3 trận 18 lỗ). App sẽ tự tính khi có đủ trận kèm rating/slope.",[["USGA – World Handicap System FAQs","https://www.usga.org/HandicapFAQ/handicap.asp"],["USGA – What is a Handicap Index?","https://www.usga.org/content/usga/home-page/articles/2024/03/what_is_handicap_index.html"]]],
+ ["Luật golf 2023 – những điểm cần nhớ","USGA và R&A cập nhật Luật Golf 4 năm một lần; bản 2023 có hiệu lực từ 01/01/2023 với 5 thay đổi chính, trong đó có: được thay gậy bị hỏng do tai nạn trong vòng đấu, quy định mới khi bóng bị tác động tự nhiên (gió, nước) di chuyển, cách thả bóng (bóng phải dừng trong vùng thả), tích hợp luật cho người khuyết tật. Tra cứu nhanh bằng ứng dụng Rules of Golf chính thức.",[["USGA – Key changes 2023","https://usga.org/content/usga/home-page/articles/2022/11/key-rules-of-golf-changes-2023.html"],["R&A – 2023 Rules of Golf update","https://www.randa.org/articles/r-a-and-usga-announce-2023-rules-of-golf-update"]]],
+ ["Khoảng cách wedge & nhịp swing","Đo carry thật của PW/GW/SW/LW để các gậy cách nhau đều 10–15 yd; nhập vào Túi gậy để gợi ý chọn gậy chính xác. Tập cùng một nhịp swing cho mọi gậy.",[]],
+ ["Chơi sân gió biển (Đồi Rồng, Vũ Yên)","Gió ngược: lấy thêm gậy, đánh bóng thấp, swing êm. Gió xuôi: bóng lăn xa hơn, nhắm phía trước green. Hỏi caddie về hướng gió quen thuộc của từng lỗ và ghi vào ghi chú lỗ.",[]],
+ ["Sức khoẻ trên sân","Khởi động 10 phút, uống nước đều mỗi 2–3 lỗ, nghỉ đủ đêm trước trận. Đây là gợi ý chung, không thay tư vấn y tế.",[]]];
+function vLearn(){return'<div class="card"><h2>📖 Cách dùng nhanh</h2><ol class="small"><li><b>Trận → Hôm nay:</b> chọn sân, người chơi cùng, caddie → ghi điểm từng lỗ; chế độ 🎯 tập trung tự bật.</li><li><b>Trận → Sắp tới:</b> thêm lịch, xem kế hoạch giờ ngủ/đến sân/khởi động.</li><li><b>Trận → Ghi bảng điểm:</b> chụp và nhập bảng điểm giấy.</li><li><b>Sân:</b> biểu đồ điểm của bạn ở sân, số liệu từng lỗ, ghi chú riêng.</li><li><b>Mục khác:</b> bạn chơi, caddie, túi gậy, cài đặt, sao lưu.</li></ol></div><div class="card"><h2>🎓 Chuyên đề</h2>'+LEARN.map(function(x){return"<details><summary>"+x[0]+"</summary><p>"+x[1]+"</p>"+(x[2].length?'<p class="small">Nguồn: '+x[2].map(function(s){return'<a href="'+s[1]+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>'}).join(" · ")+'</p>':"")+"</details>"}).join("")+'<p class="mu small">Tóm tắt từ các nguồn trên, tra cứu 02/12/2026. Bấm vào nguồn để đọc bản gốc.</p></div>'}
+
+/* ---------- lời mời ủng hộ: xưng hô theo tuổi ---------- */
+var _ts=tipSheet;tipSheet=function(amt){_ts(amt);var m=$("#modal"),call=dungCall(),C=capFirst(call);
+  m.innerHTML=m.innerHTML.replace("Smart Caddie do <b>Dũng</b> tự làm và chăm chút ngoài giờ để phục vụ các bạn.","Smart Caddie do <b>"+call+"</b> tự làm và chăm chút ngoài giờ để phục vụ bạn.").replace("<b>mời Dũng một ly cà phê</b>","<b>mời "+call+" một ly cà phê</b>").replace("Cảm ơn em, để khi khác nhé 😊","Cảm ơn "+call+", để khi khác nhé 😊")};
+
+/* ===== v5 (03/12/2026): dữ liệu mẫu = bảng điểm thật, nhận "đây là tôi", trận chưa đủ 18 lỗ, so sánh bạn chơi theo thời gian, HDC ước tính ===== */
+var SAMPLE_ME="";
+var OLD_ID={DGL:"DGLAB"};
+var _course=course;course=function(id){return _course(OLD_ID[id]||id)};
+
+/* ---------- điểm: chỉ tính lỗ đã chơi ---------- */
+function played(pl){return pl.s.filter(function(v){return v!=null}).length}
+function tot(r,pl){return sum(pl.s.filter(function(v){return v!=null}))}
+function overOf(r,pl){var c=course(r.cid),o=0;pl.s.forEach(function(v,i){if(v!=null)o+=v-c.par[i]});return o}
+function over(r){return overOf(r,myScore(r))}
+function over18(r,pl){var n=played(pl);return n?overOf(r,pl)/n*18:0}
+function isFull(r,pl){return played(pl)==18}
+function myScore(r){return r.pl.filter(function(x){return x.me})[0]||r.pl[0]}
+var _mine=mine;mine=function(col){var a=_mine(col);return col=="rounds"?a.filter(function(r){return r.pl.some(function(p){return p.me})}):a};
+function allMyRounds(){return S.rounds.filter(function(r){return r.pid==S.cur})}
+function dlabel(r){return r.date?r.date.slice(8)+"/"+r.date.slice(5,7):"?"}
+function fdate(d){if(!d)return"không rõ ngày";var p=d.split("-");return p[2]+"/"+p[1]+"/"+p[0]}
+function byDate(a,b){return(a.date||"0")<(b.date||"0")?-1:(a.date||"0")>(b.date||"0")?1:0}
+
+/* ---------- dữ liệu mẫu ---------- */
+var _seed=seed;seed=function(){_seed();var pid=S.cur,p=me();p.name="Bạn (dữ liệu mẫu)";p.hcp=19;
+  S.groups=["Bạn thân","Khách hàng thân","Bạn chơi"];S.rounds=[];S.friends=[];
+  SAMPLE_ROUNDS.forEach(function(x,k){var c=COURSES[x.c];S.rounds.push({id:"s"+k,pid:pid,date:x.d,time:"",cid:x.c,tee:"W",cd:"",demo:true,sample:true,file:x.f,conf:x.conf,note:x.note,
+    pl:x.pl.map(function(q){return{n:q.n,h:q.h,me:q.n==SAMPLE_ME?1:0,s:q.o.map(function(o,i){return o==null?null:c.par[i]+o})}})})});
+  sampleNames().forEach(function(n){if(n!=SAMPLE_ME)S.friends.push({id:uid("f"),pid:pid,n:n,g:"Bạn chơi",h:lastH(n),note:"",demo:true})});
+  S.upcoming.forEach(function(u){u.with=u.with});S.v5=1};
+function sampleNames(){var m={};S.rounds.filter(function(r){return r.sample}).forEach(function(r){r.pl.forEach(function(p){m[p.n]=(m[p.n]||0)+1})});return Object.keys(m).sort(function(a,b){return m[b]-m[a]})}
+function sampleCount(n){return S.rounds.filter(function(r){return r.sample&&r.pl.some(function(p){return p.n==n})}).length}
+function lastH(n){var h=null,d="";S.rounds.forEach(function(r){r.pl.forEach(function(p){if(p.n==n&&p.h!=null&&(r.date||"")>=d){h=p.h;d=r.date||""}})});return h}
+var _load=load;load=function(){_load();if(!S.v5){var keep=S.rounds.some(function(r){return!r.demo});if(!keep){var ai=S.ai,prof=S.profiles[0],bags=S.bags,acc=S.acc;seed();if(prof&&!prof.demo){S.profiles=[prof];S.cur=prof.id;S.rounds.forEach(function(r){r.pid=prof.id});S.friends.forEach(function(f){f.pid=prof.id});S.caddies.forEach(function(c){c.pid=prof.id});S.upcoming.forEach(function(u){u.pid=prof.id})}S.ai=ai;S.bags=bags;S.acc=acc}S.v5=1;if(S.groups.indexOf("Bạn chơi")<0)S.groups.push("Bạn chơi")}};
+function hasSample(){return S.rounds.some(function(r){return r.sample&&r.demo})}
+function claimCard(){if(!hasSample())return"";var ns=sampleNames();
+  return'<div class="card claim"><h2>👋 Bạn có trong các bảng điểm mẫu không?</h2><p class="small">Dữ liệu mẫu lấy từ '+S.rounds.filter(function(r){return r.sample}).length+' bảng điểm thật. Nếu có tên bạn, bấm vào tên để nhận: các trận có bạn thành dữ liệu của bạn, những người còn lại thành bạn chơi.</p><div class="chips">'+(UI.allNames?ns:ns.slice(0,8)).map(function(n){return'<button class="chip" data-a="claimAsk" data-x="'+esc(n)+'">'+esc(n)+' <small>· '+sampleCount(n)+' trận</small></button>'}).join("")+(ns.length>8&&!UI.allNames?'<button class="chip" data-a="allNames">+ '+(ns.length-8)+' tên khác…</button>':'')+'</div><button class="lnk" data-a="claimNone">Tôi không có trong danh sách – xoá dữ liệu mẫu</button></div>'}
+A.allNames=function(){UI.allNames=1;render()};
+A.claimAsk=function(n){var k=sampleCount(n),others={};S.rounds.forEach(function(r){if(r.sample&&r.pl.some(function(p){return p.n==n}))r.pl.forEach(function(p){if(p.n!=n)others[p.n]=1})});
+  var m=$("#modal");m.innerHTML='<div class="sheet"><h2>Xác nhận: bạn là “'+esc(n)+'”?</h2><p><b>'+k+' trận</b> có tên '+esc(n)+' sẽ thành dữ liệu của bạn.</p><p><b>'+Object.keys(others).length+' người</b> chơi cùng sẽ chuyển vào danh sách bạn chơi (nhóm “Bạn chơi”): '+esc(Object.keys(others).join(", "))+'.</p><p class="mu small">Các trận mẫu không có bạn sẽ được xoá. Có thể sửa lại từng trận ở Lịch sử.</p><div class="row2"><button class="btn g" data-a="closeSheet">Không phải</button><button class="btn" data-a="claimOk" data-x="'+esc(n)+'">Đúng, đây là tôi</button></div></div>';m.className="on"};
+A.claimOk=function(n){var p=me(),others={};S.rounds=S.rounds.filter(function(r){return!r.sample||r.pl.some(function(q){return q.n==n})});
+  S.rounds.forEach(function(r){if(!r.sample)return;r.demo=false;r.pl.forEach(function(q){q.me=q.n==n?1:0;if(q.n!=n)others[q.n]=1});r.pl.sort(function(a,b){return b.me-a.me})});
+  S.friends=S.friends.filter(function(f){return!f.demo});Object.keys(others).forEach(function(o){if(!S.friends.some(function(f){return f.n==o}))S.friends.push({id:uid("f"),pid:S.cur,n:o,g:"Bạn chơi",h:lastH(o),note:""})});
+  if(p.demo||/mẫu/.test(p.name)){p.name="Bạn "+n;p.demo=false}var h=lastH(n);if(h!=null)p.hcp=h;S.claimed=n;closeSheet();UI.tab="home";render();toast("Đã nhận "+S.rounds.filter(function(r){return r.sample}).length+" trận cho bạn "+n)};
+A.claimNone=function(x,b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Bấm lần nữa để xoá toàn bộ trận mẫu";return}S.rounds=S.rounds.filter(function(r){return!r.sample});S.friends=S.friends.filter(function(f){return!f.demo});render()};
+function hasDemo(){return S.profiles.some(function(p){return p.demo})||["upcoming","friends","caddies"].some(function(c){return S[c].some(function(x){return x.demo})})||hasSample()}
+
+/* ---------- HDC ước tính theo cách WHS (giản lược) ---------- */
+function whiteCRS(c){var t=(c.tees||[]).filter(function(t){return/white|trắng|regular/i.test(t[0])})[0];if(!t||!t[2])return null;var m=String(t[2]).match(/(\d+(?:[.,]\d+)?)\s*\/\s*(\d+)/);return m?{cr:+m[1].replace(",","."),sl:+m[2]}:null}
+function estHcp(){var d=[],hi=+me().hcp||0;mine("rounds").slice().sort(byDate).forEach(function(r){var m=myScore(r),c=course(r.cid),k=whiteCRS(c);if(!isFull(r,m)||!k)return;
+  var gross=sum(m.s.map(function(v,i){var si=c.si&&c.si[i]?c.si[i]:18,st=Math.floor(hi/18)+((hi%18)>=si?1:0);return Math.min(v,c.par[i]+2+st)}));d.push((113/k.sl)*(gross-k.cr))});
+  d=d.slice(-20);var n=d.length;if(n<3)return null;var s=d.slice().sort(function(a,b){return a-b}),T={3:[1,-2],4:[1,-1],5:[1,0],6:[2,-1],7:[2,0],8:[2,0],9:[3,0],10:[3,0],11:[3,0],12:[4,0],13:[4,0],14:[4,0],15:[5,0],16:[5,0],17:[6,0],18:[6,0],19:[7,0],20:[8,0]}[n];
+  return{v:Math.round((avg(s.slice(0,T[0]))+T[1])*10)/10,n:n}}
+
+/* ---------- Tổng quan ---------- */
+function vHome(){var p=me(),rs=mine("rounds").slice().sort(byDate),full=rs.filter(function(r){return isFull(r,myScore(r))}),tt=full.map(function(r){return tot(r,myScore(r))}),
+  l5=tt.slice(-5),a5=l5.length?Math.round(avg(l5)):"–",best=tt.length?Math.min.apply(0,tt):"–",eh=estHcp(),
+  up=mine("upcoming").filter(function(u){return u.date>=today()}).sort(function(a,b){return(a.date+a.time)<(b.date+b.time)?-1:1})[0];
+  var h=claimCard()+'<div class="card hero"><div class="kp"><div><b>'+p.hcp+'</b><span>HDC</span></div><div><b>'+a5+'</b><span>TB 5 trận đủ 18 lỗ</span></div><div><b class="'+(a5<=p.goal?"ok":"bad")+'">'+(a5==="–"?"–":sgn(a5-p.goal))+'</b><span>so mục tiêu '+p.goal+'</span></div><div><b>'+best+'</b><span>Tốt nhất</span></div></div>'+(eh?'<p class="small" style="margin:8px 0 0;opacity:.9">HDC ước tính từ '+eh.n+' trận có rating/slope: <b>'+eh.v+'</b> (cách tính WHS giản lược – chỉ tham khảo)</p>':"")+'</div>';
+  if(S.live)h+='<div class="card act"><b>⛳ Đang có trận dở dang</b> – '+esc(course(S.live.cid).n)+', lỗ '+(S.live.i+1)+'<br><button class="btn" data-a="go" data-x="play|live">Tiếp tục ghi điểm</button></div>';
+  if(up){var c=course(up.cid);h+='<div class="card"><h2>📅 Trận sắp tới</h2><p><b>'+esc(c.n)+'</b> · '+fdate(up.date)+' · tee '+up.time+(up.cd?' · '+esc(caddieName(up.cd)):"")+'</p>'+miniCourse(up.cid,up.tee)+'<button class="btn" data-a="openPlan" data-x="'+up.id+'">Xem kế hoạch trước trận</button></div>'}
+  else h+='<div class="card"><h2>📅 Chưa có trận sắp tới</h2><button class="btn" data-a="editUp">+ Thêm trận sắp tới</button></div>';
+  h+='<div class="card"><h2>📈 Phong độ (trận đủ 18 lỗ)</h2>'+lineChart(full.map(dlabel),tt,p.goal)+(rs.length>full.length?'<p class="mu small">'+(rs.length-full.length)+' trận chưa đủ 18 lỗ không vẽ ở đây, nhưng vẫn tính trong thống kê theo lỗ và đối đầu.</p>':"")+'</div>';
+  if(rs.length){var by={};rs.forEach(function(r){(by[r.cid]=by[r.cid]||[]).push(over18(r,myScore(r)))});var ks=Object.keys(by);
+    h+='<div class="card"><h2>⛳ Theo sân (gậy trên par, quy về 18 lỗ)</h2>'+barChart(ks.map(function(k){return shortN(course(k).n)}),ks.map(function(k){return avg(by[k])}),function(x){return sgn(x)})+'<p class="mu small">'+ks.map(function(k){return esc(course(k).n)+": "+by[k].length+" trận"}).join(" · ")+'</p></div>';
+    var pt={3:[],4:[],5:[]};rs.forEach(function(r){var c=course(r.cid);myScore(r).s.forEach(function(v,i){if(v!=null)pt[c.par[i]].push(v-c.par[i])})});
+    h+='<div class="card"><h2>🎯 Theo loại lỗ (gậy trên par mỗi lỗ)</h2>'+barChart(["Par 3","Par 4","Par 5"],[avg(pt[3]),avg(pt[4]),avg(pt[5])],function(x){return sgn(x)});
+    var w=[3,4,5].sort(function(a,b){return avg(pt[b])-avg(pt[a])})[0];h+='<p class="tip">💡 Bạn mất nhiều gậy nhất ở <b>par '+w+'</b> ('+sgn(avg(pt[w]))+'/lỗ). '+(w==3?"Tập cú tee par 3 bằng gậy sắt, nhắm giữa green.":w==5?"Par 5: chia 3 cú, đặt bóng ở khoảng cách wedge ưa thích.":"Par 4: ưu tiên tee vào fairway hơn đánh xa.")+'</p>';
+    var tm=rs.filter(function(r){return r.time});if(tm.length>=3){var sl={s:[],m:[],c:[]};tm.forEach(function(r){var hh=+r.time.slice(0,2);(hh<9?sl.s:hh<13?sl.m:sl.c).push(over18(r,myScore(r)))});var nm=["Sáng sớm","Giữa ngày","Chiều"],sv=[avg(sl.s),avg(sl.m),avg(sl.c)],ok=[sl.s.length,sl.m.length,sl.c.length];h+='<h3>Theo khung giờ tee</h3>'+barChart(nm.map(function(n,i){return n+" ("+ok[i]+")"}),sv,function(x){return x?sgn(x):""})}
+    h+='</div>'}
+  return h}
+
+/* ---------- Lịch sử ---------- */
+function vHist(){var rs=allMyRounds().slice().sort(function(a,b){return-byDate(a,b)});if(UI.rid){var r=S.rounds.filter(function(x){return x.id==UI.rid})[0];if(r)return roundDetail(r)}
+  var full=rs.filter(function(r){return isFull(r,myScore(r))}),tt=full.map(function(r){return tot(r,myScore(r))});
+  var h='<div class="card"><div class="kp"><div><b>'+rs.length+'</b><span>Trận</span></div><div><b>'+(tt.length?Math.round(avg(tt)):"–")+'</b><span>TB (đủ 18 lỗ)</span></div><div><b>'+(tt.length?Math.min.apply(0,tt):"–")+'</b><span>Tốt nhất</span></div></div></div><div class="card"><h2>Các trận</h2>';
+  if(!rs.length)h+='<p class="mu">Chưa có trận.</p>';
+  rs.forEach(function(r){var c=course(r.cid),hasMe=r.pl.some(function(p){return p.me}),m=myScore(r),n=played(m);h+='<div class="li" data-a="openRound" data-x="'+r.id+'"><div><b>'+esc(c.n)+'</b>'+(r.demo?' <span class="tag">mẫu</span>':"")+(r.conf=="check"?' <span class="tag warn">cần kiểm tra</span>':"")+(hasMe?"":' <span class="tag">không có bạn</span>')+'<small>'+fdate(r.date)+(r.time?' · '+r.time:"")+(n<18?' · '+n+' lỗ':"")+(hasMe?' · cùng ':' · ')+esc(r.pl.filter(function(p){return!hasMe||p!==m}).map(function(p){return p.n}).join(", "))+'</small></div>'+(hasMe?'<div class="sc2"><b>'+tot(r,m)+'</b><small>'+sgn(overOf(r,m))+'</small></div>':'')+'</div>'});h+='</div>';
+  var hl={};rs.filter(function(r){return r.pl.some(function(p){return p.me})}).forEach(function(r){var c=course(r.cid);myScore(r).s.forEach(function(v,i){if(v==null)return;var k=r.cid+"|"+i;(hl[k]=hl[k]||[]).push(v-c.par[i])})});
+  var worst=Object.keys(hl).filter(function(k){return hl[k].length>1}).sort(function(a,b){return avg(hl[b])-avg(hl[a])}).slice(0,5);
+  if(worst.length)h+='<div class="card"><h2>Lỗ hay mất điểm</h2>'+worst.map(function(k){var p=k.split("|");return'<div class="li" data-a="openHole" data-x="'+p[0]+'|'+p[1]+'"><div>'+esc(course(p[0]).n)+' – lỗ '+(+p[1]+1)+' (par '+course(p[0]).par[+p[1]]+')</div><div class="bad">'+sgn(avg(hl[k]))+'/lần</div></div>'}).join("")+'</div>';
+  return h}
+var _rd=roundDetail;roundDetail=function(r){var h=_rd(r);if(r.sample)h=h.replace('<h2>','<p class="tip small">📄 Chép từ ảnh <b>'+esc(r.file)+'</b>. '+esc(r.note||"")+(r.conf=="check"?" <b>Cần bạn kiểm tra lại các ô này.</b>":"")+'</p><h2>');return h};
+
+/* ---------- So sánh bạn chơi ---------- */
+function frStats(name){var w=0,l=0,d=0,n=0,dl=[],my=[],fr=[];mine("rounds").forEach(function(r){var m=myScore(r),f=r.pl.filter(function(p){return p!==m&&p.n==name})[0];if(!f)return;
+  var a=0,b=0,k=0;m.s.forEach(function(v,i){if(v!=null&&f.s[i]!=null){a+=v;b+=f.s[i];k++}});if(!k)return;n++;if(a<b)w++;else if(a>b)l++;else d++;dl.push((a-b)/k*18);if(isFull(r,m))my.push(tot(r,m));if(isFull(r,f))fr.push(tot(r,f))});
+  return{n:n,w:w,l:l,d:d,diff:dl.length?avg(dl):null,my:my.length?avg(my):null,fr:fr.length?avg(fr):null}}
+function statTxt(n){var s=frStats(n);return s.n?s.n+" trận · thắng "+s.w+" – thua "+s.l+(s.d?" – hoà "+s.d:""):"chưa chơi chung"}
+var FIXED_G=["Bạn thân","Khách hàng thân"];
+function vFriends(){var fs=mine("friends"),tabs=S.groups.concat(["Tất cả"]),g=UI.fg||S.groups[0];if(tabs.indexOf(g)<0)g=tabs[0];
+  var mem=g=="Tất cả"?fs:fs.filter(function(f){return f.g==g});
+  var h='<div class="card"><h2>👥 So sánh với bạn chơi</h2><div class="gtabs">'+tabs.map(function(t){var on=t==g;return'<span class="gtab'+(on?" on":"")+'"><button data-a="fGroup" data-x="'+esc(t)+'">'+esc(t)+'</button>'+(on&&t!="Tất cả"?'<button class="gx" data-a="fAddOpen" title="Thêm người vào nhóm">+</button>'+(FIXED_G.indexOf(t)<0?'<button class="gx" data-a="delGrp" data-x="'+esc(t)+'" title="Xoá nhóm">×</button>':""):"")+'</span>'}).join("")+'<button class="gtab new" data-a="grpNew">+ Nhóm</button></div>';
+  if(UI.fAdd&&g!="Tất cả")h+='<div class="addbox"><div class="row2"><input placeholder="Tên người chơi" data-i="fAddName"><input type="number" inputmode="decimal" placeholder="HDC" data-i="fAddH"></div><div class="row2"><button class="btn g" data-a="fAddClose">Đóng</button><button class="btn" data-a="fAddSave">Thêm vào '+esc(g)+'</button></div>'+(fs.filter(function(f){return f.g!=g}).length?'<p class="small mu">Hoặc chuyển người có sẵn vào nhóm:</p><div class="chips">'+fs.filter(function(f){return f.g!=g}).map(function(f){return'<button class="chip" data-a="fMove" data-x="'+f.id+'">'+esc(f.n)+'</button>'}).join("")+'</div>':"")+'</div>';
+  if(UI.grpNew)h+='<div class="addbox"><div class="row2"><input placeholder="Tên nhóm mới" data-i="grpName"><button class="btn" data-a="addGrp">Tạo nhóm</button></div></div>';
+  h+=timeChart(mem);
+  var st=mem.map(function(f){return[f,frStats(f.n)]}).sort(function(a,b){return b[1].n-a[1].n});
+  h+='<div class="sc"><table class="cmp"><tr><th>Bạn chơi</th><th>Trận</th><th>Thắng</th><th>Thua</th><th>Hoà</th><th>Chênh*</th></tr>'+(st.length?st.map(function(x){var s=x[1],dd=s.diff;return'<tr><td><a href="#" data-a="editFr" data-x="'+x[0].id+'">'+esc(x[0].n)+'</a></td><td>'+s.n+'</td><td class="ok">'+s.w+'</td><td class="bad">'+s.l+'</td><td>'+s.d+'</td><td class="'+(dd==null?"":dd<0?"ok":dd>0?"bad":"")+'">'+(dd==null?"–":(dd<0?"Bạn hơn "+(-dd).toFixed(1):dd>0?"Bạn kém "+dd.toFixed(1):"Ngang"))+'</td></tr>'}).join(""):'<tr><td colspan="6" class="mu">Nhóm chưa có ai – bấm + bên cạnh tên nhóm để thêm.</td></tr>')+'</table></div><p class="mu small">Thắng/thua so tổng gậy trên các lỗ cả hai cùng chơi (kể cả trận chưa đủ 18 lỗ). *Chênh = gậy của bạn trừ gậy của bạn, quy về 18 lỗ: số âm (xanh) là bạn hơn. Bấm tên để sửa.</p></div>';
+  return h}
+function timeChart(mem){var now=new Date(),months=[];for(var i=11;i>=0;i--){var d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push(d.getFullYear()+"-"+pad(d.getMonth()+1))}
+  var rs=mine("rounds").filter(function(r){return r.date&&r.date.slice(0,7)>=months[0]});
+  function series(fn){return months.map(function(mo){var a=[];rs.forEach(function(r){if(r.date.slice(0,7)!=mo)return;var p=fn(r);if(p&&played(p))a.push(over18(r,p))});return a.length?avg(a):null})}
+  var S0=[{n:"Bạn",v:series(myScore)}];mem.forEach(function(f){var v=series(function(r){return r.pl.filter(function(p){return!p.me&&p.n==f.n})[0]});if(v.some(function(x){return x!=null}))S0.push({n:f.n,v:v})});
+  S0=S0.slice(0,6);if(!S0.some(function(s){return s.v.some(function(x){return x!=null})}))return'<p class="mu small">Chưa có trận trong 12 tháng qua để vẽ biểu đồ.</p>';
+  var all=[];S0.forEach(function(s){s.v.forEach(function(x){if(x!=null)all.push(x)})});var mn=Math.min.apply(0,all)-2,mx=Math.max.apply(0,all)+2,W=330,H=170,X=function(i){return 26+i*(W-36)/11},Y=function(v){return 140-(v-mn)/(mx-mn)*125};
+  var col=["var(--b2)","#E0262E","#1F8A4C","#7B3FA0","#D98E04","#0E7490"],h='<h3>Gậy trên par (quy về 18 lỗ) – 12 tháng gần nhất</h3><svg viewBox="0 0 '+W+' '+H+'" class="ch">';
+  for(var g=Math.ceil(mn/5)*5;g<=mx;g+=5)h+='<line x1="22" x2="'+(W-6)+'" y1="'+Y(g)+'" y2="'+Y(g)+'" stroke="var(--bd)"/><text x="2" y="'+(Y(g)+3)+'">'+(g>0?"+":"")+g+'</text>';
+  months.forEach(function(m,i){if(i%2==0)h+='<text x="'+X(i)+'" y="160" text-anchor="middle">'+m.slice(5)+'/'+m.slice(2,4)+'</text>'});
+  S0.forEach(function(s,k){var pts=[];s.v.forEach(function(v,i){if(v!=null)pts.push([X(i),Y(v)])});if(pts.length>1)h+='<polyline fill="none" stroke="'+col[k]+'" stroke-width="'+(k?2:3)+'" points="'+pts.map(function(p){return p.join(",")}).join(" ")+'"/>';pts.forEach(function(p){h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(k?3:4)+'" fill="'+col[k]+'"/>'})});
+  h+='</svg><div class="legend">'+S0.map(function(s,k){return'<span><i style="background:'+col[k]+'"></i>'+esc(s.n)+'</span>'}).join("")+'</div><p class="mu small">Thấp hơn là tốt hơn. Mỗi điểm là trung bình các trận trong tháng; trận chưa đủ 18 lỗ được quy đổi theo số lỗ đã chơi.</p>';return h}
+A.fAddOpen=function(){UI.fAdd=!UI.fAdd;UI.grpNew=0;render()};A.fAddClose=function(){UI.fAdd=0;render()};
+A.grpNew=function(){UI.grpNew=!UI.grpNew;UI.fAdd=0;render()};
+A.fAddSave=function(){var n=(document.querySelector('[data-i="fAddName"]').value||"").trim(),hv=document.querySelector('[data-i="fAddH"]').value;if(!n){toast("Nhập tên người chơi");return}var g=UI.fg||S.groups[0],ex=S.friends.filter(function(f){return f.pid==S.cur&&f.n==n})[0];
+  if(ex){ex.g=g;ex.demo=false}else{realize("friends");S.friends.push({id:uid("f"),pid:S.cur,n:n,g:g,h:hv===""?null:+hv,note:""})}toast("Đã thêm "+n+" vào "+g);render()};
+A.fMove=function(id){var f=S.friends.filter(function(x){return x.id==id})[0];if(f){f.g=UI.fg||S.groups[0];f.demo=false;render()}};
+A.addGrp=function(){var e=document.querySelector('[data-i="grpName"]'),n=(e&&e.value||"").trim();if(n&&S.groups.indexOf(n)<0){S.groups.push(n);UI.fg=n;UI.grpNew=0;UI.fAdd=1;render()}};
+A.delGrp=function(x,b){if(FIXED_G.indexOf(x)>=0)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Xoá?";toast("Bấm × lần nữa để xoá nhóm "+x+" (người trong nhóm chuyển sang Bạn chơi)");return}var to=S.groups.indexOf("Bạn chơi")>=0&&x!="Bạn chơi"?"Bạn chơi":"Bạn thân";S.groups=S.groups.filter(function(g){return g!=x});S.friends.forEach(function(f){if(f.g==x)f.g=to});UI.fg=null;render()};
+
+/* ---------- chọn người chơi cùng: hiện luôn thành tích đối đầu ---------- */
+var _vl5=vLive;vLive=function(){var h=_vl5();if(S.live)return h;
+  return h.replace(/<button class="chip( on)?" data-a="tgPl" data-x="([^"]*)">([^<]*)<\/button>/g,function(m,on,x,t){return'<button class="chip'+(on||"")+'" data-a="tgPl" data-x="'+x+'">'+t+'<small class="cs">'+esc(statTxt(t.replace(/&amp;/g,"&")))+'</small></button>'})};
+
+/* ---------- ghi điểm nhanh: điền par cho cả nhóm ---------- */
+var _vl6=vLive;vLive=function(){var h=_vl6();if(!S.live||focusOn())return h;return h.replace('<div class="nav2">','<button class="btn g" data-a="allPar">Điền par cho người chưa nhập ở lỗ này</button><div class="nav2">')};
+A.allPar=function(){var L=S.live,par=course(L.cid).par[L.i];L.pl.forEach(function(p){if(p.s[L.i]==null)p.s[L.i]=par});render()};
+
+/* ---------- lời mời ủng hộ: mặc định mỗi trận khi chọn “Rất hài lòng” ---------- */
+function tipAllowed(){var p=me();if(p.tipOn==="0")return false;if(p.tipOn==="14")return Date.now()-(S.lastTipAsk||0)>14*864e5;return true}
+var _ep5=A.editProf;A.editProf=function(){_ep5();var s=document.querySelector('#modal select[name="tipOn"]');if(s){s.innerHTML='<option value="1">Mỗi trận (khi bạn chọn “Rất hài lòng”)</option><option value="14">Tối đa 1 lần mỗi 14 ngày</option><option value="0">Không hiện</option>';s.value=me().tipOn||"1"}};
+
+/* ===== v6 (03/12/2026): sửa ô thêm tên, mức đánh giá để mời ủng hộ, xưng hô "phát triển", màn xác nhận kết quả đọc ảnh ===== */
+function norm(s){return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/gi,"d").toLowerCase().replace(/^(anh|a\.?|chi|c\.?|ong|ba|mr\.?|ms\.?|sep)\s+/,"").trim()}
+function lev(a,b){var m=[],i,j;for(i=0;i<=b.length;i++)m[i]=[i];for(j=0;j<=a.length;j++)m[0][j]=j;for(i=1;i<=b.length;i++)for(j=1;j<=a.length;j++)m[i][j]=Math.min(m[i-1][j-1]+(b[i-1]==a[j-1]?0:1),m[i][j-1]+1,m[i-1][j]+1);return m[b.length][a.length]}
+function knownNames(){var s={};mine("friends").forEach(function(f){s[f.n]=1});S.rounds.forEach(function(r){r.pl.forEach(function(p){s[p.n]=1})});return Object.keys(s)}
+function suggest(n){var a=norm(n);if(!a)return[];return knownNames().filter(function(k){return k!=n}).map(function(k){var b=norm(k);return[k,b==a?0:(b.indexOf(a)>=0||a.indexOf(b)>=0)?1:lev(a,b)]}).filter(function(x){return x[1]<=2}).sort(function(x,y){return x[1]-y[1]}).slice(0,3).map(function(x){return x[0]})}
+function fillDatalist(){var d=$("#dlNames");if(!d){d=document.createElement("datalist");d.id="dlNames";document.body.appendChild(d)}d.innerHTML=knownNames().map(function(n){return'<option value="'+esc(n)+'">'}).join("")}
+
+/* ---------- ô "+ Thêm" trong form (không dùng mã nội dòng nữa) ---------- */
+A.formAddName=function(k,b){var i=b.previousElementSibling,v=(i.value||"").trim();if(!v)return;var box=b.parentNode.previousElementSibling;
+  var l=document.createElement("label");l.className="chip on";var c=document.createElement("input");c.type="checkbox";c.hidden=true;c.checked=true;c.name=k;c.value=v;c.onchange=function(){l.classList.toggle("on",c.checked)};l.appendChild(c);l.appendChild(document.createTextNode(v));box.appendChild(l);i.value=""};
+
+/* ---------- xưng hô ---------- */
+function devCall(){var y=+me().birth||1969;return y<DUNG_YEAR?"em Dũng":y>DUNG_YEAR?"Dũng":"Dũng"}
+var _ts6=tipSheet;tipSheet=function(amt){_ts6(amt);var m=$("#modal");m.innerHTML=m.innerHTML.replace(/Smart Caddie do <b>[^<]*<\/b> tự làm và chăm chút ngoài giờ/,"Smart Caddie do <b>"+devCall()+"</b> phát triển và chăm chút ngoài giờ")};
+
+/* ---------- mời ủng hộ: chọn mức đánh giá ---------- */
+function tipLevel(){return+(me().tipLv||4)}
+A.rateSend=function(){var R=UI.rate;if(!R.a||!R.b){toast("Bạn chọn giúp em cả hai mục ạ");return}
+  S.feedback=S.feedback||[];S.feedback.push({rid:R.rid,pid:S.cur,date:today(),game:R.a,app:R.b,txt:($("#fbTxt").value||"").trim()});save();
+  if(R.b>=tipLevel()&&tipAllowed()){S.lastTipAsk=Date.now();save();tipSheet(null);return}
+  var msg=R.b<=2?"Em cảm ơn bạn đã góp ý thẳng thắn. Em sẽ sửa để lần sau phục vụ bạn tốt hơn ạ! 🙏":"Em cảm ơn bạn nhiều ạ! Chúc bạn nghỉ ngơi thật tốt, hẹn bạn trận sau. ⛳";
+  $("#modal").innerHTML='<div class="sheet"><h2>🙏 Cảm ơn bạn</h2><p>'+msg+'</p><button class="btn big" data-a="closeSheet">Đóng</button></div>'};
+A.editProf=function(){var p=me();if(!p.tipLv)p.tipLv="4";
+  form("Cài đặt người dùng",[{k:"name",l:"Tên hiển thị"},{k:"birth",l:"Năm sinh",t:"number"},{k:"beforeTet",l:"Sinh trước Tết âm lịch năm đó?",t:"select",o:[["0","Không"],["1","Có"]]},{k:"hcp",l:"Điểm HDC hiện tại",t:"number"},{k:"goal",l:"Mục tiêu điểm/trận",t:"number"},{k:"tee",l:"Tee hay đánh",t:"select",o:[["W","Trắng"],["Blue","Xanh"],["Red","Đỏ"],["Gold","Vàng"]]},
+   {k:"tipOn",l:"Lời mời ủng hộ sau trận",t:"select",o:[["1","Mỗi trận"],["14","Tối đa 1 lần mỗi 14 ngày"],["0","Không hiện"]]},{k:"tipLv",l:"Hiện lời mời khi bạn đánh giá",t:"select",o:[["4","Chỉ khi “Rất hài lòng”"],["3","Từ “Hài lòng” trở lên"]]},{k:"photo",l:"Ảnh đại diện",t:"photo"}],p,
+  function(o){if(!o.name){toast("Cần nhập tên");return false}if(o.birth&&(o.birth<1920||o.birth>2015)){toast("Năm sinh chưa đúng");return false}for(var k in o)if(k!="photo")p[k]=o[k];if(o.photo)p.photo=o.photo;p.demo=false},null)};
+
+/* ---------- Ghi bảng điểm: chọn trận đã lên kế hoạch + bảng xác nhận ---------- */
+function planOpts(){var lo=addDays(-7);return[["","— Không, nhập trận mới —"]].concat(mine("upcoming").filter(function(u){return u.date>=lo}).sort(function(a,b){return a.date<b.date?-1:1}).map(function(u){return[u.id,fdate(u.date)+" · "+course(u.cid).n+((u.with||[]).length?" · cùng "+u.with.join(", "):"")]}))}
+function myName(){return S.claimed||"Bạn"}
+function vScan(){var d=UI.scan;if(!d)d=UI.scan={cid:"SLS",date:today(),time:"07:00",tee:"W",img:"",plan:"",pl:[{n:myName(),me:1,s:Array(18).fill(null)}]};fillDatalist();
+  var c=course(d.cid),h='<div class="card"><h2>📷 Ghi bảng điểm giấy</h2><label>Trận đã lên kế hoạch?'+sel("sc2.plan",planOpts(),d.plan)+'</label>'+(d.plan?'<p class="tip small">✅ Đã biết sân, ngày và tên người chơi từ lịch. Smart Caddie chỉ cần đọc điểm; ô nào chữ không rõ sẽ được tô cam để bạn kiểm tra.</p>':'')+
+  '<label class="btn g">📷 Chụp / chọn ảnh bảng điểm<input type="file" accept="image/*" capture="environment" hidden data-f="scanImg"></label>'+(d.img?'<img class="sp" src="'+d.img+'">'+(aiReady()?'<button class="btn big" data-a="aiRead">🤖 Smart Caddie đọc ảnh</button>':'<p class="mu small">Chưa kết nối Smart Caddie AI – bạn nhập tay ở bảng dưới (Cài đặt → Kết nối AI).</p>'):"")+(d.ai?'<p class="tip">'+esc(d.ai)+'</p>':"")+'</div>';
+  h+='<div class="card"><h2>'+(d.read?"🔎 Kết quả nhận diện – bạn kiểm tra":"✍️ Nhập điểm")+'</h2>'+(d.read?'<p class="small">Bấm vào ô bất kỳ để sửa. <span class="hl">Ô tô cam</span> là chỗ chữ chưa rõ. Tên người chơi sửa được; tên gợi ý hiện bên dưới.</p>':"")+
+  '<label>Sân'+sel("sc.cid",courseOpts(),d.cid)+'</label><div class="row2"><label>Ngày<input type="date" data-c="sc.date" value="'+d.date+'"></label><label>Giờ tee<input type="time" data-c="sc.time" value="'+d.time+'"></label></div>'+scanGrid(c,d)+
+  '<div class="row2"><input placeholder="Thêm người chơi" data-i="scName" list="dlNames"><button class="btn g" data-a="scAdd">+ Người</button></div>'+
+  '<button class="btn big" data-a="scSave">✅ '+(d.read?"Xác nhận & lưu":"Lưu trận vào lịch sử")+'</button></div>';return h}
+function scanGrid(c,d){var h='<div class="sc"><table class="sg"><tr><th>Người chơi</th>'+c.par.map(function(_,i){return"<th>"+(i+1)+"</th>"}).join("")+'<th>Σ</th></tr><tr class="pr"><td>Par</td>'+c.par.map(function(p){return"<td>"+p+"</td>"}).join("")+"<td>"+sum(c.par)+"</td></tr>";
+  d.pl.forEach(function(p,k){var sg=suggest(p.n).filter(function(x){return!d.pl.some(function(q){return q.n==x})});
+    h+='<tr><td class="nm"><input class="pn'+(p.newName?" un":"")+'" value="'+esc(p.n)+'" list="dlNames" data-c="scn|'+k+'">'+(k?'<button class="cx2" data-a="scDel" data-x="'+k+'">×</button>':'')+(p.me?'<small>bạn</small>':'')+(sg.length&&p.newName?'<div class="sug">Có phải: '+sg.map(function(x){return'<button data-a="scPick" data-x="'+k+'|'+esc(x)+'">'+esc(x)+'</button>'}).join("")+'</div>':"")+'</td>'+
+    p.s.map(function(v,i){var cl=(p.u&&p.u.indexOf(i)>=0?" un":"")+(v==null?"":v<c.par[i]?" bi":v>c.par[i]+1?" db":"");return'<td><input class="sn'+cl+'" inputmode="numeric" value="'+(v==null?"":v)+'" data-c="sc.s|'+k+'|'+i+'"></td>'}).join("")+"<td><b>"+sum(p.s.filter(function(v){return v!=null}))+"</b></td></tr>"});return h+"</table></div>"}
+var _oc6=onChange;onChange=function(k,el){
+  if(k=="sc2.plan"){var d=UI.scan;d.plan=el.value;var u=S.upcoming.filter(function(x){return x.id==el.value})[0];if(u){d.cid=u.cid;d.date=u.date;d.time=u.time;d.tee=u.tee||"W";d.pl=[{n:myName(),me:1,s:Array(18).fill(null)}].concat((u.with||[]).map(function(n){return{n:n,s:Array(18).fill(null)}}))}render();return}
+  if(k.indexOf("scn|")==0){var p=UI.scan.pl[+k.split("|")[1]];p.n=el.value.trim()||p.n;p.newName=knownNames().indexOf(p.n)<0;render();return}
+  if(k.indexOf("sc.s|")==0){var q=k.split("|"),pp=UI.scan.pl[+q[1]];if(pp.u)pp.u=pp.u.filter(function(i){return i!=+q[2]})}
+  return _oc6(k,el)};
+A.scPick=function(x){var p=x.split("|");UI.scan.pl[+p[0]].n=p[1];UI.scan.pl[+p[0]].newName=false;render()};
+A.scDel=function(x,b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Bỏ?";return}UI.scan.pl.splice(+x,1);render()};
+A.scAdd=function(){var e=document.querySelector('[data-i="scName"]'),n=(e.value||"").trim();if(n){UI.scan.pl.push({n:n,s:Array(18).fill(null),newName:knownNames().indexOf(n)<0});render()}};
+A.aiRead=function(x,b){var d=UI.scan;if(!aiReady()||!d.img)return;b.disabled=true;b.textContent="Smart Caddie đang đọc ảnh…";var all=allCourses(),names=Object.keys(all).map(function(k){return k+"="+all[k].n}).join("; "),known=d.plan?d.pl.map(function(p){return p.n}):null;
+  aiAsk("Ảnh bảng điểm golf (thường viết tay, tiếng Việt). Lưu ý: nhiều phiếu ghi SỐ GẬY TRÊN PAR (0 = par, 1 = bogey…) và ký hiệu Δ = birdie (−1); hãy quy đổi về SỐ GẬY THỰC dựa vào hàng PAR in trên phiếu. "+(known?"Đã biết người chơi theo lịch: "+JSON.stringify(known)+" – khớp từng hàng với tên này (tên viết tắt/viết tay vẫn khớp), KHÔNG đổi tên. ":"")+"Trả về DUY NHẤT JSON {\"course\":mã sân hoặc null,\"date\":\"YYYY-MM-DD\" hoặc null,\"players\":[{\"name\":tên,\"scores\":[18 số gậy thực, null nếu lỗ chưa chơi],\"unsure\":[chỉ số lỗ 0-17 chữ không rõ]}]}. Mã sân: "+names+". Không bịa số; ô đọc không chắc phải đưa vào unsure.",{images:[d.img],json:true,tier:"complex"}).then(function(o){var r=o.json;try{
+    if(!d.plan){if(r.course&&course(r.course))d.cid=r.course;if(r.date&&/^\d{4}-\d\d-\d\d$/.test(r.date))d.date=r.date}
+    var ps=(r.players||[]).map(function(p){var sc=(p.scores||[]).slice(0,18).map(function(v){return v==null||isNaN(+v)?null:+v});while(sc.length<18)sc.push(null);return{n:String(p.name||"").slice(0,40),s:sc,u:p.unsure||[]}});if(!ps.length)throw 0;
+    if(d.plan){d.pl.forEach(function(p,k){var m=ps.filter(function(q){return norm(q.n)==norm(p.n)})[0]||ps[k];if(m){p.s=m.s;p.u=m.u}})}
+    else d.pl=ps.map(function(p,k){var kn=knownNames(),ex=kn.filter(function(n){return norm(n)==norm(p.n)})[0];return{n:ex||p.n||("Người "+(k+1)),me:0,s:p.s,u:p.u,newName:!ex}});
+    if(!d.pl.some(function(p){return p.me})){var mi=d.pl.map(function(p){return norm(p.n)}).indexOf(norm(myName()));d.pl[mi>=0?mi:0].me=1}
+    var un=d.pl.reduce(function(a,p){return a+(p.u||[]).length},0);d.read=1;d.ai="Đã đọc "+d.pl.length+" người chơi"+(un?", có "+un+" ô chưa rõ (tô cam)":"")+". Kiểm tra rồi bấm Xác nhận & lưu."}catch(e){d.ai="Chưa đọc được bảng điểm từ ảnh này – bạn nhập tay giúp em."}render()},
+   function(e){d.ai=e&&e.code=="not_set"?"Chưa kết nối Smart Caddie AI (Mục khác → Cài đặt).":"Smart Caddie chưa đọc được ảnh ("+(e&&e.code||"lỗi")+").";render()})};
+A.scSave=function(){var d=UI.scan,c=course(d.cid);if(!d.pl.some(function(p){return p.s.some(function(v){return v!=null})})){toast("Chưa có điểm nào");return}
+  var left=d.pl.reduce(function(a,p){return a+(p.u||[]).length},0);if(left&&!UI.scanSure){UI.scanSure=1;toast("Còn "+left+" ô tô cam chưa kiểm tra – bấm Lưu lần nữa nếu đã đúng");return}UI.scanSure=0;
+  realize("rounds");d.pl.forEach(function(p){if(!p.me)ensureFriend(p.n)});
+  S.rounds.push({id:uid("r"),pid:S.cur,date:d.date,time:d.time,cid:d.cid,tee:d.tee||"W",cd:"",note:d.read?"Đọc từ ảnh bảng điểm":"",pl:d.pl.map(function(p){return{n:p.n,me:p.me?1:0,s:p.s.slice()}})});
+  if(d.plan)S.upcoming=S.upcoming.filter(function(u){return u.id!=d.plan});UI.scan=null;UI.tab="hist";toast("Đã lưu trận");render()};
+
+/* v6.1: hướng dẫn lấy Claude API (cho người quản trị) + nhãn minh hoạ lỗ rõ nguồn */
+var _vAiSet6=vAiSet;vAiSet=function(){return _vAiSet6()+'<div class="card"><details><summary><b>📘 Hướng dẫn cài AI (dành cho Dũng – người quản trị)</b></summary><ol class="small">'+
+ '<li>Vào <b>platform.claude.com</b> (Claude Console) → đăng ký/đăng nhập bằng email công ty.</li>'+
+ '<li>Mục <b>Billing</b>: nạp tiền trả trước; mục <b>Limits</b>: đặt hạn mức chi tiêu mỗi tháng để không phát sinh ngoài dự kiến.</li>'+
+ '<li>Mục <b>API keys</b> → <b>Create key</b> → đặt tên “ptc-golf”, chọn hạn dùng → <b>chép khóa ngay</b> (chỉ hiện một lần). Khóa chỉ dán vào máy chủ, không gửi qua chat/Zalo, không đưa cho bạn.</li>'+
+ '<li>Cloudflare → Workers → tạo Worker <i>ptc-golf-ai</i>, dán <i>backend/worker.js</i> → Deploy; thêm Secret <i>ANTHROPIC_API_KEY</i> (khóa ở bước 3) và <i>ACCESS_CODES</i> (mỗi bạn một mã ≥16 ký tự).</li>'+
+ '<li>Đưa cho từng bạn: <b>địa chỉ Worker</b> + <b>mã truy cập riêng</b>. Bạn nhập ở ô trên rồi bấm “Kiểm tra kết nối”.</li>'+
+ '<li>Mất máy / nghỉ việc: xoá mã của bạn đó trong ACCESS_CODES rồi Deploy lại. Lộ khóa: vào Console xoá khóa, tạo khóa mới.</li></ol>'+
+ '<p class="mu small">Chi tiết: tệp HUONG-DAN-API-CLAUDE.md trong kho mã. Tên menu trên Console có thể thay đổi theo thời gian.</p></details></div>'};
+var _holeSVG6=typeof holeSVG=="function"?holeSVG:null;
+if(_holeSVG6){holeSVG=function(){var s=_holeSVG6.apply(this,arguments),c=null;try{c=course(arguments[0])}catch(e){}
+ var lab=c&&c.conf=="real"?"hình dáng minh hoạ · par/yard thật":c&&c.conf=="partial"?"hình dáng minh hoạ · par/yard một phần đã kiểm":"minh hoạ giả định";
+ return s.replace(">minh hoạ giả định<",">"+lab+"<")}}
+
+/* ===== v7 (03/12/2026): năm sinh mặc định khi nhận tên; nhập bảng điểm trận cũ (nhiều phiếu) và cập nhật dữ liệu ===== */
+
+/* ---------- 1. Năm sinh mặc định theo tên khi xác nhận (sửa được) ---------- */
+var BIRTH_BY_NAME={"ngu":1969,"tung":1975,"tanh":1976,"huong":1977};
+function nameKey(n){return norm(n).replace(/[\s.\-_]/g,"")}
+function birthFor(n){return BIRTH_BY_NAME[nameKey(n)]||null}
+var _claimAsk7=A.claimAsk;A.claimAsk=function(n){_claimAsk7(n);var y=birthFor(n)||me().birth||"",m=$("#modal .sheet");if(!m)return;
+  var row=document.createElement("div");row.innerHTML='<label>Năm sinh của bạn (sửa được)<input type="number" id="claimBirth" inputmode="numeric" min="1920" max="2015" value="'+y+'"></label><p class="mu small">Dùng để xưng hô cho đúng. Sau này sửa lại ở Mục khác → Cài đặt người dùng.</p>';
+  m.insertBefore(row,m.querySelector(".row2"))};
+var _claimOk7=A.claimOk;A.claimOk=function(n){var e=$("#claimBirth"),y=e?+e.value:birthFor(n);
+  if(e&&e.value&&(y<1920||y>2015)){toast("Năm sinh chưa đúng");return}
+  _claimOk7(n);var p=me();if(y){p.birth=y;p.beforeTet=p.beforeTet||"0"}save();render()};
+
+/* ---------- 2. Nhập bảng điểm trận cũ ---------- */
+/* UI.scan.old = 1: chế độ trận cũ; UI.oldQ = hàng đợi ảnh (nhiều phiếu chọn một lần) */
+function newScan(old){return{cid:"SLS",date:old?"":today(),time:old?"":"07:00",tee:"W",img:"",plan:"",old:old?1:0,pl:[{n:myName(),me:1,s:Array(18).fill(null)}]}}
+var _vScan7=vScan;vScan=function(){if(!UI.scan)UI.scan=newScan(0);var d=UI.scan;
+  var seg2='<div class="seg">'+[["0","📷 Trận vừa chơi"],["1","📚 Nhập trận cũ"]].map(function(x){return'<button class="'+((d.old?"1":"0")==x[0]?"on":"")+'" data-a="scMode" data-x="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div>';
+  if(!d.old)return seg2+_vScan7();
+  var q=UI.oldQ||[],done=UI.oldDone||0,c=course(d.cid);fillDatalist();
+  var h=seg2+'<div class="card"><h2>📚 Nhập bảng điểm các trận cũ</h2><p class="small">Chọn <b>một hoặc nhiều ảnh</b> bảng điểm cũ cùng lúc. Mỗi phiếu: '+(aiReady()?'Smart Caddie đọc ảnh → ':'')+'bạn kiểm tra, sửa → <b>Xác nhận & lưu</b>, rồi tự chuyển sang phiếu tiếp theo. Lưu xong, lịch sử, biểu đồ phong độ, đối đầu, danh sách bạn chơi và HDC được cập nhật lại.</p>'+
+    '<label class="btn g">🖼️ Chọn ảnh các phiếu cũ<input type="file" accept="image/*" multiple hidden data-f="oldImgs"></label>'+
+    (q.length||done?'<p class="tip small">Phiếu <b>'+(done+1)+'</b>/'+(done+q.length+(d.img?1:0))+(q.length?' · còn '+q.length+' ảnh chờ':'')+(done?' · đã lưu '+done:'')+'</p>':'')+
+    (d.img?'<img class="sp" src="'+d.img+'">'+(aiReady()?'<button class="btn big" data-a="aiRead">🤖 Smart Caddie đọc ảnh</button>':'<p class="mu small">Chưa kết nối Smart Caddie AI – bạn nhập tay theo ảnh ở bảng dưới.</p>'):'<p class="mu small">Không có ảnh vẫn nhập tay được ở bảng dưới.</p>')+(d.ai?'<p class="tip">'+esc(d.ai)+'</p>':'')+
+    (d.img&&q.length?'<button class="lnk" data-a="oldSkip">Bỏ qua phiếu này →</button>':'')+'</div>';
+  h+='<div class="card"><h2>'+(d.read?"🔎 Kết quả nhận diện – bạn kiểm tra":"✍️ Điểm trên phiếu")+'</h2>'+(d.read?'<p class="small">Bấm vào ô bất kỳ để sửa. <span class="hl">Ô tô cam</span> là chỗ chữ chưa rõ.</p>':'')+
+    '<label>Sân'+sel("sc.cid",courseOpts(),d.cid)+'</label><div class="row2"><label>Ngày chơi <b class="bad">*</b><input type="date" data-c="sc.date" max="'+today()+'" value="'+(d.date||"")+'"></label><label>Giờ tee (nếu nhớ)<input type="time" data-c="sc.time" value="'+(d.time||"")+'"></label></div>'+
+    scanGrid(c,d)+'<div class="row2"><input placeholder="Thêm người chơi" data-i="scName" list="dlNames"><button class="btn g" data-a="scAdd">+ Người</button></div>'+
+    '<button class="btn big" data-a="scSave">✅ Xác nhận & lưu'+(q.length?' → phiếu tiếp':'')+'</button></div>';
+  return h};
+A.scMode=function(x){if((UI.scan&&UI.scan.old?"1":"0")==x)return;UI.scan=newScan(x=="1");UI.oldQ=[];UI.oldDone=0;render()};
+A.oldSkip=function(){nextOld()};
+function nextOld(){var q=UI.oldQ||[];UI.scan=newScan(1);if(q.length){var f=q.shift();shrink(f,1800,function(im){UI.scan.img=im;render()})}else render()}
+
+/* Ô HDC từng người trên phiếu (để cập nhật HDC bạn chơi và của bạn) */
+var _scanGrid7=scanGrid;scanGrid=function(c,d){var h=_scanGrid7(c,d);if(!d.old)return h;
+  var box='<div class="row2" style="flex-wrap:wrap">'+d.pl.map(function(p,k){return'<label style="min-width:44%">HDC '+esc(p.n)+'<input type="number" inputmode="decimal" step="0.1" data-c="sch|'+k+'" value="'+(p.h==null?"":p.h)+'" placeholder="trên phiếu"></label>'}).join("")+'</div>';
+  return h+box};
+
+var _onFile7=onFile;onFile=function(k,el){
+  if(k=="oldImgs"){var fs=[].slice.call(el.files||[]);if(!fs.length)return;UI.oldQ=(UI.oldQ||[]).concat(fs);if(!UI.scan||!UI.scan.img){var keep=UI.scan&&UI.scan.pl.some(function(p){return p.s.some(function(v){return v!=null})});if(!keep){nextOld();return}}render();toast("Đã thêm "+fs.length+" ảnh vào hàng chờ");return}
+  return _onFile7(k,el)};
+var _oc7=onChange;onChange=function(k,el){
+  if(k.indexOf("sch|")==0){var p=UI.scan.pl[+k.split("|")[1]],v=el.value.trim();p.h=v===""?null:+v;return}
+  return _oc7(k,el)};
+
+/* AI đọc thêm HDC ghi trên phiếu (nếu có) – bọc aiAsk chỉ khi đang ở chế độ trận cũ */
+var _aiAsk7=aiAsk;aiAsk=function(prompt,opt){var d=UI.scan,old=d&&d.old&&opt&&opt.images&&/bảng điểm/.test(prompt);
+  if(old)prompt=prompt.replace('"unsure":[chỉ số lỗ 0-17 chữ không rõ]','"unsure":[chỉ số lỗ 0-17 chữ không rõ],"hdc":HDC ghi trên phiếu hoặc null')+" Đây là phiếu CŨ: đọc kỹ NGÀY ghi trên phiếu.";
+  var pr=_aiAsk7(prompt,opt);if(!old)return pr;
+  return pr.then(function(o){try{var ps=(o.json&&o.json.players)||[];UI._hdc=ps.map(function(p){return{n:p.name,h:p.hdc==null||isNaN(+p.hdc)?null:+p.hdc}})}catch(e){}return o})};
+var _aiRead7=A.aiRead;A.aiRead=function(x,b){UI._hdc=null;var d=UI.scan;_aiRead7(x,b);
+  /* gắn HDC sau khi đọc xong */
+  var t=setInterval(function(){if(!UI.scan||UI.scan!==d){clearInterval(t);return}if(d.read&&UI._hdc){d.pl.forEach(function(p){var m=UI._hdc.filter(function(q){return norm(q.n)==norm(p.n)})[0];if(m&&m.h!=null&&p.h==null)p.h=m.h});UI._hdc=null;clearInterval(t);render()}},400);setTimeout(function(){clearInterval(t)},120000)};
+
+/* Lưu: kiểm tra ngày, phát hiện trận trùng, cập nhật dữ liệu liên quan */
+function sameRound(d){return S.rounds.filter(function(r){return r.pid==S.cur&&r.date==d.date&&r.cid==d.cid&&!r.demo})[0]}
+var _scSave7=A.scSave;A.scSave=function(x,b){var d=UI.scan;if(!d.old)return _scSave7(x,b);
+  if(!d.date){toast("Bạn nhập ngày chơi của phiếu này giúp em");return}
+  if(d.date>today()){toast("Ngày chơi đang ở tương lai – bạn kiểm tra lại");return}
+  if(!d.pl.some(function(p){return p.s.some(function(v){return v!=null})})){toast("Chưa có điểm nào");return}
+  var left=d.pl.reduce(function(a,p){return a+(p.u||[]).length},0);if(left&&!UI.scanSure){UI.scanSure=1;toast("Còn "+left+" ô tô cam chưa kiểm tra – bấm lần nữa nếu đã đúng");return}UI.scanSure=0;
+  var ex=sameRound(d);if(ex&&!UI.dupOk){var m=$("#modal");m.innerHTML='<div class="sheet"><h2>Đã có trận này?</h2><p>Lịch sử đã có trận <b>'+fdate(d.date)+'</b> ở <b>'+esc(course(d.cid).n)+'</b> (người chơi: '+esc(ex.pl.map(function(p){return p.n}).join(", "))+').</p><p class="small">• <b>Cập nhật trận đó</b>: điểm của người trùng tên được thay bằng phiếu này, người mới được thêm vào.<br>• <b>Lưu thành trận riêng</b>: nếu hôm đó bạn chơi 2 vòng.</p><button class="btn" data-a="dupMerge">🔄 Cập nhật trận đã có</button><button class="btn g" data-a="dupNew">➕ Lưu thành trận riêng</button><button class="btn g" data-a="closeSheet">Huỷ</button></div>';m.className="on";return}
+  saveOld(UI.dupOk=="merge"?ex:null)};
+A.dupMerge=function(){UI.dupOk="merge";closeSheet();A.scSave()};
+A.dupNew=function(){UI.dupOk="new";closeSheet();A.scSave()};
+function saveOld(ex){var d=UI.scan,nf=0,before=S.friends.length;UI.dupOk=null;realize("rounds");
+  d.pl.forEach(function(p){if(!p.me){var had=S.friends.some(function(f){return f.pid==S.cur&&f.n==p.n});ensureFriend(p.n);if(!had)nf++}});
+  var pl=d.pl.map(function(p){var o={n:p.n,me:p.me?1:0,s:p.s.slice()};if(p.h!=null)o.h=p.h;return o});
+  if(ex){pl.forEach(function(p){var q=ex.pl.filter(function(z){return z.n==p.n||(p.me&&z.me)})[0];if(q){q.s=p.s;if(p.h!=null)q.h=p.h}else ex.pl.push(p)});
+    if(d.time)ex.time=d.time;ex.note=((ex.note||"")+" · Cập nhật từ phiếu cũ "+fdate(today())).replace(/^ · /,"");ex.old=1}
+  else S.rounds.push({id:uid("r"),pid:S.cur,date:d.date,time:d.time||"",cid:d.cid,tee:d.tee||"W",cd:"",old:1,note:d.read?"Phiếu cũ – đọc từ ảnh":"Phiếu cũ – nhập tay",pl:pl});
+  var msg=refreshDB();UI.oldDone=(UI.oldDone||0)+1;
+  toast((ex?"Đã cập nhật trận ":"Đã lưu trận ")+fdate(d.date)+(nf?" · thêm "+nf+" bạn chơi":"")+(msg?" · "+msg:""));
+  if((UI.oldQ||[]).length){nextOld();return}
+  UI.scan=null;UI.oldQ=[];UI.oldDone=0;UI.tab="hist";render()}
+
+/* Cập nhật lại các dữ liệu suy ra từ lịch sử: HDC bạn chơi, HDC của bạn (nếu phiếu mới nhất có ghi), thứ tự trận */
+function refreshDB(){var out=[];
+  S.friends.forEach(function(f){if(f.pid!=S.cur)return;var h=lastH(f.n);if(h!=null&&h!==f.h){f.h=h}});
+  var mineH=null,dt="";mine("rounds").forEach(function(r){r.pl.forEach(function(p){if(p.me&&p.h!=null&&(r.date||"")>=dt){mineH=p.h;dt=r.date}})});
+  var p=me();if(mineH!=null&&mineH!==p.hcp&&dt>=(S.hcpDate||"")){p.hcp=mineH;S.hcpDate=dt;out.push("HDC của bạn = "+mineH)}
+  S.rounds.sort(function(a,b){return(a.date||"")<(b.date||"")?-1:(a.date||"")>(b.date||"")?1:0});
+  S.dbAt=new Date().toISOString();save();return out.join(", ")}
+
+/* Lịch sử: đánh dấu trận nhập từ phiếu cũ */
+var _vHist7=vHist;vHist=function(){var h=_vHist7();return h.replace('<h2>Các trận</h2>','<h2>Các trận</h2><button class="btn g" data-a="goOld">📚 Nhập bảng điểm trận cũ</button>')};
+A.goOld=function(){UI.tab="play";UI.sub.play="scan";UI.scan=newScan(1);UI.oldQ=[];UI.oldDone=0;render()};
+
+/* ===== Smart Personal Caddie – lớp thương hiệu đặt SAU mã chung (src/ lấy từ ptc-golf-caddie) ===== */
+
+/* Logo mới: ghim định vị + bóng golf có đường dữ liệu + tia sáng AI; màu nền theo người dùng, tia sáng luôn vàng */
+var LOGO_TPL="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\"><defs><linearGradient id=\"__ID__g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"__BG2__\"/><stop offset=\"1\" stop-color=\"__BG__\"/></linearGradient><clipPath id=\"__ID__c\"><rect width=\"512\" height=\"512\" rx=\"112\"/></clipPath></defs><rect width=\"512\" height=\"512\" rx=\"112\" fill=\"url(#__ID__g)\"/><g clip-path=\"url(#__ID__c)\"><path d=\"M-10 430C110 372 300 368 522 410V522H-10Z\" fill=\"#3FA35B\" opacity=\".9\"/><path d=\"M-10 470C140 430 330 436 522 462V522H-10Z\" fill=\"#2E8048\"/></g><ellipse cx=\"256\" cy=\"444\" rx=\"70\" ry=\"14\" fill=\"#000\" opacity=\".18\"/><path d=\"M256 82C170 82 108 146 108 226C108 330 256 440 256 440S404 330 404 226C404 146 342 82 256 82Z\" fill=\"#fff\"/><circle cx=\"256\" cy=\"222\" r=\"92\" fill=\"#F7FBFA\" stroke=\"#CFE3DE\" stroke-width=\"4\"/><path d=\"M204 268 L230 222 L243 199 L282 222 L321 199\" fill=\"none\" stroke=\"__ACC__\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"217\" cy=\"153\" r=\"6\" fill=\"#A9CEC4\"/><circle cx=\"243\" cy=\"153\" r=\"6\" fill=\"#A9CEC4\"/><circle cx=\"269\" cy=\"153\" r=\"6\" fill=\"#A9CEC4\"/><circle cx=\"295\" cy=\"153\" r=\"6\" fill=\"#A9CEC4\"/><circle cx=\"204\" cy=\"176\" r=\"6\" fill=\"#A9CEC4\"/><circle cx=\"230\" cy=\"176\" r=\"6\" fill=\"#A9CEC4\"/><circle cx=\"256\" cy=\"176\" r=\"6\" fill=\"#A9CEC4\"/><circle cx=\"282\" cy=\"176\" r=\"6\" fill=\"#A9CEC4\"/><circle cx=\"308\" cy=\"176\" r=\"6\" fill=\"#A9CEC4\"/><circle cx=\"191\" cy=\"199\" r=\"6\" fill=\"#A9CEC4\"/><circle cx=\"217\" cy=\"199\" r=\"6\" fill=\"#A9CEC4\"/><circle cx=\"243\" cy=\"199\" r=\"8\" fill=\"__ACC__\"/><circle cx=\"269\" cy=\"199\" r=\"6\" fill=\"#A9CEC4\"/><circle cx=\"295\" cy=\"199\" r=\"6\" fill=\"#A9CEC4\"/><circle cx=\"321\" cy=\"199\" r=\"8\" fill=\"__ACC__\"/><circle cx=\"178\" cy=\"222\" r=\"6\" fill=\"#A9CEC4\"/><circle cx=\"204\" cy=\"222\" r=\"6\" fill=\"#A9CEC4\"/><circle cx=\"230\" cy=\"222\" r=\"8\" fill=\"__ACC__\"/><circle cx=\"256\" cy=\"222\" r=\"6\" fill=\"#A9CEC4\"/><circle cx=\"282\" cy=\"222\" r=\"8\" fill=\"__ACC__\"/><circle cx=\"308\" cy=\"222\" r=\"6\" fill=\"#A9CEC4\"/><circle cx=\"334\" cy=\"222\" r=\"6\" fill=\"#A9CEC4\"/><circle cx=\"191\" cy=\"245\" r=\"6\" fill=\"#A9CEC4\"/><circle cx=\"217\" cy=\"245\" r=\"6\" fill=\"#A9CEC4\"/><circle cx=\"243\" cy=\"245\" r=\"6\" fill=\"#A9CEC4\"/><circle cx=\"269\" cy=\"245\" r=\"6\" fill=\"#A9CEC4\"/><circle cx=\"295\" cy=\"245\" r=\"6\" fill=\"#A9CEC4\"/><circle cx=\"321\" cy=\"245\" r=\"6\" fill=\"#A9CEC4\"/><circle cx=\"204\" cy=\"268\" r=\"8\" fill=\"__ACC__\"/><circle cx=\"230\" cy=\"268\" r=\"6\" fill=\"#A9CEC4\"/><circle cx=\"256\" cy=\"268\" r=\"6\" fill=\"#A9CEC4\"/><circle cx=\"282\" cy=\"268\" r=\"6\" fill=\"#A9CEC4\"/><circle cx=\"308\" cy=\"268\" r=\"6\" fill=\"#A9CEC4\"/><circle cx=\"217\" cy=\"291\" r=\"6\" fill=\"#A9CEC4\"/><circle cx=\"243\" cy=\"291\" r=\"6\" fill=\"#A9CEC4\"/><circle cx=\"269\" cy=\"291\" r=\"6\" fill=\"#A9CEC4\"/><circle cx=\"295\" cy=\"291\" r=\"6\" fill=\"#A9CEC4\"/><path d=\"M400 64C407.2 96.8 407.2 96.8 440 104C407.2 111.2 407.2 111.2 400 144C392.8 111.2 392.8 111.2 360 104C392.8 96.8 392.8 96.8 400 64Z\" fill=\"__ACC__\"/><path d=\"M446 152C448.88 165.12 448.88 165.12 462 168C448.88 170.88 448.88 170.88 446 184C443.12 170.88 443.12 170.88 430 168C443.12 165.12 443.12 165.12 446 152Z\" fill=\"__ACC__\"/></svg>";
+var _logoN=0;
+logoSVG=function(t){_logoN++;return LOGO_TPL.replace(/__BG2__/g,t.b2).replace(/__BG__/g,t.b).replace(/__ACC__/g,"#F4C430").replace(/__ID__/g,"sl"+_logoN)};
+
+/* Không dùng bảng điểm mẫu/ tên người thật của PHATECO; dữ liệu mẫu là trận minh hoạ ngẫu nhiên */
+SAMPLE_ROUNDS=[];BIRTH_BY_NAME={};
+seed=function(){_seed();var p=me();p.name="Bạn (dữ liệu mẫu)";p.hcp=19;
+  if(S.groups.indexOf("Bạn chơi")<0)S.groups.push("Bạn chơi");S.v5=1};
+claimCard=function(){return""};
+
+/* Kết nối AI: không hướng dẫn lấy API – chỉ ghi liên hệ */
+var CONTACT_NAME="Dũng",CONTACT_TEL="0983041223";
+vAiSet=function(){var a=S.ai||{};return'<div class="card"><h2>🤖 Kết nối Smart Caddie AI</h2><p class="small">Khi kết nối, Smart Caddie đọc ảnh bảng điểm, nhận diện túi gậy và tư vấn từng lỗ sát với lịch sử của bạn hơn.</p>'+
+  '<p class="tip">📞 Để được cấp địa chỉ máy chủ và mã truy cập, vui lòng liên hệ <b>'+CONTACT_NAME+'</b> – <a href="tel:'+CONTACT_TEL+'"><b>'+CONTACT_TEL.replace(/(\d{4})(\d{3})(\d{3})/,"$1 $2 $3")+'</b></a> để được hướng dẫn.</p>'+
+  '<label>Địa chỉ máy chủ AI<input data-c="ai.url" placeholder="https://…" value="'+esc(a.url||"")+'"></label><label>Mã truy cập cá nhân<input data-c="ai.code" type="password" placeholder="mã được cấp" value="'+esc(a.code||"")+'"></label>'+
+  '<button class="btn g" data-a="aiTest">Kiểm tra kết nối</button><p class="mu small">Trạng thái: '+(a.url&&a.code?"đã nhập máy chủ":"chưa kết nối – ứng dụng dùng tư vấn theo luật có sẵn")+'</p></div>'};
+
+/* Lưu dữ liệu: không nhắc tài khoản công ty */
+var _vData9=vData;vData=function(){return _vData9().replace(/<h3>Google Sheet[\s\S]*?<\/button>/,'<h3>Google Sheet (lưu lâu dài)</h3><p class="mu small">Sắp có: đăng nhập Google, ứng dụng ghi vào Google Sheet trong Drive của chính bạn.</p><button class="btn g" disabled>Kết nối Google Sheet (sắp có)</button>')};
+
+/* Chưa nhập năm sinh → màu xanh lá thương hiệu (mệnh Mộc, tính như năm 1972); có năm sinh thì đổi theo người dùng như bản gốc */
+curMenh=function(){var p=me();return(p.birth&&menh(p.birth,p.beforeTet))||menh(1972)};
+var _seedS=seed;seed=function(){_seedS();me().birth=""};
+
+</script><script>if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+<script>(function(){try{var st=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;if(st||!/^https?:/.test(location.protocol))return;var h;try{h=localStorage.getItem('pwa-hide-smart-caddie')}catch(e){}if(h)return;
+var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),dp=null;
+function show(){if(document.getElementById('pwa-tip'))return;var d=document.createElement('div');d.id='pwa-tip';d.setAttribute('role','dialog');
+d.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483000;background:#fff;color:#222;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.25);padding:12px 14px;font:15px/1.45 system-ui,-apple-system,sans-serif;display:flex;gap:10px;align-items:center;border-left:6px solid #0E5A4F';
+d.innerHTML='<img src="icons/icon-192.png" alt="" style="width:40px;height:40px;border-radius:9px"><div style="flex:1"><b>Cài lên điện thoại</b><br><span>'+(ios?'Bấm <b>Chia sẻ</b> rồi chọn <b>Thêm vào MH chính</b> để mở như app và dùng offline.':'Bấm <b>Cài đặt</b> để thêm vào màn hình chính và dùng offline.')+'</span></div>'+(dp?'<button id="pwa-in" style="border:0;background:#0E5A4F;color:#fff;border-radius:999px;padding:8px 12px;font:inherit">Cài đặt</button>':'')+'<button id="pwa-x" aria-label="Ẩn" style="border:0;background:none;font-size:20px;color:#888">✕</button>';
+document.body.appendChild(d);document.getElementById('pwa-x').onclick=function(){d.remove();try{localStorage.setItem('pwa-hide-smart-caddie','1')}catch(e){}};
+var b=document.getElementById('pwa-in');if(b)b.onclick=function(){dp.prompt();dp.userChoice.finally(function(){d.remove()})}}
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;var o=document.getElementById('pwa-tip');if(o)o.remove();show()});
+if(ios)addEventListener('load',function(){setTimeout(show,2500)})}catch(e){}})();</script>
+</body></html>

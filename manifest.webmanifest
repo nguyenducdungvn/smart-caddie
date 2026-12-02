@@ -1,0 +1,30 @@
+{
+ "name": "Smart Personal Caddie",
+ "short_name": "Smart Caddie",
+ "description": "Caddie thông minh của riêng bạn – ghi điểm, tư vấn từng lỗ, phân tích phong độ, sân golf, túi gậy.",
+ "lang": "vi",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#F2F5FA",
+ "theme_color": "#0E5A4F",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
