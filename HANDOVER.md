@@ -1,4 +1,4 @@
-# Smart Personal Caddie – bàn giao (bản 1, 03/12/2026)
+# Smart Personal Caddie – bàn giao (bản 2, 03/12/2026)
 
 Nhánh thương mại của PHATECO Golf Caddie cho khách cá nhân (không phải sếp PHATECO). Tài liệu đầy đủ về kiến trúc, dữ liệu sân, kinh nghiệm: HANDOVER.md của repo `ptc-golf-caddie`.
 
@@ -18,3 +18,10 @@ Nhánh thương mại của PHATECO Golf Caddie cho khách cá nhân (không ph�
 ## Còn tồn tại
 - Lời mời ủng hộ (mời Dũng cà phê, VietQR BIDV) vẫn bật như bản PHATECO – cần anh Dũng quyết định có giữ cho khách ngoài không, hay chuyển sang thu phí.
 - Học & hướng dẫn, dữ liệu sân dùng chung với PHATECO.
+
+## Bản 1.2.0 (03/12/2026)
+- Đồng bộ mã PHATECO 6.3.0 (`src/v8.js`): ảnh & AI chạy khi mạng yếu (nén thích ứng, tiến trình, gửi lại, chờ có mạng), cắt ảnh khuôn mặt / bảng điểm, hướng dẫn trong app, sửa ô điểm không nhảy trang. Chi tiết: HANDOVER.md của ptc-golf-caddie mục 3g.
+- `build.py`: thêm `/*V8*/`, thay `__VER__` bằng số phiên bản.
+- Worker mới (`backend/worker.js`) – cần dán lại vào `smart-caddie-ai` (backend/README.md cuối tệp).
+- `HUONG-DAN-SU-DUNG.pdf` (10 trang) → https://caddie.gieomamsuckhoe.com/HUONG-DAN-SU-DUNG.pdf
+- Cập nhật mã chung sau này: `sh tools/sync_from_ptc.sh ../ptc-golf-caddie <phiên bản>` rồi chép lại PDF nếu hướng dẫn đổi.
