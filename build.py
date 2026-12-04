@@ -7,7 +7,7 @@ V = sys.argv[1] if len(sys.argv) > 1 else "1.0.0"
 NAME, SHORT, DOMAIN = "Smart Personal Caddie", "Smart Caddie", "caddie.gieomamsuckhoe.com"
 SRC = [("/*COURSES*/", "src/courses.js"), ("/*SAMPLES*/", None), ("/*QR*/", "src/vendor/qrcode-generator-1.4.4.min.js"),
        ("/*APP*/", "src/app.js"), ("/*FEAT*/", "src/features.js"), ("/*V4*/", "src/v4.js"), ("/*V5*/", "src/v5.js"),
-       ("/*V6*/", "src/v6.js"), ("/*V7*/", "src/v7.js"), ("/*V8*/", "src/v8.js")]
+       ("/*V6*/", "src/v6.js"), ("/*V7*/", "src/v7.js"), ("/*V8*/", "src/v8.js"), ("/*V9*/", "src/v9.js")]
 h = open("src/shell.html", encoding="utf8").read()
 for k, f in SRC:
     # Không đưa bảng điểm thật (tên người PHATECO) vào bản cho khách ngoài
@@ -15,6 +15,7 @@ for k, f in SRC:
     h = h.replace(k, code, 1)
 tpl = open("brand/logo_tpl.txt", encoding="utf8").read()
 smart = open("brand/smart.js", encoding="utf8").read().replace('/*LOGO_TPL*/""', json.dumps(tpl))
+smart += "\n" + open("brand/v9s.js", encoding="utf8").read()
 h = h.replace("</script></body>", smart + "\n</script></body>", 1)
 
 # Đổi thương hiệu & xưng hô (sếp → bạn)
@@ -26,6 +27,9 @@ for a, b in REP: h = h.replace(a, b)
 h = re.sub(r"\bcác sếp\b", "các bạn", h)
 h = h.replace("__VER__", V)
 h = h.replace("Sếp", "Bạn").replace("sếp", "bạn")
+# Lớp dịch tiếng Anh: chèn SAU khi đổi xưng hô để từ điển khớp đúng chữ hiển thị
+i18n = open("brand/i18n.js", encoding="utf8").read().replace('/*EN_TSV*/""', json.dumps(open("brand/en.tsv", encoding="utf8").read(), ensure_ascii=False))
+h = h.replace("</script></body>", i18n + "\n</script></body>", 1)
 h = h.replace("<title>%s</title>" % NAME, '<title>%s</title>\n<meta name="description" content="Caddie thông minh của riêng bạn – ghi điểm, tư vấn từng lỗ, phân tích phong độ, sân golf, túi gậy.">' % NAME, 1)
 if "PHATECO" in h:
     left = sorted(set(re.findall(r".{0,30}PHATECO.{0,30}", h)))

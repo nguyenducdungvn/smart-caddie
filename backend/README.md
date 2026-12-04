@@ -36,3 +36,13 @@ App mới vẫn chạy với mã máy chủ cũ, nhưng mã mới giúp đọc �
 
 Cách cập nhật: Cloudflare → Workers & Pages → **smart-caddie-ai** → Edit code → xoá hết, dán toàn bộ nội dung tệp `backend/worker.js` (mở bản *Raw* trên GitHub) → Deploy. Các biến bí mật giữ nguyên.
 Xem nhật ký: Worker → Logs (Real-time) – mỗi lượt đọc ảnh ghi người, máy, KB ảnh, số token, `stop`; lỗi ghi `upstream` + `detail`.
+
+## Hạn dùng mã kết nối + xin gia hạn (cập nhật 04/12/2026 – app 6.4.0 / Smart 1.3.0)
+**Mã máy chủ mới** (dán lại `backend/worker.js` vào Worker **smart-caddie-ai** → Deploy; biến giữ nguyên). App mới vẫn chạy với mã cũ, chỉ chưa có hạn dùng.
+
+- `ACCESS_CODES` nhận thêm phần thứ 3 là **ngày hết hạn**: `khach1:MA_BI_MAT:2027-01-31` (hết ngày đó theo giờ Việt Nam). Không ghi ngày = không hết hạn. Ví dụ nhiều mã: `khach1:MA1:2027-01-31,khach2:MA2`.
+- Hết hạn → app hiện thẻ “Mã kết nối AI đã hết hạn” + nút **📩 Xin gia hạn** (email, SMS, Zalo – nội dung có tên mã, hạn cũ, 4 ký tự cuối của mã, mã máy). App cũng tự báo `/renew` → xem ở `/stats?admin=...` mục `xin_gia_han` và trong Logs.
+- **Gia hạn:** chỉ sửa ngày trong `ACCESS_CODES` → Save/Deploy. **Giữ nguyên mã**, người dùng không phải nhập lại, lần gọi AI tiếp theo chạy ngay. Dữ liệu điểm số nằm trên điện thoại nên không bị ảnh hưởng khi mã hết hạn.
+- Còn ≤ 7 ngày: app nhắc ở Tổng quan và trong Cài đặt → Kết nối AI (app biết hạn sau lần dùng AI gần nhất).
+- `/stats` có thêm `han_dung`, `het_han`, `xin_gia_han`.
+- Máy chủ nhận `lang` từ app: giao diện tiếng Anh → Claude trả lời tiếng Anh.

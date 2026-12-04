@@ -1,0 +1,979 @@
+# Từ điển giao diện Smart Caddie: tiếng Việt <TAB> tiếng Anh. Dòng bắt đầu bằng # bỏ qua.
+# Thay thế theo cụm dài trước; thêm cụm mới khi giao diện có chữ mới (tools/i18n_check.py liệt kê chữ còn sót).
+Đỏ	Red
+Lỗ	Hole
+lỗ	holes
+Có	Yes
+và	and
+đủ	full
+dễ	easy
+Tên	Name
+Mục	Section
+lỗi	error
+Sân	Course
+Hoà	Draw
+Bỏ?	Remove?
+khó	hard
+Vào	Enter
+Bấm	Tap
+mời	invite
+Kéo	Drag
+Còn	Left
+Tôi	Me
+gậy	strokes
+Huỷ	Cancel
+vào	into
+Lỗi	Error
+Xoá	Delete
+Lưu	Save
+mẫu	sample
+Chọn	Choose
+Nhóm	Group
+Vàng	Gold
+– lỗ	– hole
+trận	rounds
+/lần	/time
+, lỗ	, hole
+Khác	Other
+gậy.	strokes.
+/lỗ)	/hole)
+Trận	Round
+Đóng	Close
+Ngày	Date
+Sân:	Course:
+Hãng	Brand
+, có	, with
+✅ Lỗ	✅ Hole
+Xoá?	Delete?
+Gỗ 3	3-wood
+Gỗ 5	5-wood
+người	players
+Chiều	Afternoon
+4 góc	4 corners
+Sắt 9	9-iron
+Sắt 8	8-iron
+Sắt 7	7-iron
+Sắt 6	6-iron
+Sắt 5	5-iron
+, dán	, paste
+Không	No
+lần).	times).
+Mã số	Code
+Trắng	White
+(tổng	(total
+– SĐT	– phone
+Thắng	Won
+/lỗ).	/hole).
+Phiếu	Card
+Người	Player
+– hoà	– draw
+· Hoà	· Draw
+· còn	· left
+· tuổi	· age
+Đã lưu	Saved
+Tạm ổn	Okay
+Chênh*	Diff*
+· trận	· rounds
+Tất cả	All
+Nguồn:	Source:
+Cảm ơn	Thank you
+Cả ảnh	Whole photo
+Để sau	Later
+Đã đọc	Read
+có tên	named
+· thêm	· add
+: nhập	: enter
+· cùng	· with
++ Nhóm	+ Group
++ Thêm	+ Add
+Đối đầu	Head-to-head
+lần, TB	times, avg
+ảnh chờ	photos waiting
+Đã thêm	Added
+Bắt đầu	Start
++ Người	+ Player
+Giờ tee	Tee time
+Bạn hơn	You lead
+mở bằng	open with
+Đã nhận	Received
+→ Thêm.	→ Add.
+Tên sân	Course name
+Điểm TB	Avg score
+Lịch sử	History
+Ghi chú	Notes
+Túi gậy	Golf bag
+Tự nhập	Enter manually
+Xoá ảnh	Remove photo
+(độ khó	(difficulty
+Bạn kém	You trail
+kéo ảnh	drag the photo
+Bạn thân	Close friends
+✅ Đã đọc	✅ Read
+Hài lòng	Satisfied
+Các trận	Rounds
+Chưa có.	None yet.
+Sinh năm	Born
+Mục khác	More
+Ô tô cam	Orange cells
+Tạm được	Fair
+đúng par	par
+Nâng cao	Advanced
+ô tô cam	orange cells
+Tốt nhất	Best
+Lỗ sau ▶	Next hole ▶
+Chênh TB	Avg diff
+Găng tay	Glove
+Phụ kiện	Accessories
+Đánh giá	Rating
+bạn chơi	playing partners
+Địa điểm	Location
+Red (nữ)	Red (ladies)
+Tạo nhóm	Create group
+Sáng sớm	Early morning
+Thêm vào	Add to
+Mỗi trận	Every round
+Năm sinh	Year of birth
+Bạn chơi	Playing partners
+Chọn sân	Choose course
+Phóng to	Zoom
+Có phải:	Did you mean:
+gậy/trận	strokes/round
+không rõ	unclear
+Phiên bản	Version
+📅 Sắp tới	📅 Upcoming
+🤖 Kết nối	🤖 Connect
+TB 5 trận	Avg last 5
+Chơi cùng	Played with
+Nội dung:	Message:
+Tuyệt vời	Excellent
+Đã chọn (	Selected (
+Năm sinh:	Year of birth:
+Tổng quan	Overview
+tên khác…	other name…
+Túi gậy (	Golf bag (
+◀ Lịch sử	◀ History
+Sửa hồ sơ	Edit profile
+Mục khác:	More:
+gậy/par (	strokes/par (
+Ngày chơi	Date played
+📞 Liên hệ	📞 Contact
+đang dùng	in use
+Giữa ngày	Midday
+Tên caddie	Caddie name
+🎒 Túi gậy:	🎒 Golf bag:
+◀ Mục khác	◀ More
+Xem tất cả	See all
+📌 Đang xem	📌 Viewing
+· mục tiêu	· target
+Xoá nhóm	Delete group
+Hình lỗ là	Hole drawings are
+Trận chung	Rounds together
+Thêm hồ sơ	Add profile
+▶️ Hôm nay	▶️ Today
+◀ Lỗ trước	◀ Previous hole
+phát triển	developed
+🔒 Riêng tư	🔒 Privacy
+Không hiện	Don't show
+Ô / áo mưa	Umbrella / rain jacket
+Không phải	Not me
+Chưa như ý	Disappointing
+đây là tôi	this is me
+Chưa chắc:	Unsure:
+Sân hôm đó	Course that day
+✍️ Tuỳ bạn	✍️ Your choice
+mã kết nối	connection code
+vào green.	onto the green.
+người chơi	players
+được cấp →	issued →
+Sửa caddie	Edit caddie
+Người chơi	Player
+Gậy gợi ý:	Suggested club:
+Nhịp swing	Swing tempo
+Mã kết nối	Connection code
+📋 Kế hoạch:	📋 Plan:
+Máy cũ: bấm	Old phone: tap
+Danh sách –	List –
+dữ liệu mẫu	sample data
+Ảnh quá lớn	Photo too large
+Xoá hết mẫu	Clear all samples
+Thêm caddie	Add caddie
+Trạng thái:	Status:
+🎯 Tập trung	🎯 Focus
+🎯 Tư vấn lỗ	🎯 Hole advice
+Đã sao chép	Copied
+🎓 Chuyên đề	🎓 Topics
+Lỗ kế tiếp:	Next hole:
+Chưa có ai.	No one yet.
+Đã lưu trận	Round saved
+so mục tiêu	vs target
+so với par.	vs par.
+📝 Ghi chú lỗ	📝 Hole notes
+Ghi chú sân:	Course notes:
+· tự tắt lúc	· turns off at
+Ảnh đại diện	Profile photo
+Chưa chọn ai	Nobody selected
+Tên hiển thị	Display name
++ Thêm hồ sơ	+ Add profile
+Sửa bạn chơi	Edit playing partner
+gậy chắc tay	a club you trust
+Tee hay đánh	Usual tee
+→ phiếu tiếp	→ next card
+⚠️ Đây là lỗ	⚠️ This is hole
+🏌️ Túi gậy (	🏌️ Golf bag (
+✍️ Nhập điểm	✍️ Enter scores
+Trận sắp tới	Upcoming round
+Đã nhận diện	Recognised
+Cần nhập tên	Name required
+Xoá trận này	Delete this round
+👥 Chơi cùng:	👥 Playing with:
+không có bạn	without you
+Tên chưa rõ:	Unclear names:
+🙏 Cảm ơn bạn	🙏 Thank you
+chưa có điểm	no scores yet
+(người chơi:	(players:
+Tee dự phòng	Spare tees
+Chiến thuật:	Strategy:
+Rất hài lòng	Very satisfied
+Số liệu thật	Verified data
+cần kiểm tra	needs checking
+Gửi đánh giá	Send rating
+😊 Dạ vâng ạ!	😊 Of course!
+🤖 Kết nối AI	🤖 AI connection
+Vũ Yên – sân	Vu Yen –
+trận cho bạn	rounds for you
+trận · thắng	rounds · won
+✂️ Chỉnh lại	✂️ Adjust
+Hồ sơ của tôi	My profile
+HDC của bạn =	Your HDC =
+✅ Kết nối tốt	✅ Connected
+trận cùng, TB	rounds together, avg
+→ Lưu. Có nút	→ Save. There is a button
+Chưa có trận.	No rounds yet.
+— chọn hãng —	— choose brand —
+🔁 Đọc lại ảnh	🔁 Read photo again
+Bóng dự phòng	Spare balls
+– quá 14 gậy!	– over 14 clubs!
+không rõ ngày	unknown date
+mở trang bằng	open the page in
+Một ly cà phê	A coffee
+TB (đủ 18 lỗ)	Avg (full 18 holes)
+một ly cà phê	a coffee
+📄 Chép từ ảnh	📄 Copy from photo
+Cần cải thiện	Needs work
+HDC hiện tại:	Current HDC:
+— Không chọn —	— None —
+địa chỉ Worker	Worker address
+Trận → Hôm nay	Round → Today
+📷 Chụp túi gậy	📷 Photograph your bag
+Phát bóng lỗ 1	Tee off hole 1
+Kem chống nắng	Sunscreen
+Số tiền (đồng)	Amount (VND)
+Đổi điện thoại	Changing phones
+Đã lưu ghi chú	Note saved
+📝 Ghi chú sân:	📝 Course notes:
+Về bình thường	Back to normal
+👥 Xem tất cả (	👥 See all (
+📤 Đang gửi ảnh	📤 Sending photo
+✓ Dùng ảnh này	✓ Use this photo
+Xác nhận & lưu	Confirm & save
+📚 Nhập trận cũ	📚 Import old rounds
+📅 Trận sắp tới	📅 Upcoming rounds
+Kết thúc & lưu	Finish & save
+Đang kiểm tra…	Checking…
+chép khóa ngay	copy the key now
+🗓️ Trận sắp tới	🗓️ Upcoming rounds
+Lỗ hay mất điểm	Holes where you drop shots
+Hướng dẫn & học	Guide & learning
+📷 Ghi bảng điểm	📷 Scorecard
+📷 Trận vừa chơi	📷 Round just played
+Học & hướng dẫn	Learning & guide
+chưa chơi chung	never played together
+Chọn / chụp ảnh	Choose / take photo
+Khách hàng thân	Key clients
+Trận → Hôm nay:	Round → Today:
+Đã có trận này?	Round already saved?
+Người chơi cùng	Playing partners
+Chưa có caddie.	No caddies yet.
++ Thêm sân khác	+ Add another course
+Đang dùng hồ sơ	Using profile
+🖼️ Ảnh đại diện	🖼️ Profile photo
+Trận → Sắp tới:	Round → Upcoming:
+đã nhập máy chủ	server entered
+Xoá dữ liệu mẫu	Clear sample data
+📖 Xem hướng dẫn	📖 View guide
+Ông Tanaka (KH)	Mr Tanaka (client)
+của sân (độ khó	of the course (difficulty
+HDC ước tính từ	HDC estimated from
+Tải tệp sao lưu	Download backup file
+Chế độ tập trung	Focus mode
+Đã cập nhật trận	Round updated
+ảnh vào hàng chờ	photos queued
+Ghi chú của bạn:	Your notes:
+Cập nhật trận đó	Update that round
+✏️ Sửa thông tin	✏️ Edit details
+Cài đặt ứng dụng	App settings
+⏳ Đang chuẩn bị…	⏳ Preparing…
+Chưa có điểm nào	No scores yet
+Nước & đồ ăn nhẹ	Water & snacks
+✅ Xác nhận & lưu	✅ Confirm & save
+Hồ sơ người chơi	Player profile
+🔥 Phong độ tốt (	🔥 Good form (
+Nhóm chưa có ai.	Group is empty.
+Bắt đầu ghi điểm	Start scoring
+Bạn chơi & khách	Partners & guests
+Đúng, đây là tôi	Yes, this is me
+Sửa trận sắp tới	Edit upcoming round
+Tệp không hợp lệ	Invalid file
+Xác nhận số tiền	Confirm amount
+Kiểm tra kết nối	Test connection
+Hôm nay bạn chơi	Today you played
+Chưa đi trận nào	No rounds played yet
+💛 Em cảm ơn bạn!	💛 Thank you!
+Trắng (mặc định)	White (default)
+📈 Điểm của bạn ở	📈 Your scores at
+Đọc lại lần nữa…	Reading again…
+Khôi phục từ tệp	Restore from file
+🎯 Đang tập trung	🎯 Focus on
+Điểm HDC hiện tại	Current handicap
+Bạn (dữ liệu mẫu)	You (sample data)
+Sao lưu / đổi máy	Backup / new phone
+Thêm trận sắp tới	Add upcoming round
+Giờ tee (nếu nhớ)	Tee time (if known)
+Không mở được ảnh	Could not open photo
+💾 Dữ liệu của bạn	💾 Your data
+Tiếp tục ghi điểm	Continue scoring
+mã truy cập riêng	personal access code
+Thêm vào MH chính	Add to Home Screen
+Sức khoẻ trên sân	Health on the course
+📖 Cách dùng nhanh	📖 Quick start
+👤 Lần đầu sử dụng	👤 First use
+Ghi chú công việc	Work notes
+Chọn từ danh sách	Choose from list
+📷 Chọn / chụp ảnh	📷 Choose / take photo
+Cắt gọn bảng điểm	Crop the scorecard
+Một phần ước tính	Partly estimated
+Khoảng cách wedge	Wedge distances
+Đưa cho từng bạn:	Give each person:
+📷 Chụp / chọn ảnh	📷 Take / choose photo
+Dụng cụ sửa divot	Divot repair tool
+✂️ Cắt / xoay lại	✂️ Crop / rotate
+Chưa có trận nào.	No rounds yet.
+minh hoạ giả định	assumed illustration
+ngay trên máy này	right on this phone
+Địa chỉ máy chủ AI	AI server address
+Cà phê cho cả nhóm	Coffee for the group
+Máy đo khoảng cách	Rangefinder
+(khóa ở bước 3) và	(key from step 3) and
+⛳ Ghi trận hôm nay	⛳ Score today's round
+TB 5 trận đủ 18 lỗ	Avg of last 5 full rounds
+Bấm lần nữa để xoá	Tap again to delete
+Đúng, đây là tôi	Yes, this is me
+ô chưa rõ (tô cam)	unclear cells (orange)
+một hoặc nhiều ảnh	one or more photos
+Chưa nhập điểm nào	No scores entered
+Đã lưu tệp sao lưu	Backup file saved
+Theo khung giờ tee	By tee time
+Năm sinh chưa đúng	Year of birth looks wrong
+tự gửi khi có mạng	sends automatically when online
+Xác nhận: bạn là “	Confirm: you are “
+✍️ Điểm trên phiếu	✍️ Scores on the card
+Bấm lần nữa để lưu	Tap again to save
+Mục tiêu điểm/trận	Target score/round
+⬇️ Tải tệp sao lưu	⬇️ Download backup file
+Đã tạo tệp sao lưu	Backup file created
+đã nhập mã kết nối	connection code entered
+🤖 Hỏi Smart Caddie	🤖 Ask Smart Caddie
+Lịch sử đã có trận	History already has a round
+Cài đặt người dùng	User settings
+Dữ liệu mẫu lấy từ	Sample data taken from
+Chưa trả lời được:	Could not answer:
+Bỏ qua phiếu này →	Skip this card →
+Số gậy chưa hợp lệ	Invalid number of strokes
+Bữa sáng trước trận	Breakfast before the round
++ Thêm trận sắp tới	+ Add upcoming round
+Smart Caddie đã đọc	Smart Caddie has read
+Mục khác → Bạn chơi	More → Playing partners
+Ước tính / minh hoạ	Estimate / illustration
+Phiếu cũ – nhập tay	Old card – manual entry
+Đánh chắc, putt tốt	Steady hitter, good putter
+bạn kiểm tra, sửa →	you check and correct →
+⬆️ Khôi phục từ tệp	⬆️ Restore from file
+Số tiền chưa hợp lệ	Invalid amount
+là chỗ chữ chưa rõ.	are where writing is unclear.
+nếu ảnh nằm ngang →	if the photo is sideways →
+📖 Hướng dẫn sử dụng	📖 User guide
+Bạn A (dữ liệu mẫu)	Partner A (sample data)
+Thích chơi sáng sớm	Likes early rounds
+Thức dậy, uống nước	Wake up, drink water
+Chọn phần khuôn mặt	Choose your face area
+⛳ Trận đã được lưu!	⛳ Round saved!
+Nhập tên người chơi	Enter player name
+Hoàn toàn tuỳ bạn ạ	Completely up to you
+Mã truy cập cá nhân	Personal access code
+– bạn kiểm tra lại.	– please double-check.
+để nhận mã kết nối.	to get a connection code.
+▶️ Bắt đầu trận này	▶️ Start this round
+, để khi khác nhé 😊	, maybe next time 😊
+Máy chủ AI đang bận	AI server is busy
+Đọc từ ảnh bảng điểm	Read from scorecard photo
+Bắt đầu trận hôm nay	Start today's round
+📷 Ghi bảng điểm giấy	📷 Paper scorecard
+Trận → Ghi bảng điểm	Round → Scorecard
+👋 Mới dùng ứng dụng?	👋 New to the app?
+📲 Cài lên điện thoại	📲 Install on your phone
+🕐 Theo khung giờ tee	🕐 By tee time
+Lưu thành trận riêng	Save as a separate round
+Lưu trận vào lịch sử	Save round to history
+📈 Phong độ theo trận	📈 Form by round
+Đã khôi phục dữ liệu	Data restored
+Hỏi lại Smart Caddie	Ask Smart Caddie again
++ Thêm vào danh sách	+ Add to list
+trận có rating/slope:	rounds with rating/slope:
+📋 Sao chép mã sao lưu	📋 Copy backup code
+📊 Anh đã chơi sân này	📊 You have played this course
+→ Deploy; thêm Secret	→ Deploy; add Secret
+Bạn chơi & khách hàng	Partners & clients
+Trận đã lên kế hoạch?	Planned round?
+📷 Chụp bảng điểm giấy	📷 Photograph paper scorecard
+; chơi tốt nhất khung	; best tee time window
+Trận → Ghi bảng điểm:	Round → Scorecard:
+Claude đang suy nghĩ…	Claude is thinking…
+Thêm bạn chơi / khách	Add partner / guest
+Từ “Hài lòng” trở lên	“Satisfied” or better
+Năm sinh (dương lịch)	Year of birth
+⚙️ Cài đặt người dùng	⚙️ User settings
+. Phụ kiện còn thiếu:	. Missing accessories:
+❌ Chưa kết nối được (	❌ Not connected (
+Chưa nhận diện được (	Not recognised (
+🔄 Cập nhật trận đã có	🔄 Update existing round
+Phiếu cũ – đọc từ ảnh	Old card – read from photo
+⛳ Đang có trận dở dang	⛳ Round in progress
+📅 Chưa có trận sắp tới	📅 No upcoming rounds
+mời Dũng một ly cà phê	buy Dũng a coffee
+Chỉ khi “Rất hài lòng”	Only when “Very satisfied”
+Độ khó	Difficulty
+Đánh xa, hay lệch phải	Long hitter, tends to push right
+🤖 Smart Caddie đọc ảnh	🤖 Smart Caddie reads photo
+➕ Lưu thành trận riêng	➕ Save as a separate round
+Đã sao chép mã sao lưu	Backup code copied
+Khôi phục từ mã đã dán	Restore from pasted code
+· Cập nhật từ phiếu cũ	· Updated from old card
+👥 So sánh với bạn chơi	👥 Compare with partners
+Smart Caddie đọc ảnh →	Smart Caddie reads photo →
+📋 Sao chép số tài khoản	📋 Copy account number
+Xem kế hoạch trước trận	View pre-round plan
+Máy chủ AI đang quá tải	AI server is overloaded
+Lời mời ủng hộ sau trận	Support invitation after round
+Kết nối Smart Caddie AI	Connect Smart Caddie AI
+Tối đa 1 lần mỗi 14 ngày	At most once every 14 days
+yd (ước tính theo tỷ lệ)	yd (scaled estimate)
+🧘 Các lỗ gần nhất đang +	🧘 Recent holes are +
+📊 Lịch sử, sân, bạn chơi	📊 History, courses, partners
+Mặc định mọi dữ liệu lưu	By default all data is stored
+Có (tính tuổi năm trước)	Yes (counts as previous year)
+). Bạn chọn tay giúp em.	). Please choose manually.
+📚 Nhập bảng điểm trận cũ	📚 Import old scorecards
+Bấm vào ô bất kỳ để sửa.	Tap any cell to edit.
+nhập lại bảng điểm giấy.	re-enter the paper scorecard.
+👤 Các hồ sơ trên máy này	👤 Profiles on this phone
+✏️ Sửa thông tin của bạn	✏️ Edit your details
+Điện thoại đang mất mạng	Phone is offline
+Đã về chế độ bình thường	Back to normal mode
+Ahn Moon Hwan (Hàn Quốc)	Ahn Moon Hwan (Korea)
+🤩 Em cảm ơn bạn nhiều ạ!	🤩 Thank you so much!
+📝 Ghi chú của bạn về sân	📝 Your notes on the course
+Đánh giá & góp ý đã nhận	Ratings & feedback received
+Kết quả hiện trong bảng:	Results are in the table:
+— Không, nhập trận mới —	— No, enter a new round —
+🖼️ Chọn ảnh các phiếu cũ	🖼️ Choose photos of old cards
+: nạp tiền trả trước; mục	: add prepaid credit; section
+, dùng được khi mất mạng.	, works offline.
+Ở Tổng quan, nếu thấy thẻ	On Overview, if you see the card
+Xoá toàn bộ & nạp lại mẫu	Delete everything & reload samples
+🤖 Kết nối Smart Caddie AI	🤖 Connect Smart Caddie AI
+AI trả lời chưa đúng dạng	AI reply was not in the expected format
+Có (tối đa 1 lần/14 ngày)	Yes (at most once per 14 days)
+Đi ngủ (ngủ đủ 7–8 tiếng)	Go to bed (7–8 hours of sleep)
+. Một khung tròn hiện ra:	. A circle appears:
+để còn ~100 yd vào green.	to leave ~100 yd to the green.
+Caddie golf riêng của bạn	Your personal golf caddie
+sẽ thành dữ liệu của bạn.	will become your data.
+Bấm × lần nữa để xoá nhóm	Tap × again to delete the group
+📶 Khi mạng yếu / mất mạng	📶 Weak or no connection
+Google Sheet (lưu lâu dài)	Google Sheet (long-term storage)
+Quá 14 gậy – vi phạm luật.	Over 14 clubs – against the rules.
+📈 Phong độ (trận đủ 18 lỗ)	📈 Form (full 18-hole rounds)
+Trận → Ghi bảng điểm → tab	Round → Scorecard → tab
+💡 Bạn mất nhiều gậy nhất ở	💡 You drop the most strokes on
+💾 Sao lưu & đổi điện thoại	💾 Backup & new phone
+Vũ Yên – sân Hồ (Lakeside)	Vu Yen – Lakeside
+Đã xoá toàn bộ dữ liệu mẫu	All sample data cleared
+Smart Caddie đang đọc ảnh…	Smart Caddie is reading the photo…
+yd) ưu tiên fairway; còn ~	yd) favour the fairway; leave ~
+Bấm lần nữa để xoá toàn bộ	Tap again to delete everything
+Máy chủ AI từ chối ảnh này	AI server rejected this photo
+🔁 Gửi lại cho Smart Caddie	🔁 Resend to Smart Caddie
+Tên hiển thị (VD: Bạn Hùng)	Display name (e.g. Hung)
+(mỗi bạn một mã ≥16 ký tự).	(one code per person, ≥16 characters).
+Xem thử màn hình mời ủng hộ	Preview the support screen
+📷 Chụp / chọn ảnh bảng điểm	📷 Take / choose scorecard photo
+Bấm lần nữa để xác nhận xoá	Tap again to confirm deletion
+(hoặc dùng 2 ngón tay), bấm	(or use two fingers), tap
+Smart Caddie AI đã sẵn sàng	Smart Caddie AI is ready
+Năm sinh của bạn (sửa được)	Your year of birth (editable)
+trên phiếu	on card
+Smart Caddie đang suy nghĩ…	Smart Caddie is thinking…
+Hay mất điểm – đánh an toàn.	You often drop shots here – play safe.
+Cảm ơn em, để khi khác nhé 😊	Thanks, maybe next time 😊
+chụp và nhập bảng điểm giấy.	photograph and enter paper scorecards.
+mục tiêu	target
+🤖 Hỏi Smart Caddie về lỗ này	🤖 Ask Smart Caddie about this hole
+Đặt nhanh một hãng cho cả bộ	Set one brand for the whole set
+Ghi chú (lối chơi, sở thích)	Notes (playing style, preferences)
+Thêm sân (nhập từ scorecard)	Add course (from scorecard)
+📚 Nhập bảng điểm các trận cũ	📚 Import scorecards of old rounds
+Hiện lời mời ủng hộ sau trận	Show support invitation after round
+/18): cơ hội lấy par/birdie.	/18): a chance for par/birdie.
+: nếu hôm đó bạn chơi 2 vòng.	: if you played 2 rounds that day.
+Góp ý cho em (không bắt buộc)	Feedback (optional)
+Long Biên Golf Course (27 lỗ)	Long Bien Golf Course (27 holes)
+⛳ Theo sân (gậy trên par, TB)	⛳ By course (strokes over par, avg)
+Bạn chọn giúp em cả hai mục ạ	Please answer both questions
+Mạng chậm – quá thời gian chờ	Slow network – timed out
+Đọc green tốt, nhắc gió chuẩn	Reads greens well, accurate on wind
+Máy chủ AI chưa cài đúng khóa	AI server key is not set up correctly
+Kết nối Google Sheet (sắp có)	Connect Google Sheet (coming soon)
+Hiện lời mời khi bạn đánh giá	Show the invitation when you rate
+) · bấm số lỗ để xem minh hoạ	) · tap a hole number to see the drawing
+Không kết nối được máy chủ AI	Cannot reach the AI server
+Par 18 lỗ, cách nhau dấu phẩy	Par for 18 holes, comma separated
+Đã biết người chơi theo lịch:	Players known from the schedule:
+Chưa kết nối AI – vào Cài đặt	AI not connected – go to Settings
+🤖 Smart Caddie đang đọc phiếu…	🤖 Smart Caddie is reading the card…
+Khoảng cách wedge & nhịp swing	Wedge distances & swing tempo
+Cần tên + đủ 18 par và 18 yard	Name + 18 pars and 18 yardages required
+. Tổng trên phiếu chưa khớp ở:	. Card totals do not match for:
+The Bluffs Grand Hồ Tràm Strip	The Bluffs Grand Ho Tram Strip
+Smart Caddie chưa trả lời được	Smart Caddie could not answer
+Nếu thấy em có ích, bạn có thể	If the app helps you, you can
+Sinh trước Tết âm lịch năm đó?	Born before Lunar New Year that year?
+Cần bạn kiểm tra lại các ô này.	Please check these cells.
+Mục khác → Cài đặt người dùng →	More → User settings →
+Smart Caddie chưa đọc được ảnh:	Smart Caddie could not read the photo:
+· Hỏi thêm: Dũng – 0983 041 223	· Questions: Dũng – 0983 041 223
+Chưa cho phép dùng Smart Caddie	Smart Caddie not allowed yet
+(hoặc Thêm vào màn hình chính).	(or Add to Home Screen).
+🧢 Bạn nhớ gửi lời cảm ơn caddie	🧢 Remember to thank your caddie
+Yard 18 lỗ (tee trắng), dấu phẩy	Yardage for 18 holes (white tee), comma separated
+Tiếp khách Nhật – giữ nhịp nhanh	Hosting Japanese clients – keep a quick pace
+Vũ Yên – sân Đầm lầy (Marshland)	Vu Yen – Marshland
+Smart Caddie chưa đọc được ảnh (	Smart Caddie could not read the photo (
+Máy mới: mở ứng dụng → mục này →	New phone: open the app → this section →
+Máy chủ AI không gọi được Claude	AI server could not reach Claude
+Tân Sơn Nhất Golf Course (36 lỗ)	Tan Son Nhat Golf Course (36 holes)
+Do người dùng nhập từ scorecard.	Entered by the user from a scorecard.
+bảng điểm cũ cùng lúc. Mỗi phiếu:	of old scorecards at once. For each card:
+Chỉ số khó 18 lỗ (không bắt buộc)	Stroke index for 18 holes (optional)
+Khoảng cách bay vẫn cần bạn nhập.	You still need to enter carry distances.
+phát triển và chăm chút ngoài giờ	developed and maintained in spare time
+Mọi mục đều sửa được bằng nút ✏️.	Everything can be edited with the ✏️ button.
+Cloudflare → Workers → tạo Worker	Cloudflare → Workers → create Worker
+⚠️ Lỗ khó nhất (theo chỉ số khó):	⚠️ Hardest holes (by stroke index):
+Theo lỗ (gậy trên par, trung bình)	By hole (strokes over par, average)
+Nguồn số liệu (tra cứu 02/12/2026)	Data sources (checked 02/12/2026)
+Dữ liệu nằm ngay trên máy của bạn.	Your data stays on your phone.
+Nhanh nhẹn, nhớ khoảng cách hazard	Quick, remembers hazard distances
+hình dáng minh hoạ · par/yard thật	illustrative shape · real par/yardage
+Có mặt ở sân, check-in, gặp caddie	Arrive at the course, check in, meet your caddie
+🔎 Kết quả nhận diện – bạn kiểm tra	🔎 Recognition results – please check
+Hoặc chuyển người có sẵn vào nhóm:	Or move an existing person into the group:
+Em đã nhận được tấm lòng của bạn ✓	I have received your kind gift ✓
+. Kiểm tra rồi bấm Xác nhận & lưu.	. Check, then tap Confirm & save.
+Dragon Golf Links (27 lỗ: A, B, C)	Dragon Golf Links (27 holes: A, B, C)
+bạn chơi, caddie, túi gậy, sao lưu.	partners, caddies, golf bag, backup.
+Chiến thuật sân (course management)	Course management
+Luật golf 2023 – những điểm cần nhớ	Rules of Golf 2023 – key points
+gậy. Em xin hỏi bạn hai câu thôi ạ:	strokes. Just two quick questions:
+Smart Caddie chưa đọc được ảnh (lỗi	Smart Caddie could not read the photo (error
+Bấm lần nữa để xoá toàn bộ trận mẫu	Tap again to delete all sample rounds
+để em có thêm động lực làm tốt hơn.	to keep the app getting better.
+Mạng chậm – em gửi lại ảnh nhỏ hơn…	Slow network – resending a smaller photo…
+→ kéo 4 góc giữ phần tên + ô điểm →	→ drag the 4 corners to keep names + score cells →
+Smart Caddie đang nhận diện túi gậy…	Smart Caddie is recognising your bag…
+Máy chủ AI đang quá tải, thử lại sau	AI server is overloaded, try again later
+🎯 Theo loại lỗ (gậy trên par mỗi lỗ)	🎯 By hole type (strokes over par per hole)
+Chơi sân gió biển (Đồi Rồng, Vũ Yên)	Playing windy seaside courses
+Chưa lưu được tệp – dùng Sao chép mã	Could not save the file – use Copy code
+Không lưu được vào máy (bộ nhớ đầy?)	Could not save on this phone (storage full?)
+Điền par cho người chưa nhập ở lỗ này	Fill par for players without a score on this hole
+Sân C cần xác minh (xem ghi chú B+C).	Course C needs verification (see B+C notes).
+BRG Ruby Tree (tên cũ Đồ Sơn Seaside)	BRG Ruby Tree (formerly Do Son Seaside)
+Đã có mạng – em gửi lại ảnh bảng điểm	Back online – resending the scorecard photo
+Địa chỉ máy chủ (để trống = mặc định)	Server address (blank = default)
+1. Bạn thấy trận đấu hôm nay thế nào?	1. How was your round today?
+Vũng Tàu Paradise Golf Resort (27 lỗ)	Vung Tau Paradise Golf Resort (27 holes)
+→ đặt tên “ptc-golf”, chọn hạn dùng →	→ name it “ptc-golf”, choose expiry →
+📊 Lịch sử của bạn ở lỗ này:	📊 Your history on this hole:
+Chế độ tập trung: ẩn mục gây sao nhãng	Focus mode: hides distractions
+/18): chấp nhận bogey, tránh mạo hiểm.	/18): accept bogey, avoid risks.
+Mỗi trận (khi bạn chọn “Rất hài lòng”)	Every round (when you choose “Very satisfied”)
+. Bạn kiểm tra rồi bấm Xác nhận & lưu.	. Check, then tap Confirm & save.
+. Chế độ 🎯 Tập trung tự bật: mỗi lỗ bấm	. 🎯 Focus mode turns on: on each hole tap
+(người trong nhóm chuyển sang Bạn chơi)	(members move to Playing partners)
+👋 Bạn có trong các bảng điểm mẫu không?	👋 Are you in the sample scorecards?
+par 4 ngắn – không cần driver. Tee bằng	short par 4 – no driver needed. Tee off with
+“Bạn có trong các bảng điểm mẫu không?”	“Are you in the sample scorecards?”
+yd. Gió ngược hoặc lên dốc: thêm 1 gậy.	yd. Into the wind or uphill: one more club.
+⛳ Theo sân (gậy trên par, quy về 18 lỗ)	⛳ By course (strokes over par, per 18 holes)
+Strokes Gained – biết mình mất gậy ở đâu	Strokes Gained – know where you lose shots
+(gửi tệp qua Zalo/email cho chính mình).	(send the file to yourself by Zalo/email).
+Khóa Claude API được cài ở máy chủ riêng	The Claude API key is installed on a private server
+Mã kết nối không đúng hoặc đã bị thu hồi	Connection code is wrong or has been revoked
+(chụp túi gậy để AI nhận diện hãng/mẫu).	(photograph your bag so AI can recognise brand/model).
+Bạn nhập ngày chơi của phiếu này giúp em	Please enter the date of this card
+→ nút Chia sẻ (ô vuông có mũi tên lên) →	→ Share button (square with up arrow) →
+Mã truy cập không đúng hoặc đã bị thu hồi	Access code is wrong or has been revoked
+. Hụt green thì để bóng phía trước green.	. If you miss, miss short of the green.
+Nguồn không ghi đơn vị; giả định là yard.	Source gives no unit; assumed yards.
+ở các lỗ gần nhất) – giữ nhịp và routine.	on recent holes) – keep your tempo and routine.
+(cách tính WHS giản lược – chỉ tham khảo)	(simplified WHS – for reference only)
+Sân dài, nhiều hồ. Lỗ 14 khó nhất (SI 1).	Long course with many lakes. Hole 14 is hardest (SI 1).
+Trong Cài đặt người dùng → Sửa thông tin →	In User settings → Edit details →
+: bấm một trận để xem/sửa từng ô (tự lưu).	: tap a round to view/edit each cell (auto-saved).
+Sân lâu đời nhất miền Bắc, ven hồ Đồng Mô.	The oldest course in northern Vietnam, by Dong Mo lake.
+. Tập trung luyện phần này trước trận tới.	. Practise this before your next round.
+để khuôn mặt nằm giữa vòng tròn, kéo thanh	so your face sits in the circle, drag the slider
+: chọn sân, tee, người chơi cùng, caddie →	: choose course, tee, partners, caddie →
+🌤️ Tee giữa buổi: chú ý nắng và nước uống.	🌤️ Midday tee: watch the sun and drink water.
+Par 4: ưu tiên tee vào fairway hơn đánh xa.	Par 4: hitting the fairway beats distance.
+Đã hết lượt dùng AI hôm nay – mai dùng tiếp	AI quota used up for today – try again tomorrow
+Hết giờ ước tính – đã về chế độ bình thường	Estimated round time over – back to normal mode
+Không có ảnh vẫn nhập tay được ở bảng dưới.	No photo? You can still type scores below.
+Đây là phiếu CŨ: đọc kỹ NGÀY ghi trên phiếu.	This is an OLD card: read the DATE carefully.
+Chiến thuật sân kiểu DECADE (chọn điểm nhắm)	DECADE course management (choosing targets)
+Không xử lý được ảnh này – bạn thử ảnh khác.	Could not process this photo – try another one.
+bạn chơi, caddie, túi gậy, cài đặt, sao lưu.	partners, caddies, golf bag, settings, backup.
+Mẫu (VD: TW757)	Model (e.g. TW757)
+tự làm và chăm chút ngoài giờ để phục vụ bạn.	built and maintained in spare time for you.
+Ngày chơi đang ở tương lai – bạn kiểm tra lại	The date is in the future – please check
+Tôi không có trong danh sách – xoá dữ liệu mẫu	I'm not on the list – clear sample data
+hình dáng minh hoạ · par/yard một phần đã kiểm	illustrative shape · par/yardage partly verified
+Handicap theo Hệ thống Handicap Thế giới (WHS)	Handicap under the World Handicap System (WHS)
+Bảng điểm in Silk Path Đông Triều (ảnh 300826)	Printed scorecard, Silk Path Dong Trieu (photo 300826)
+Mục khác → Sao lưu / đổi máy → Tải tệp sao lưu	More → Backup / new phone → Download backup file
+Chưa có trận trong 12 tháng qua để vẽ biểu đồ.	No rounds in the last 12 months to chart.
+. Bạn nhập ở ô trên rồi bấm “Kiểm tra kết nối”.	. Enter it above, then tap “Test connection”.
+GOLF.com – vì sao lay-up là lựa chọn khôn ngoan	GOLF.com – why laying up is a smart choice
+số liệu thật từng lỗ, ghi chú riêng cho sân/lỗ.	real hole data, personal notes per course/hole.
+Gậy trên par (quy về 18 lỗ) – 12 tháng gần nhất	Strokes over par (per 18 holes) – last 12 months
+Đã đưa mã vào ô bên dưới – nhấn giữ để sao chép	Code placed in the box below – press and hold to copy
+Chưa cho phép dùng Smart Caddie trên trang này.	Smart Caddie is not allowed on this page yet.
+Tập cú tee par 3 bằng gậy sắt, nhắm giữa green.	Practise par-3 tee shots with irons, aim for the middle of the green.
+ô tô cam chưa kiểm tra – bấm lần nữa nếu đã đúng	orange cells not checked – tap again if correct
+Mục khác → Cài đặt người dùng → ✏️ Sửa thông tin	More → User settings → ✏️ Edit details
+– lời khen của bạn hôm nay đã là phần thưởng rồi.	– your kind words today are already a reward.
+Nhóm "Bạn thân" và "Khách hàng thân" luôn có sẵn.	The "Close friends" and "Key clients" groups are always there.
+: nhóm, thắng–thua–hoà, biểu đồ so sánh 12 tháng.	: groups, won–lost–drawn, 12-month comparison chart.
+tự làm và chăm chút ngoài giờ để phục vụ các bạn.	built and maintained in spare time for you all.
+Khởi động 10 phút + tập 20–30 bóng + putt 10 phút	Warm up 10 min + hit 20–30 balls + putt 10 min
+Ăn sáng nhẹ: tinh bột + đạm, tránh đồ nhiều dầu mỡ	Light breakfast: carbs + protein, avoid greasy food
+Chưa kết nối Smart Caddie AI (Mục khác → Cài đặt).	Smart Caddie AI not connected (More → Settings).
+Sân links ven biển trên đồi cát, par 71, gió mạnh.	Seaside links on sand dunes, par 71, strong wind.
+thêm lịch, xem kế hoạch giờ ngủ/đến sân/khởi động.	add a date, see the sleep/arrival/warm-up plan.
+Nhóm chưa có ai – bấm + bên cạnh tên nhóm để thêm.	Group is empty – tap + next to the group name to add.
+Bảng điểm in Dragon Golf Links (ảnh 080226, 010326)	Printed scorecard, Dragon Golf Links (photos 080226, 010326)
+📘 Hướng dẫn cài AI (dành cho Dũng – người quản trị)	📘 AI setup guide (for Dũng – administrator)
+nhắm giữa green, không nhắm cờ nếu cờ sát mép/nước.	aim for the middle of the green, not a flag near the edge/water.
+2. Smart Caddie (em) phục vụ bạn có chu đáo không ạ?	2. How well did Smart Caddie serve you?
+chưa kết nối – ứng dụng dùng tư vấn theo luật có sẵn	not connected – the app uses built-in rule-based advice
+(Phiếu dài – có thể thiếu người cuối, bạn kiểm tra.)	(Long card – the last player may be missing, please check.)
+Đã xoá dữ liệu mẫu ở mục này, thay bằng dữ liệu thật	Sample data in this section replaced with your real data
+ô tô cam chưa kiểm tra – bấm Lưu lần nữa nếu đã đúng	orange cells not checked – tap Save again if correct
+Đã bật chế độ tập trung – bấm 🎯 để tắt bất cứ lúc nào	Focus mode on – tap 🎯 to turn it off at any time
+. Ứng dụng tự nén ảnh và gửi đi, có thanh tiến trình.	. The app compresses and sends the photo, with a progress bar.
+Không kết nối được máy chủ AI (mạng yếu hoặc bị chặn)	Cannot reach the AI server (weak or blocked connection)
+: hít thở sâu, chọn gậy chắc, đừng cố gỡ trong một cú.	: breathe deeply, pick a safe club, don't try to recover it all in one shot.
+Chưa nhập mã kết nối AI (Mục khác → Cài đặt người dùng)	No AI connection code yet (More → User settings)
+Sân đồi, nhiều cây. Lỗ 15 nổi tiếng tên 'Điện Biên Phủ'.	Hilly course with many trees. Hole 15 is famously called 'Dien Bien Phu'.
+(Claude Console) → đăng ký/đăng nhập bằng email công ty.	(Claude Console) → sign up/sign in with your work email.
+Par 5: chia 3 cú, đặt bóng ở khoảng cách wedge ưa thích.	Par 5: play it in 3 shots, leave your favourite wedge distance.
+Chưa đọc được bảng điểm từ ảnh này – bạn nhập tay giúp em.	Could not read the scorecard from this photo – please enter it manually.
+là chỗ chưa chắc – bấm ô để sửa, tên có gợi ý “Có phải…” →	are unsure – tap a cell to edit; names show “Did you mean…” →
+Sau khi chọn, bạn kéo ảnh để khuôn mặt nằm giữa vòng tròn.	After choosing, drag the photo so your face sits in the circle.
+. Không gửi tệp sao lưu cho người khác (có mã kết nối AI).	. Don't share the backup file (it contains your AI connection code).
+Chưa có trận. Ghi ở mục Trận → Hôm nay hoặc Ghi bảng điểm.	No rounds yet. Record one in Round → Today or Scorecard.
+Không đọc được bảng điểm từ ảnh này – bạn nhập tay giúp em.	Could not read the scorecard from this photo – please enter it manually.
+: tên, năm sinh, HDC, mục tiêu, tee hay đánh, ảnh đại diện.	: name, year of birth, HDC, target, usual tee, profile photo.
+biểu đồ điểm của bạn ở sân, số liệu từng lỗ, ghi chú riêng.	your score chart for the course, hole data, personal notes.
+Chỉ lưu thông tin công việc: tên/mã, sân, đánh giá, ghi chú.	Only work info is stored: name/ID, course, rating, notes.
+. Khi bạn nhập dữ liệu thật vào mục nào, mẫu ở mục đó tự xoá.	. When you enter real data in a section, its samples are removed.
+chơi cùng sẽ chuyển vào danh sách bạn chơi (nhóm “Bạn chơi”):	you played with move to your partner list (group “Playing partners”):
+Nội dung mẫu; bản thật nên có HLV cập nhật định kỳ kèm nguồn.	Sample content; a real version should be updated by a coach with sources.
+(Không tạo được mã QR – bạn chuyển theo số tài khoản bên dưới)	(Could not create the QR code – transfer to the account number below)
+đang chạy trong trang xem thử claude.ai – dùng Claude trực tiếp	running in the claude.ai preview – using Claude directly
+Mã này đã dùng trên quá nhiều máy – liên hệ Dũng – 0983 041 223	This code is used on too many phones – contact Dũng – 0983 041 223
+Bấm lần nữa để xoá nhóm (người trong nhóm chuyển sang Bạn thân)	Tap again to delete the group (members move to Close friends)
+Chưa kết nối Smart Caddie AI – bạn nhập tay theo ảnh ở bảng dưới.	Smart Caddie AI not connected – type the scores from the photo below.
+: đặt hạn mức chi tiêu mỗi tháng để không phát sinh ngoài dự kiến.	: set a monthly spending limit to avoid surprises.
+Đọc bằng AI chưa khả dụng ở trình xem này – bạn nhập tay bên dưới.	AI reading isn't available in this viewer – enter scores below.
+chia 3 cú. Tee driver vào fairway, cú 2 đặt bóng còn ~100 yd, cú 3	play it in 3 shots. Driver to the fairway, second shot to ~100 yd, third shot
+để ghi gậy, xem par, yard, hình lỗ và tư vấn chọn gậy. Hết trận bấm	to record strokes and see par, yardage, hole drawing and club advice. At the end tap
+Nhập khoảng cách bay (carry) thật của bạn – dùng để gợi ý chọn gậy.	Enter your real carry distances – used for club suggestions.
+người chơi. Ô viền cam là chỗ chưa chắc – bạn kiểm tra rồi bấm Lưu.	players. Orange-bordered cells are unsure – check, then tap Save.
+nhé – ở sân golf, bồi dưỡng caddie sau trận là thông lệ quen thuộc.	– tipping your caddie after the round is customary.
+Tìm tên…	Search name…
+☀️ Tee chiều: chống nắng, uống nước mỗi 2–3 lỗ, mang muối/điện giải.	☀️ Afternoon tee: sun protection, drink every 2–3 holes, bring electrolytes.
+Được bạn chấm “Rất hài lòng” là niềm vui lớn của em. Smart Caddie do	Your “Very satisfied” rating made my day. Smart Caddie is
+chọn sân, bạn chơi, caddie → ghi điểm từng lỗ, xem tư vấn và hình lỗ.	choose course, partners, caddie → score each hole, see advice and hole drawings.
+là chỗ chữ chưa rõ. Tên người chơi sửa được; tên gợi ý hiện bên dưới.	are where writing is unclear. Player names are editable; suggestions appear below.
+Sửa trực tiếp các ô, tự lưu. Ô xanh: dưới par; ô đỏ: từ double bogey.	Edit cells directly, auto-saved. Blue: under par; red: double bogey or worse.
+(gửi cho chính mình qua Zalo/email). Máy mới: mở ứng dụng → cùng mục →	(send it to yourself by Zalo/email). New phone: open the app → same section →
+Em cảm ơn bạn nhiều ạ! Chúc bạn nghỉ ngơi thật tốt, hẹn bạn trận sau. ⛳	Thank you so much! Rest well, see you next round. ⛳
+: par, yard, độ khó từng lỗ, biểu đồ điểm của bạn ở sân, ghi chú riêng.	: par, yardage, difficulty per hole, your score chart for the course, personal notes.
+Bấm + lần đầu sẽ điền bằng par. Lỗ để trống khi lưu được tính bằng par.	The first tap on + fills in par. Holes left empty count as par when saved.
+Bạn chưa có trận nào ở sân này. Sau khi lưu trận, biểu đồ sẽ hiện ở đây.	You have no rounds at this course yet. After you save one, the chart appears here.
+Xem hướng dẫn 2 phút: cài lên màn hình chính, kết nối AI, chụp bảng điểm.	2-minute guide: install on your home screen, connect AI, photograph scorecards.
+Dùng để xưng hô cho đúng. Sau này sửa lại ở Mục khác → Cài đặt người dùng.	Used to address you properly. Change it later in More → User settings.
+Các trận mẫu không có bạn sẽ được xoá. Có thể sửa lại từng trận ở Lịch sử.	Sample rounds without you will be deleted. You can edit each round in History.
+Tóm tắt từ các nguồn trên, tra cứu 02/12/2026. Bấm vào nguồn để đọc bản gốc.	Summarised from the sources above, checked 02/12/2026. Tap a source to read the original.
+Thắng/thua tính theo tổng gậy (gross) trong các trận đã lưu có cả hai người.	Won/lost by gross score in saved rounds where both of you played.
+(Gợi ý chung, không phải tư vấn y tế. Bản sau sẽ lấy dự báo thời tiết thật.)	(General suggestions, not medical advice. A later version will use a real weather forecast.)
+: điểm của người trùng tên được thay bằng phiếu này, người mới được thêm vào.	: scores of players with the same name are replaced by this card, new players are added.
+Chưa kết nối Smart Caddie AI – bạn nhập tay ở bảng dưới (Cài đặt → Kết nối AI).	Smart Caddie AI not connected – type scores below (Settings → AI connection).
+Mẹo: chụp thẳng, đủ sáng, không bóng đổ, phiếu phẳng; cắt gọn giúp đọc đúng hơn.	Tip: shoot straight on, good light, no shadows, card flat; cropping improves accuracy.
+chọn sân, người chơi cùng, caddie → ghi điểm từng lỗ; chế độ 🎯 tập trung tự bật.	choose course, partners, caddie → score each hole; 🎯 focus mode turns on.
+Em cảm ơn bạn đã góp ý thẳng thắn. Em sẽ sửa để lần sau phục vụ bạn tốt hơn ạ! 🙏	Thank you for the honest feedback. I'll improve to serve you better next time! 🙏
+Chọn hãng, mẫu và khoảng cách bay (carry) thật của bạn – dùng để gợi ý chọn gậy.	Choose brand, model and your real carry distance – used for club suggestions.
+(vị trí nước/bunker không phải thật). Par, yard, độ khó lấy theo nguồn bên dưới.	(water/bunker positions are not real). Par, yardage and difficulty from the sources below.
+Uống nước đều, khởi động kỹ, nghỉ đủ. Đây là gợi ý chung, không thay tư vấn y tế.	Drink regularly, warm up well, rest enough. General suggestions, not medical advice.
+Mỗi bạn một hồ sơ, dữ liệu tách riêng. Anh Dũng chỉ ghi nhận thay khi bạn đồng ý.	One profile per person, data kept separate. Dũng only records on your behalf with your consent.
+Tỷ lệ backswing:downswing khoảng 3:1 giúp chạm bóng ổn định. Tập với máy đếm nhịp.	A backswing:downswing ratio of about 3:1 gives consistent contact. Practise with a metronome.
+Sắp có: đăng nhập Google, ứng dụng ghi vào Google Sheet trong Drive của chính bạn.	Coming soon: sign in with Google and the app writes to a Google Sheet in your own Drive.
+trận chưa đủ 18 lỗ không vẽ ở đây, nhưng vẫn tính trong thống kê theo lỗ và đối đầu.	rounds under 18 holes are not drawn here, but still count in hole stats and head-to-head.
+Điểm trung bình (gậy/trận). Của bạn là TB mọi trận; của bạn là TB các trận chơi chung.	Average score (strokes/round). Yours: all rounds; partner's: rounds played together.
+Sau đó mở từ biểu tượng trên màn hình chính như một ứng dụng; dùng được cả khi mất mạng.	Then open it from the home-screen icon like an app; it works offline too.
+🌅 Tee sớm: mặc thêm áo khoác mỏng, sương làm bóng lăn ít – đánh dư khoảng cách tiếp cận.	🌅 Early tee: wear a light jacket; dew reduces roll – take a little extra on approaches.
+(chỉ hiện một lần). Khóa chỉ dán vào máy chủ, không gửi qua chat/Zalo, không đưa cho bạn.	(shown only once). Paste the key only into the server – never send it by chat/Zalo or share it.
+. Nếu trận đã lên lịch, chọn ở ô “Trận đã lên kế hoạch?” trước (tên, sân, ngày điền sẵn).	. If the round was planned, choose it in “Planned round?” first (names, course, date prefilled).
+Cột đỏ: lỗ bạn hay mất gậy. Bấm số lỗ bên dưới để xem minh hoạ và ghi chú lưu ý cho lỗ đó.	Red bars: holes where you drop shots. Tap a hole number below to see the drawing and notes.
+Bạn mở app ngân hàng → Quét QR (hoặc chụp màn hình rồi chọn ảnh QR). Hoặc bấm mở thẳng app:	Open your banking app → Scan QR (or screenshot and choose the QR image). Or open the app directly:
+Nước dọc gần như mọi lỗ. Chỉ số khó và rating/slope theo bảng điểm in của sân (ảnh 041026).	Water along almost every hole. Stroke index and rating/slope from the printed scorecard (photo 041026).
+Mã truy cập cá nhân	Personal access code
+do được cấp	as issued
+Em cảm ơn bạn đã tin dùng Smart Caddie. Chúc bạn nghỉ ngơi thật tốt, hẹn bạn ở trận sau nhé!	Thank you for using Smart Caddie. Rest well and see you next round!
+Yard/par từ GolfPass (sân A và B). Chỉ số khó 9 lỗ sau là quy đổi gần đúng. Có đèn chơi đêm.	Yardage/par from GolfPass (courses A and B). Back-nine stroke index is approximate. Floodlit for night golf.
+Đọc độ dốc từ phía thấp, chọn điểm nhắm, 2 lần vung thử, putt. Lặp lại cùng một nhịp mỗi lần.	Read the slope from the low side, pick a target, two practice strokes, putt. Same rhythm every time.
+Đo carry thật của PW/GW/SW/LW, các gậy cách nhau đều 10–15 yd. Nhập ở Túi gậy để app gợi ý đúng.	Measure real carry for PW/GW/SW/LW, evenly 10–15 yd apart. Enter them in Golf bag for accurate advice.
+Kéo ảnh để đưa khuôn mặt vào giữa vòng tròn · kéo thanh bên dưới (hoặc dùng 2 ngón) để phóng to.	Drag the photo to centre your face · use the slider below (or two fingers) to zoom.
+Caddie thông minh của riêng bạn – ghi điểm, tư vấn từng lỗ, phân tích phong độ, sân golf, túi gậy.	Your own smart caddie – scoring, hole-by-hole advice, form analysis, courses, golf bag.
+Gió ngược: thêm 1–2 gậy, đánh bóng thấp, cầm gậy ngắn lại. Gió xuôi: bóng lăn xa, nhắm phía trước green.	Into the wind: 1–2 more clubs, hit it low, grip down. Downwind: more roll, aim short of the green.
+Chi tiết: tệp HUONG-DAN-API-CLAUDE.md trong kho mã. Tên menu trên Console có thể thay đổi theo thời gian.	Details: HUONG-DAN-API-CLAUDE.md in the repository. Console menu names may change over time.
+để chỉ giữ phần có tên người chơi và các ô điểm. Ảnh gọn → đọc chính xác hơn, gửi nhanh hơn khi mạng yếu.	to keep only the player names and score cells. A tight crop reads more accurately and sends faster on weak networks.
+nhập mã được cấp	enter the issued code
+. Em giữ ảnh và sẽ tự gửi lại khi mạng ổn định (hoặc bạn bấm Gửi lại). Trong lúc chờ, bạn vẫn nhập tay được.	. The photo is kept and will be resent when the network is stable (or tap Resend). Meanwhile you can type scores.
+Mỗi bạn một hồ sơ; dữ liệu tách riêng theo hồ sơ. Anh Dũng có thể tạo hồ sơ để ghi nhận thay (cần bạn đồng ý).	One profile per person; data kept separate per profile. Dũng can create a profile to record on your behalf (with your consent).
+Chưa đọc được bảng điểm từ ảnh này. Bạn thử cắt gọn phần bảng điểm (✂️) rồi gửi lại, hoặc nhập tay ở bảng dưới.	Could not read the scorecard from this photo. Try cropping the scorecard (✂️) and resend, or type it below.
+(hoặc bấm “Gửi lại”) – trong lúc chờ bạn vẫn nhập tay được. Ghi điểm, xem sân, lịch sử đều chạy không cần mạng.	(or tap “Resend”) – meanwhile you can type scores. Scoring, courses and history all work offline.
+Máy không mở được ảnh này (có thể là ảnh HEIC hoặc ảnh hỏng). Bạn chụp lại bằng nút 📷 hoặc chọn ảnh JPG giúp em.	This photo could not be opened (maybe HEIC or damaged). Retake it with 📷 or choose a JPG.
+Toàn bộ par, yard, chỉ số khó (nam), rating/slope lấy từ BẢNG ĐIỂM IN của sân (ảnh 300826). Sân Faldo Signature.	All par, yardage, stroke index (men) and rating/slope from the course's PRINTED SCORECARD (photo 300826). Faldo Signature course.
+Khởi động 10 phút, uống nước đều mỗi 2–3 lỗ, nghỉ đủ đêm trước trận. Đây là gợi ý chung, không thay tư vấn y tế.	Warm up 10 minutes, drink every 2–3 holes, sleep well the night before. General suggestions, not medical advice.
+Nhiều bunker mặt cỏ, green vừa và nhỏ – cần chính xác. Yard và chỉ số khó khớp bảng điểm in (ảnh 270926, 290826).	Many grass-faced bunkers, small to medium greens – accuracy matters. Yardage and stroke index match the printed scorecard (photos 270926, 290826).
+→ chọn tên của bạn → Xác nhận (năm sinh điền sẵn, sửa được). Không có tên thì bấm “Tôi không có trong danh sách”.	→ choose your name → Confirm (year of birth prefilled, editable). Not listed? Tap “I'm not on the list”.
+Chưa kết nối Smart Caddie AI nên chưa tự nhận diện được – bạn chọn hãng/mẫu bằng tay, hoặc vào Cài đặt để kết nối.	Smart Caddie AI is not connected, so recognition is unavailable – choose brand/model manually or connect in Settings.
+Thấp hơn là tốt hơn. Mỗi điểm là trung bình các trận trong tháng; trận chưa đủ 18 lỗ được quy đổi theo số lỗ đã chơi.	Lower is better. Each point is the monthly average; rounds under 18 holes are scaled by holes played.
+Mất máy / nghỉ việc: xoá mã của bạn đó trong ACCESS_CODES rồi Deploy lại. Lộ khóa: vào Console xoá khóa, tạo khóa mới.	Lost phone / left: remove that person's code from ACCESS_CODES and Deploy again. Key leaked: delete it in the Console and create a new one.
+📶 Điện thoại đang mất mạng – em giữ ảnh và sẽ tự gửi khi có mạng lại. Trong lúc chờ, bạn vẫn nhập tay được ở bảng dưới.	📶 Phone is offline – the photo is kept and will be sent when you're back online. Meanwhile you can type scores below.
+Khi kết nối, Smart Caddie dùng Claude để đọc ảnh bảng điểm, nhận diện túi gậy và tư vấn từng lỗ sát với lịch sử của bạn hơn.	When connected, Smart Caddie uses Claude to read scorecard photos, recognise your bag and give hole advice tailored to your history.
+Par từng lỗ là thật. YARD TỪNG LỖ LÀ ƯỚC TÍNH (chia từ tổng 6.041 yard tee White). 9 lỗ đầu trong rừng, 9 lỗ sau nhiều nước.	Par per hole is real. YARDAGE PER HOLE IS ESTIMATED (split from 6,041 yd total, White tee). Front nine in the woods, back nine with lots of water.
+Tấm lòng của bạn là động lực rất lớn để em làm Smart Caddie ngày càng tốt hơn. Chúc bạn sức khoẻ và những trận golf thật hay!	Your support is a big motivation to keep improving Smart Caddie. Wishing you good health and great rounds!
+bảng điểm thật. Nếu có tên bạn, bấm vào tên để nhận: các trận có bạn thành dữ liệu của bạn, những người còn lại thành bạn chơi.	real scorecards. If your name is there, tap it to claim: rounds with you become your data, the others become partners.
+✅ Đã biết sân, ngày và tên người chơi từ lịch. Smart Caddie chỉ cần đọc điểm; ô nào chữ không rõ sẽ được tô cam để bạn kiểm tra.	✅ Course, date and player names are known from the schedule. Smart Caddie only reads the scores; unclear cells are highlighted orange for you to check.
+, rồi tự chuyển sang phiếu tiếp theo. Lưu xong, lịch sử, biểu đồ phong độ, đối đầu, danh sách bạn chơi và HDC được cập nhật lại.	, then moves to the next card. After saving, history, form charts, head-to-head, partner list and HDC are updated.
+Ảnh luôn được nén nhỏ trước khi gửi (thường 150–450 KB). Mạng chậm, ứng dụng tự gửi lại ảnh nhỏ hơn. Mất mạng: ảnh được giữ lại và	Photos are always compressed before sending (usually 150–450 KB). On a slow network the app resends a smaller photo. Offline: the photo is kept and
+Sân C: hai nguồn mâu thuẫn (GolfPass ghi par 35, GolfingRecord ghi par 36). Đang dùng GolfPass – CẦN XÁC MINH bằng scorecard của sân.	Course C: two sources disagree (GolfPass par 35, GolfingRecord par 36). Using GolfPass – NEEDS VERIFYING with the course scorecard.
+Fairway rộng, nhiều bunker và hồ nước, green nhấp nhô. Cộng yard từng lỗ tee Trắng = 5.864, GolfPass ghi tổng 5.827 – cần đối chiếu bảng điểm in.	Wide fairways, many bunkers and lakes, undulating greens. Hole yardages (White) add up to 5,864 but GolfPass lists 5,827 – check the printed scorecard.
+Sẽ có ở bản cài đặt chính thức: bạn đăng nhập tài khoản Google , ứng dụng ghi vào Google Sheet trong Drive của chính bạn. Chưa bật ở bản xem thử.	Coming in the official version: sign in with Google and the app writes to a Google Sheet in your own Drive. Not enabled in the preview.
+Mỗi lỗ quyết định một kế hoạch trước khi lên tee: điểm rơi an toàn, khoảng cách còn lại ưa thích (thường 90–110 yd). Với lỗ khó, chấp nhận bogey.	Decide a plan for each hole before you tee off: a safe landing area and your favourite remaining distance (usually 90–110 yd). On hard holes, accept bogey.
+Đo carry thật của PW/GW/SW/LW để các gậy cách nhau đều 10–15 yd; nhập vào Túi gậy để gợi ý chọn gậy chính xác. Tập cùng một nhịp swing cho mọi gậy.	Measure real carry for PW/GW/SW/LW so clubs are evenly 10–15 yd apart; enter them in Golf bag for accurate club advice. Use the same swing tempo for every club.
+Nếu không tải được tệp (một số trình xem chặn tải xuống), dùng “Sao chép mã” rồi dán vào Zalo/Ghi chú. Máy mới: dán mã vào ô dưới và bấm Khôi phục.	If the file won't download (some viewers block downloads), use “Copy code” and paste it into Zalo/Notes. New phone: paste the code below and tap Restore.
+(thấy ✅ là xong). Mã chỉ dùng cho riêng bạn, không gửi cho người khác. Chưa kết nối thì ứng dụng vẫn tư vấn theo dữ liệu có sẵn, chỉ không đọc ảnh.	(✅ means done). The code is for you only – don't share it. Without a connection the app still advises from built-in data, it just can't read photos.
+Nước ảnh hưởng ~12 lỗ. Có đèn chơi đêm. Chỉ số khó đã sửa theo bảng điểm in (ảnh 230526, 251126); rating/slope in trên các phiếu không thống nhất giữa sân Hồ và Đầm lầy.	Water affects ~12 holes. Floodlit. Stroke index corrected from printed scorecards (photos 230526, 251126); printed rating/slope differ between the Lake and Marsh courses.
+Gió ngược: lấy thêm gậy, đánh bóng thấp, swing êm. Gió xuôi: bóng lăn xa hơn, nhắm phía trước green. Hỏi caddie về hướng gió quen thuộc của từng lỗ và ghi vào ghi chú lỗ.	Into the wind: take more club, hit it low, swing smoothly. Downwind: more roll, aim short of the green. Ask your caddie about the usual wind on each hole and note it.
+Fairway hẹp hai bên cây, green nhanh. Cộng yard từng lỗ tee Trắng = 5.979 nhưng GolfPass ghi tổng 5.879 – cần đối chiếu bảng điểm in. Từng tổ chức Vietnam Open 1995, 1997.	Narrow tree-lined fairways, fast greens. Hole yardages (White) add up to 5,979 but GolfPass lists 5,879 – check the printed scorecard. Hosted the Vietnam Open in 1995 and 1997.
+Thắng/thua so tổng gậy trên các lỗ cả hai cùng chơi (kể cả trận chưa đủ 18 lỗ). *Chênh = gậy của bạn trừ gậy của bạn, quy về 18 lỗ: số âm (xanh) là bạn hơn. Bấm tên để sửa.	Won/lost by total strokes on holes you both played (including rounds under 18 holes). *Diff = your strokes minus your partner's, per 18 holes: negative (blue) means you're ahead. Tap a name to edit.
+Sân ven biển đầu tiên của Việt Nam. Par/yard từng sân 9 lỗ theo GolfPass; chỉ số khó ghép từ 2 sân 9 lỗ (9 lỗ đầu lẻ, 9 lỗ sau chẵn) – cần bảng điểm in của sân để xác nhận.	Vietnam's first seaside course. Par/yardage per nine from GolfPass; stroke index combined from two nines (front odd, back even) – needs the printed scorecard to confirm.
+Trận → Sắp tới → thêm lịch (sân, ngày, giờ tee, người chơi cùng). Ứng dụng lập kế hoạch giờ ngủ, ăn, đến sân, khởi động, lỗ khó cần lưu ý, đồ mang theo. Đến ngày bấm “Bắt đầu trận này”.	Round → Upcoming → add a date (course, day, tee time, partners). The app plans sleep, meals, arrival, warm-up, tricky holes and what to bring. On the day tap “Start this round”.
+(hoặc nút ở Lịch sử): chọn nhiều ảnh một lần → mỗi phiếu: cắt ảnh → đọc → kiểm tra → Xác nhận & lưu → tự sang phiếu sau. Bắt buộc có ngày chơi. Trùng ngày + sân thì được hỏi gộp hay lưu riêng.	(or the button in History): choose several photos at once → for each card: crop → read → check → Confirm & save → next card. A date is required. Same date + course asks whether to merge or save separately.
+Chụp hoặc chọn ảnh bảng điểm để lưu kèm, rồi nhập số vào lưới. Ở bản xem thử, Smart Caddie đọc ảnh trực tiếp trong trang này (bạn sẽ được hỏi cho phép). Bản cài đặt chính thức sẽ dùng Claude API qua máy chủ riêng.	Take or choose a scorecard photo to attach, then enter the numbers in the grid. In the preview, Smart Caddie reads the photo right on this page (you'll be asked for permission). The installed version uses the Claude API via a private server.
+Điểm số, lịch chơi, caddie… chỉ lưu trên máy của bạn. Chỉ khi bạn bấm dùng AI, ảnh/câu hỏi mới được gửi qua máy chủ để Claude đọc; không lưu nội dung. Lời khuyên nghỉ ngơi/ăn uống là gợi ý chung, không phải tư vấn y tế.	Scores, schedules, caddies… are stored only on your phone. Only when you use AI are photos/questions sent via the server for Claude to read; content is not stored. Rest/diet suggestions are general, not medical advice.
+Par/yard theo GolfPass từng sân 9 lỗ; chỉ số khó 9 lỗ sau quy đổi sang số chẵn (giống Đồi Rồng) – cần bảng điểm in. Sân sát sân bay, bên phải lỗ 3 sân C là OB. Sân C+D: GolfPass trùng dữ liệu sân D với sân A nên chưa đưa vào.	Par/yardage per nine from GolfPass; back-nine stroke index converted to even numbers (like Dragon) – needs the printed scorecard. Next to the airport; right of hole 3 on course C is OB. C+D not included: GolfPass duplicates course D data from course A.
+Par, yard tee Trắng, chỉ số khó lấy từ BẢNG ĐIỂM IN của sân (ảnh bảng điểm cũ). Chỉ số khó 18 lỗ quy đổi từ chỉ số 9 lỗ (9 lỗ đầu số lẻ, 9 lỗ sau số chẵn – giống mục Index after change trên phiếu). Sân links ven biển, gió mạnh.	Par, White-tee yardage and stroke index from the course's PRINTED SCORECARD (old scorecard photos). 18-hole index converted from 9-hole index (front odd, back even – as in “Index after change” on the card). Seaside links, strong wind.
+Hệ thống quản lý sân của Scott Fawcett dựa trên dữ liệu: mỗi cú đánh có vùng tản bóng như “súng hoa cải” chứ không phải súng trường, nên nhắm vào chỗ mà cả vùng tản bóng ít bị phạt nhất. Với người chơi phong trào: cờ sát nước/bunker sâu thì nhắm giữa green; chọn phương án an toàn, chấp nhận bogey ở lỗ khó.	Scott Fawcett's data-driven course management system: every shot has a dispersion pattern like a shotgun, not a rifle, so aim where the whole pattern is least penalised. For amateurs: with a flag near water/deep bunkers, aim at the middle of the green; choose the safe option and accept bogey on hard holes.
+Handicap Index tính bằng trung bình 8 Score Differential tốt nhất trong 20 trận gần nhất (Score Differential dùng Course Rating và Slope của tee đã đánh). Điểm tối đa mỗi lỗ khi tính handicap là net double bogey. Có thể có Handicap Index từ 54 lỗ (3 trận 18 lỗ). App sẽ tự tính khi có đủ trận kèm rating/slope.	The Handicap Index is the average of the best 8 Score Differentials of your last 20 rounds (using the Course Rating and Slope of the tee played). The maximum hole score for handicap purposes is net double bogey. You can get a Handicap Index from 54 holes (three 18-hole rounds). The app calculates it once enough rounds with rating/slope exist.
+Phương pháp do GS. Mark Broadie (ĐH Columbia) phát triển: so từng cú với mức trung bình từ cùng vị trí để biết mất/được bao nhiêu gậy ở tee, tiếp cận, quanh green và putt. Kết luận đáng nhớ: cú tiếp cận (đánh vào green từ xa) thường quyết định điểm số nhiều hơn putt. Gợi ý cho bạn: ghi lại lỗ nào hụt green, từ bao xa – app sẽ chỉ ra phần cần luyện.	Developed by Prof. Mark Broadie (Columbia University): compare each shot with the average from the same position to see strokes lost/gained off the tee, on approach, around the green and putting. Key takeaway: approach shots usually matter more to your score than putting. Tip: note which holes you miss the green and from how far – the app will show what to practise.
+USGA và R&A cập nhật Luật Golf 4 năm một lần; bản 2023 có hiệu lực từ 01/01/2023 với 5 thay đổi chính, trong đó có: được thay gậy bị hỏng do tai nạn trong vòng đấu, quy định mới khi bóng bị tác động tự nhiên (gió, nước) di chuyển, cách thả bóng (bóng phải dừng trong vùng thả), tích hợp luật cho người khuyết tật. Tra cứu nhanh bằng ứng dụng Rules of Golf chính thức.	The USGA and R&A update the Rules of Golf every 4 years; the 2023 edition took effect on 1 Jan 2023 with 5 main changes, including: replacing a club damaged during the round, new rules when natural forces (wind, water) move the ball, dropping procedure (the ball must come to rest in the relief area), and integrated rules for players with disabilities. Look things up quickly in the official Rules of Golf app.
+Par, yard, chỉ số khó, rating/slope lấy từ BẢNG ĐIỂM IN của sân (ảnh 120926, 130826, 170326, 221125). Trước đó: yard tee Trắng đã ĐỐI CHIẾU với bảng điểm in của sân (ảnh bảng điểm cũ, tổng 6.032 yd – khớp GolfPass tee Regular); GolfPass ghi lỗ 9 = 506, lỗ 15 = 303 là lệch. Chỉ số khó từ GolfPass. Par 9 lỗ đầu từ 18Birdies; par 9 lỗ sau suy ra từ yard (cần đối chiếu scorecard của sân). Sân tư nhân, khách đi cùng hội viên.	Par, yardage, stroke index and rating/slope from the course's PRINTED SCORECARD (photos 120926, 130826, 170326, 221125). Earlier: White-tee yardage CHECKED against the printed scorecard (6,032 yd total – matches GolfPass Regular tee); GolfPass hole 9 = 506 and hole 15 = 303 are wrong. Front-nine par from 18Birdies; back-nine par inferred from yardage. Private club; guests play with members.
+# ---- chữ mới v9 (dùng chung) ----
+Hài lòng	Satisfied
+Caddie “Rất hài lòng” và trận từ “Hài lòng” (mặc định)	Caddie “Very satisfied” and round “Satisfied” or better (default)
+Caddie từ “Hài lòng” trở lên	Caddie “Satisfied” or better
+Mã kết nối đã hết hạn – bấm “Xin gia hạn” để gửi yêu cầu cho Dũng	Connection code has expired – tap “Request renewal” to ask Dũng
+Khóa Claude API không đúng hoặc đã bị thu hồi	Claude API key is wrong or has been revoked
+📩 Xin gia hạn mã kết nối	📩 Request a renewal of your connection code
+Chọn một cách gửi cho	Choose how to send it to
+. Khi được gia hạn, bạn	. Once renewed, you
+không cần nhập lại mã	don't need to re-enter the code
+– dữ liệu trên máy giữ nguyên.	– your data on the phone stays as it is.
+✉️ Gửi email (	✉️ Send email (
+💬 Gửi tin nhắn SMS	💬 Send SMS
+🔵 Sao chép & mở Zalo	🔵 Copy & open Zalo
+Đã sao chép nội dung – dán vào khung chat Zalo	Message copied – paste it into the Zalo chat
+⛔ Mã kết nối đã hết hạn	⛔ Connection code expired
+còn hạn đến	valid until
+– còn	–
+ngày.	days left.
+📩 Xin gia hạn mã	📩 Request renewal
+📩 Xin gia hạn	📩 Request renewal
+⛔ Mã kết nối AI đã hết hạn	⛔ AI connection code has expired
+⏳ Mã kết nối AI sắp hết hạn (	⏳ AI connection code expires soon (
+Bấm để gửi yêu cầu gia hạn cho	Tap to send a renewal request to
+. Được gia hạn thì dùng tiếp ngay, không cần nhập lại mã.	. Once renewed it works again immediately, no need to re-enter the code.
+đã sẵn sàng	is ready
+· trận	· round
+· app	· app
+Xin gia hạn mã kết nối	Request renewal of connection code
+Người dùng:	User:
+. Tên mã:	. Code name:
+. Hạn cũ:	. Old expiry:
+. Mã kết thúc bằng	. Code ends with
+. Mã máy:	. Device ID:
+Gia hạn	Renew
+# ---- chữ mới v9 (Smart Caddie) ----
+🌐 Ngôn ngữ / Language	🌐 Language / Ngôn ngữ
+Không lưu được khóa trên máy này	Could not store the key on this phone
+Tài khoản Claude của bạn hết tiền trả trước (Billing) – nạp thêm trên platform.claude.com	Your Claude account is out of prepaid credit (Billing) – top up at platform.claude.com
+Khóa Claude API thường bắt đầu bằng sk-ant-	Claude API keys usually start with sk-ant-
+Đã lưu khóa trên máy này	Key saved on this phone
+Đã xoá khóa	Key removed
+Đã xoá khóa khỏi máy này	Key removed from this phone
+🔌 Cách kết nối AI	🔌 How to connect AI
+Mã kết nối của Dũng	Code from Dũng
+Khóa Claude API của tôi	My own Claude API key
+🔑 Khóa Claude API của bạn	🔑 Your Claude API key
+Dùng khóa của chính bạn: chi phí tính vào tài khoản Claude của bạn, không giới hạn lượt theo ngày. Tạo khóa tại	Use your own key: costs go to your Claude account, with no daily limit. Create a key at
+→ API keys.	→ API keys.
+Khóa Claude API	Claude API key
+Model	Model
+Claude Sonnet 5.5 (khuyên dùng)	Claude Sonnet 5.5 (recommended)
+Claude Opus 5.5 (đọc chữ viết tay tốt hơn, đắt hơn)	Claude Opus 5.5 (better at handwriting, more expensive)
+Claude Haiku 5.5 (rẻ, nhanh)	Claude Haiku 5.5 (cheap, fast)
+🗑️ Xoá khóa khỏi máy này	🗑️ Remove key from this phone
+🔒 Khóa chỉ lưu trên điện thoại này,	🔒 The key is stored only on this phone,
+không	not
+nằm trong tệp sao lưu và không gửi qua máy chủ của Smart Caddie – ứng dụng gọi thẳng tới Claude. Ai cầm máy đã mở khoá vẫn xem được khóa: nên đặt	included in backups and never sent through Smart Caddie's server – the app calls Claude directly. Anyone holding your unlocked phone could see it: set a
+hạn mức chi tiêu	spending limit
+(Limits) trên Console và thu hồi khóa ngay nếu mất máy.	(Limits) in the Console and revoke the key immediately if you lose the phone.
+đã nhập khóa riêng	own key entered
+chưa nhập khóa	no key yet
+# ---- cụm ghép thường gặp ----
+Hôm nay	Today
+Sắp tới	Upcoming
+Ghi bảng điểm	Scorecard
+Bắt đầu trận	Start round
+Lịch sử trận	Round history
+gậy trên par	strokes over par
+trên par	over par
+dưới par	under par
+Par	Par
+Hồ sơ	Profile
+Sao lưu	Backup
+Caddie	Caddie
+Bạn	You
+bạn	you
+Thua	Lost
+thắng	won
+thua	lost
+hoà	drawn
+Thêm	Add
+Sửa	Edit
+Đã xoá	Deleted
+Cài đặt	Settings
+Tư vấn	Advice
+Hôm qua	Yesterday
+Ngày mai	Tomorrow
+tháng	month
+năm	year
+ngày	days
+giờ	h
+phút	min
+Mã	Code
+khách	guest
+Nhóm bạn	Partner groups
+Gửi lại	Resend
+Đọc ảnh	Read photo
+Chụp ảnh	Take photo
+Kết nối	Connection
+Thống kê	Statistics
+Phong độ	Form
+Mục tiêu	Target
+Trung bình	Average
+Tổng	Total
+Lỗ khó	Hard holes
+Sân golf	Golf courses
+Ghi chú lỗ	Hole notes
+Ghi chú riêng	Personal notes
+Chưa có	None yet
+chưa có	none yet
+Gậy	Club
+Ảnh	Photo
+Tee	Tee
+Hướng dẫn	Guide
+Xem	View
+Gửi	Send
+Xác nhận	Confirm
+Tiếp	Next
+Quay lại	Back
+Kết thúc	Finish
+Sân này	This course
+Lỗ này	This hole
+lỗ khó	hard holes
+Trận gần nhất	Latest round
+Trận tốt nhất	Best round
+Số trận	Rounds
+số trận	rounds
+Điểm	Score
+điểm	score
+HDC ước tính	Estimated HDC
+Đang tải	Loading
+Đang đọc	Reading
+Xem kế hoạch	View plan
+Kế hoạch	Plan
+Khởi động	Warm-up
+Ăn sáng	Breakfast
+Đến sân	Arrive at course
+Đi ngủ	Bedtime
+Thức dậy	Wake up
+Lưu ý	Notes
+Đồ mang theo	What to bring
+Đánh giá caddie	Caddie rating
+Tên/mã	Name/ID
+Đã chơi	Played
+lần	times
+Học	Learn
+Thời tiết	Weather
+Nắng	Sunny
+Mưa	Rain
+Gió	Wind
+xanh	blue
+đỏ	red
+Dán mã sao lưu vào đây	Paste the backup code here
+Tên người mới	New player name
+VD: green dốc trái-phải, cờ sau thì đánh dư	e.g. green slopes left to right, back pin → take extra
+VD: green nhanh, gió chiều mạnh…	e.g. fast greens, strong afternoon wind…
+VD: tư vấn lỗ 7 chưa đúng, nên thêm…	e.g. hole 7 advice was off, please add…
+TK:	Design:
+Mã không hợp lệ	Invalid code
+Phụ kiện còn thiếu:	Missing accessories:
+Thêm tên mới	Add a new name
+Tên nhóm mới	New group name
+Tên người chơi mới	New player name
