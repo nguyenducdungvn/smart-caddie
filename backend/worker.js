@@ -110,31 +110,39 @@ export default {
     content.push({ type: "text", text: prompt + (body.json ? "\n\nChỉ trả về JSON hợp lệ, không thêm chữ nào khác, không dùng ```." : "") });
     const model = (body.tier === "complex" && env.MODEL_VISION) || env.MODEL || "claude-sonnet-5-5";
 
-    let r;
-    try {
-      r = await fetch("https://api.anthropic.com/v1/messages", {
-        method: "POST",
-        headers: { "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-        body: JSON.stringify({
-          model, max_tokens: images.length ? 4000 : 2000,
-          system: body.lang === "en"
-            ? "You are a golf caddie assistant. Reply in English. When reading a scorecard photo: read every cell carefully, never invent numbers; mark unsure cells as unsure."
-            : "Bạn là trợ lý caddie golf, trả lời tiếng Việt. Khi đọc ảnh bảng điểm: đọc cẩn thận từng ô, không bịa số; ô không chắc thì đánh dấu là chưa chắc.",
-          messages: [{ role: "user", content }],
-        }),
-      });
-    } catch (e) {
-      return json({ error: "upstream_network" }, 502, cors);
+    // body.web: cho Claude tìm kiếm web (tìm thông tin sân mới). Cần bật Web search trong Claude Console (Settings → Privacy).
+    const areq = {
+      model, max_tokens: images.length || body.web ? 4000 : 2000,
+      system: body.lang === "en"
+        ? "You are a golf caddie assistant. Reply in English. When reading a scorecard photo: read every cell carefully, never invent numbers; mark unsure cells as unsure."
+        : "Bạn là trợ lý caddie golf, trả lời tiếng Việt. Khi đọc ảnh bảng điểm: đọc cẩn thận từng ô, không bịa số; ô không chắc thì đánh dấu là chưa chắc.",
+      messages: [{ role: "user", content }],
+    };
+    if (body.web) areq.tools = [{ type: "web_search_20250305", name: "web_search", max_uses: 5 }];
+    let d, r, parts = [];
+    for (let turn = 0; turn < 3; turn++) {
+      try {
+        r = await fetch("https://api.anthropic.com/v1/messages", {
+          method: "POST",
+          headers: { "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+          body: JSON.stringify(areq),
+        });
+      } catch (e) {
+        return json({ error: "upstream_network" }, 502, cors);
+      }
+      if (!r.ok) {
+        let detail = "";
+        try { const e = await r.json(); detail = String((e.error && e.error.message) || "").slice(0, 200); } catch {}
+        console.log(JSON.stringify({ who, dev, upstream: r.status, detail }));
+        return json({ error: "upstream_" + r.status, detail }, 502, cors);
+      }
+      d = await r.json();
+      parts = parts.concat(d.content || []);
+      if (d.stop_reason !== "pause_turn") break;
+      areq.messages = areq.messages.concat([{ role: "assistant", content: d.content }]); // tìm kiếm dài: cho Claude làm tiếp
     }
-    if (!r.ok) {
-      let detail = "";
-      try { const e = await r.json(); detail = String((e.error && e.error.message) || "").slice(0, 200); } catch {}
-      console.log(JSON.stringify({ who, dev, upstream: r.status, detail }));
-      return json({ error: "upstream_" + r.status, detail }, 502, cors);
-    }
-    const d = await r.json();
-    const text = (d.content || []).filter(c => c.type === "text").map(c => c.text).join("\n");
-    console.log(JSON.stringify({ who, dev, model, imgKB: images.map(x => Math.round(x.length * 0.75 / 1024)), in: d.usage?.input_tokens, out: d.usage?.output_tokens, stop: d.stop_reason })); // theo dõi chi phí theo người + máy, không ghi nội dung
+    const text = parts.filter(c => c.type === "text").map(c => c.text).join(body.web ? "" : "\n");
+    console.log(JSON.stringify({ who, dev, model, web: !!body.web, searches: d.usage?.server_tool_use?.web_search_requests, imgKB: images.map(x => Math.round(x.length * 0.75 / 1024)), in: d.usage?.input_tokens, out: d.usage?.output_tokens, stop: d.stop_reason })); // theo dõi chi phí theo người + máy, không ghi nội dung
     return json({ text, stop: d.stop_reason, who, until }, 200, cors);
   },
 };

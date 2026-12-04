@@ -977,3 +977,63 @@ Phụ kiện còn thiếu:	Missing accessories:
 Thêm tên mới	Add a new name
 Tên nhóm mới	New group name
 Tên người chơi mới	New player name
+# ---- chữ mới v10 (tìm sân mới) ----
+🔎 Tìm sân mới	🔎 Find a new course
+✍️ Nhập tay	✍️ Enter manually
+Nhập tên sân (tiếng Việt hoặc tiếng Anh).	Enter the course name (Vietnamese or English).
+sẽ tìm trên internet scorecard, par, yard, chỉ số khó; bạn kiểm tra rồi bấm xác nhận để thêm vào danh sách.	will search the internet for the scorecard, par, yardage and stroke index; check it, then confirm to add it to the list.
+Chưa kết nối AI	AI not connected
+– em mở trang tìm kiếm để bạn tự xem scorecard rồi nhập tay.	– I'll open a search page so you can find the scorecard and enter it manually.
+Tên sân	Course name
+Tỉnh/thành (không bắt buộc)	Province/city (optional)
+VD: Sono Felice Hải Phòng	e.g. Sono Felice Hai Phong
+VD: Hải Phòng	e.g. Hai Phong
+🔎 Tìm trên mạng	🔎 Search online
+🌐 Mở Google tìm scorecard	🌐 Search Google for the scorecard
+✍️ Nhập tay từ scorecard	✍️ Enter manually from scorecard
+Mỗi lần tìm bằng AI tốn khoảng vài nghìn đồng phí Claude (gồm phí tìm kiếm web).	Each AI search costs a few cents in Claude fees (including web search).
+Nhập tên sân giúp em	Please enter a course name
+Đã có sân gần giống:	A similar course already exists:
+– bấm lần nữa nếu vẫn muốn tìm	– tap again to search anyway
+đang tìm trên mạng… (30–90 giây)	is searching online… (30–90 seconds)
+🔎 Tìm lại	🔎 Search again
+Chưa đọc được kết quả – thử lại	Could not read the result – try again
+🏌️ Đang đọc thông tin sân trên phiếu…	🏌️ Reading the course details on the card…
+🏌️ Lấy thông tin sân từ ảnh này	🏌️ Get course details from this photo
+😕 Chưa tìm thấy	😕 Not found
+chưa tìm được scorecard của	could not find a scorecard for
+🔎 Tìm với tên khác	🔎 Try another name
+✅ Bạn kiểm tra thông tin sân	✅ Please check the course details
+Tìm được trên internet –	Found on the internet –
+số liệu chưa được sân xác nhận	not confirmed by the course
+Đọc từ ảnh bảng điểm.	Read from the scorecard photo.
+Sửa ô nào chưa đúng, bỏ chọn tổ hợp không cần, rồi bấm	Fix anything wrong, untick combinations you don't need, then tap
+Đúng, thêm sân	Correct, add course
+Tên câu lạc bộ	Club name
+Thêm tổ hợp này	Add this combination
+Tên hiển thị	Display name
+Par 18 lỗ	Par (18 holes)
+Yard 18 lỗ	Yardage (18 holes)
+⚠️ chưa đủ 18 số	⚠️ not 18 numbers
+(tổng	(total
+Chỉ số khó (không bắt buộc)	Stroke index (optional)
+Tee (tên, tổng yard, rating/slope – mỗi tee một dòng)	Tees (name, total yards, rating/slope – one per line)
+✅ Đúng, thêm sân	✅ Correct, add course
+Không đúng – bỏ qua	Not right – skip
+Chưa đủ 18 par/yard hợp lệ:	Not enough valid par/yardage values:
+⛳ Đã thêm sân	⛳ Course added
+Bỏ qua (thiếu số liệu):	Skipped (missing data):
+Sân mới chỉ có trên máy này. Gửi cho	The new course is only on this phone. Send it to
+để bổ sung vào danh sách chung của mọi người:	to add it to everyone's shared list:
+📤 Gửi	📤 Send to
+bổ sung vào danh sách chung	for the shared list
+Xong	Done
+🆕 Sân do bạn thêm ngày	🆕 Course you added on
+Xoá sân này	Delete this course
+Sân đã có trận trong lịch sử – không xoá được	This course has rounds in history – cannot delete
+🏌️ Sân trên phiếu	🏌️ The course on the card
+– chưa có trong danh sách	– is not in the list yet
+không có trong danh sách?	isn't in the list?
+chưa có trong danh sách – bấm 🔎 Tìm sân mới	is not in the list – tap 🔎 Find a new course
+Sono Felice – Ocean/River	Sono Felice – Ocean/River
+Par 71, yard từng lỗ (tee Trắng), chỉ số khó theo GolfPass (sân River/Ocean); chỉ số khó lỗ 18 GolfPass bỏ trống – suy ra = 16. Rating/slope tee Xanh 71.5/139 theo vHandicap (ghi tên OceanRiver); Black/White theo dòng Metrics của GolfPass. Hole19 ghi một bảng khác (par 72, 6.634 yd tee Black) – chưa rõ thứ tự 2 sân 9 lỗ, cần bảng điểm in của sân để xác nhận.	Par 71, hole yardages (White) and stroke index from GolfPass (River/Ocean); GolfPass leaves hole 18's index blank – inferred as 16. Blue rating/slope 71.5/139 from vHandicap (named OceanRiver); Black/White from GolfPass's Metrics row. Hole19 shows a different card (par 72, 6,634 yd Black) – the order of the two nines is unclear; confirm with the printed scorecard.

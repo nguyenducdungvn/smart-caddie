@@ -7,7 +7,7 @@ V = sys.argv[1] if len(sys.argv) > 1 else "1.0.0"
 NAME, SHORT, DOMAIN = "Smart Personal Caddie", "Smart Caddie", "caddie.gieomamsuckhoe.com"
 SRC = [("/*COURSES*/", "src/courses.js"), ("/*SAMPLES*/", None), ("/*QR*/", "src/vendor/qrcode-generator-1.4.4.min.js"),
        ("/*APP*/", "src/app.js"), ("/*FEAT*/", "src/features.js"), ("/*V4*/", "src/v4.js"), ("/*V5*/", "src/v5.js"),
-       ("/*V6*/", "src/v6.js"), ("/*V7*/", "src/v7.js"), ("/*V8*/", "src/v8.js"), ("/*V9*/", "src/v9.js")]
+       ("/*V6*/", "src/v6.js"), ("/*V7*/", "src/v7.js"), ("/*V8*/", "src/v8.js"), ("/*V9*/", "src/v9.js"), ("/*V10*/", "src/v10.js")]
 h = open("src/shell.html", encoding="utf8").read()
 for k, f in SRC:
     # Không đưa bảng điểm thật (tên người PHATECO) vào bản cho khách ngoài

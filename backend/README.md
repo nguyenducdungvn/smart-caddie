@@ -46,3 +46,8 @@ Xem nhật ký: Worker → Logs (Real-time) – mỗi lượt đọc ảnh ghi n
 - Còn ≤ 7 ngày: app nhắc ở Tổng quan và trong Cài đặt → Kết nối AI (app biết hạn sau lần dùng AI gần nhất).
 - `/stats` có thêm `han_dung`, `het_han`, `xin_gia_han`.
 - Máy chủ nhận `lang` từ app: giao diện tiếng Anh → Claude trả lời tiếng Anh.
+
+## Tìm sân mới trên mạng (cập nhật 04/12/2026 – app 6.5.0 / Smart 1.4.0)
+- App gửi `web: true` khi người dùng bấm **🔎 Tìm sân mới → Tìm trên mạng**; máy chủ thêm công cụ `web_search_20250305` (tối đa 5 lượt tìm mỗi lần) và tự cho Claude làm tiếp khi gặp `pause_turn`.
+- **Phải bật Web search** cho tổ chức trên Claude Console: platform.claude.com → Settings → Privacy (mục Web search) → bật. Chưa bật thì app báo lỗi `upstream_400` kèm lý do.
+- Phí: Anthropic tính thêm phí mỗi lượt tìm kiếm web (xem bảng giá trên Console) ngoài phí token; Logs ghi `web` và `searches` để theo dõi.

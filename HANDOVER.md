@@ -1,4 +1,4 @@
-# Smart Personal Caddie – bàn giao (bản 3, 04/12/2026)
+# Smart Personal Caddie – bàn giao (bản 4, 04/12/2026)
 
 Nhánh thương mại của PHATECO Golf Caddie cho khách cá nhân (không phải sếp PHATECO). Tài liệu đầy đủ về kiến trúc, dữ liệu sân, kinh nghiệm: HANDOVER.md của repo `ptc-golf-caddie`.
 
@@ -33,3 +33,8 @@ Nhánh thương mại của PHATECO Golf Caddie cho khách cá nhân (không ph�
 - Worker mới: `ACCESS_CODES` = `khach1:MA:2027-01-31` (ngày hết hạn tuỳ chọn). Gia hạn = sửa ngày, giữ mã. Chi tiết: backend/README.md cuối tệp.
 - Kiểm thử: `python3 ../ptc-golf-caddie/tools/guide/test_v9.py . smart` (40/40 đạt).
 - Chi tiết đầy đủ + so sánh với vHandicap: HANDOVER.md của ptc-golf-caddie mục 3h.
+
+## Bản 1.4.0 (04/12/2026)
+- Đồng bộ PHATECO 6.5.0 (`src/v10.js`): **Tìm sân mới** bằng AI + tìm kiếm web hoặc đọc từ ảnh bảng điểm → người dùng xác nhận → tự thêm (email gửi ndd.phateco@gmail.com để đưa vào danh sách chung); thêm sân Sono Felice.
+- Khóa riêng của khách cũng tìm web được; câu trả lời tiếng Anh áp dụng cả khi dùng khóa riêng.
+- Cần bật Web search trên Claude Console cho tài khoản chạy Worker. Chi tiết: HANDOVER.md của ptc-golf-caddie mục 3i.

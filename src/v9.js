@@ -20,9 +20,9 @@ AI_MSG.own_key_bad="Khóa Claude API không đúng hoặc đã bị thu hồi";
 function appLang(){return window.LANG||"vi"}
 aiPost=function(url,payload,onP){return new Promise(function(ok,no){
   if(navigator.onLine===false){no({code:"offline"});return}
-  payload.lang=appLang();
+  payload.lang=appLang();if(window._aiWeb)payload.web=true;
   var body=JSON.stringify(payload),x=new XMLHttpRequest();x.open("POST",url);x.setRequestHeader("Content-Type","application/json");
-  x.timeout=Math.min(240000,70000+Math.round(body.length/8));
+  x.timeout=payload.web?200000:Math.min(240000,70000+Math.round(body.length/8));
   if(onP&&x.upload){x.upload.onprogress=function(e){if(e.lengthComputable)onP("up",Math.round(e.loaded/e.total*100),e.total)};x.upload.onload=function(){onP("wait")}}
   x.onload=function(){var d=null;try{d=JSON.parse(x.responseText)}catch(e){}
     if(d&&(d.until!==undefined||d.who)&&S.ai){S.ai.until=d.until||"";S.ai.who=d.who||"";S.ai.expired=d.error=="expired";save()}
