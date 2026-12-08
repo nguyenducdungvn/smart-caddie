@@ -614,7 +614,7 @@ setInterval(function(){if(S&&S.focus&&S.focus.on&&Date.now()>=S.focus.until){S.f
 function focusBar(){var d=new Date(S.focus.until);return'<div class="fbar">🎯 <b>Chế độ tập trung</b> · tự tắt lúc '+pad(d.getHours())+':'+pad(d.getMinutes())+' <button class="btn sm" data-a="focusToggle">Về bình thường</button></div>'}
 
 /* ---------- Đánh giá sau trận & ủng hộ ---------- */
-var PAYEE={bank:"BIDV",bin:"970418",acc:"3210256468",name:"Nguyễn Đức Dũng",app:"bidv"};
+var PAYEE={bank:"SHB",bin:"970443",acc:"0983041223",name:"Nguyễn Đức Dũng",app:"shb"};
 var BANKAPPS=[["bidv","BIDV SmartBanking"],["icb","VietinBank iPay"],["mb","MB Bank"],["acb","ACB ONE"],["ocb","OCB OMNI"]];
 function tlv(id,v){v=String(v);return id+(v.length<10?"0":"")+v.length+v}
 function crc16(s){var c=0xFFFF,b=new TextEncoder().encode(s);for(var i=0;i<b.length;i++){c^=b[i]<<8;for(var j=0;j<8;j++){c=(c&0x8000)?((c<<1)^0x1021):(c<<1);c&=0xFFFF}}return("000"+c.toString(16).toUpperCase()).slice(-4)}
