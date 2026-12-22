@@ -1,6 +1,6 @@
-/* ===== v9 (04/12/2026): điều kiện hiện lời mời ủng hộ, hạn dùng mã kết nối AI + nút xin gia hạn, rà soát ===== */
+/* ===== v9 (04/12/2026): điều kiện hiện lời mời chia sẻ, hạn dùng mã kết nối AI + nút xin gia hạn, rà soát ===== */
 
-/* ---------- 1. Lời mời ủng hộ: mặc định chỉ hiện khi Caddie (ứng dụng) "Rất hài lòng" VÀ trận đấu từ "Hài lòng" trở lên ---------- */
+/* ---------- 1. Lời mời chia sẻ: mặc định chỉ hiện khi Caddie (ứng dụng) "Rất hài lòng" VÀ trận đấu từ "Hài lòng" trở lên ---------- */
 RATE1=[["1","😕","Chưa như ý"],["2","🙂","Tạm ổn"],["3","😊","Hài lòng"],["4","🤩","Tuyệt vời"]];
 /* tipLv: "4" = mặc định (Caddie Rất hài lòng + trận ≥ Hài lòng) · "3" = Caddie từ Hài lòng trở lên (trận bất kỳ) */
 function tipOk(R){var lv=+(me().tipLv||4);return lv>=4?(R.b>=4&&R.a>=3):(R.b>=3)}
@@ -55,8 +55,7 @@ var _vHome9=vHome;vHome=function(){var h=_vHome9(),d=aiDays();
 A.aiTest=function(x,b){b.textContent="Đang kiểm tra…";aiAsk("Trả lời đúng một từ: OK",{quiet:1}).then(function(){if(S.ai)S.ai.expired=false;save();toast(AI_NAME+" đã sẵn sàng");render();var bt=document.querySelector('[data-a="aiTest"]');if(bt)bt.textContent="✅ Kết nối tốt"},function(e){b.textContent="❌ "+aiMsg(e);if(e&&e.code=="expired")render()})};
 
 /* ---------- 3. Rà soát ---------- */
-/* Tiền tip hiển thị theo đơn vị đã lưu (VND hoặc USD qua PayPal) */
-fbList=function(){var f=(S.feedback||[]).filter(function(x){return x.pid==S.cur});if(!f.length)return'<p class="mu small">Chưa có.</p>';return f.slice(-5).reverse().map(function(x){return'<div class="li"><div>'+fdate(x.date)+' · trận '+RATE1[x.game-1][2]+' · app '+RATE2[x.app-1][2]+(x.tip?' · ☕ '+(x.cur=="USD"?"$"+x.tip:x.tip.toLocaleString("vi-VN")+"đ"):"")+(x.txt?'<small>'+esc(x.txt)+'</small>':"")+'</div></div>'}).join("")};
+fbList=function(){var f=(S.feedback||[]).filter(function(x){return x.pid==S.cur});if(!f.length)return'<p class="mu small">Chưa có.</p>';return f.slice(-5).reverse().map(function(x){return'<div class="li"><div>'+fdate(x.date)+' · trận '+RATE1[x.game-1][2]+' · app '+RATE2[x.app-1][2]+(x.txt?'<small>'+esc(x.txt)+'</small>':"")+'</div></div>'}).join("")};
 /* HDC ước tính: dùng rating/slope của ĐÚNG tee đã đánh (trước đây luôn dùng tee Trắng → lệch với vHandicap khi sếp đánh tee Xanh).
    Rating/slope tee Xanh bổ sung theo vHandicap (ảnh màn hình lịch sử trận, tra 04/12/2026): Vân Trì AB 72/143 (khớp dữ liệu cũ),
    BRG Ruby Tree AB 71.6/134, Dragon B+C 72.1/134, Vinpearl Hải Phòng Marsh 73.9/141, Silk Path 73.9/147 (khớp dữ liệu cũ). */
