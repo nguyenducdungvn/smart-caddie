@@ -120,6 +120,6 @@ var _vl5=vLive;vLive=function(){var h=_vl5();if(S.live)return h;
 var _vl6=vLive;vLive=function(){var h=_vl6();if(!S.live||focusOn())return h;return h.replace('<div class="nav2">','<button class="btn g" data-a="allPar">Điền par cho người chưa nhập ở lỗ này</button><div class="nav2">')};
 A.allPar=function(){var L=S.live,par=course(L.cid).par[L.i];L.pl.forEach(function(p){if(p.s[L.i]==null)p.s[L.i]=par});render()};
 
-/* ---------- lời mời ủng hộ: mặc định mỗi trận khi chọn “Rất hài lòng” ---------- */
+/* ---------- lời mời chia sẻ: mặc định mỗi trận khi chọn “Rất hài lòng” ---------- */
 function tipAllowed(){var p=me();if(p.tipOn==="0")return false;if(p.tipOn==="14")return Date.now()-(S.lastTipAsk||0)>14*864e5;return true}
 var _ep5=A.editProf;A.editProf=function(){_ep5();var s=document.querySelector('#modal select[name="tipOn"]');if(s){s.innerHTML='<option value="1">Mỗi trận (khi sếp chọn “Rất hài lòng”)</option><option value="14">Tối đa 1 lần mỗi 14 ngày</option><option value="0">Không hiện</option>';s.value=me().tipOn||"1"}};

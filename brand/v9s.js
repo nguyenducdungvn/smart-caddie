@@ -1,4 +1,4 @@
-/* ===== Smart Caddie v9 (04/12/2026): 2 ngôn ngữ, tip PayPal (tiếng Anh), khóa Claude API riêng của khách, xin gia hạn mã ===== */
+/* ===== Smart Caddie v9 (04/12/2026): 2 ngôn ngữ, khóa Claude API riêng của khách, xin gia hạn mã ===== */
 var LANG_KEY="smart-caddie-lang";
 var LANG=(function(){var v=null;try{v=localStorage.getItem(LANG_KEY)}catch(e){}if(v=="vi"||v=="en")return v;return/^vi/i.test(navigator.language||"vi")?"vi":"en"})();
 window.LANG=LANG;
@@ -6,7 +6,6 @@ function isEN(){return LANG=="en"}
 function setLang(l){try{localStorage.setItem(LANG_KEY,l)}catch(e){}location.reload()}
 A.setLang=function(x){setLang(x)};
 CONTACT_EMAIL="ndd.phateco@gmail.com";
-var PAYPAL_EMAIL="ndd.phateco@gmail.com";
 
 /* ---------- Nút đổi ngôn ngữ ở đầu trang + trong Cài đặt ---------- */
 (function(){function put(){var hd=document.querySelector("header");if(!hd||document.getElementById("langBtn"))return;var b=document.createElement("button");b.id="langBtn";b.className="fb";b.title=isEN()?"Tiếng Việt":"English";b.textContent=isEN()?"VI":"EN";b.style.cssText="margin-left:auto;padding:7px 9px;font-weight:700";var fb=document.getElementById("focusBtn");if(fb)fb.style.marginLeft="0";
@@ -68,24 +67,3 @@ var _vAiSetS=vAiSet;vAiSet=function(){var a=S.ai||{},own=a.mode=="own";
    '<p class="mu small">Trạng thái: '+(k?"đã nhập khóa riêng":"chưa nhập khóa")+'</p></div>'};
 var _vHomeS=vHome;vHome=function(){return _vHomeS()};
 
-/* ---------- Tip qua PayPal khi giao diện tiếng Anh ---------- */
-var _tipSheetVN=tipSheet;
-tipSheet=function(amt){if(!isEN()||UI.vnTip)return _tipSheetVN(amt);UI.ptip=amt;
-  var opts=[[3,"☕ $3","A coffee"],[5,"☕☕ $5","Coffee for the group"],[10,"🥪 $10","Breakfast before the round"]];
-  var h='<div class="sheet tipS"><h2>🤩 Thank you so much!</h2><p>Your “Very satisfied” rating made my day. Smart Caddie is built and looked after by <b>Dũng</b> in his spare time.</p><p>If the app helps your game, you can <b>buy Dũng a coffee</b> via PayPal. <i>Completely optional</i> – your kind rating is already a reward.</p>'+
-   '<div class="amts">'+opts.map(function(a){return'<button class="'+(amt==a[0]?"on":"")+'" data-a="ppAmt" data-x="'+a[0]+'"><b>'+a[1]+'</b><small>'+a[2]+'</small></button>'}).join("")+'<button class="'+(amt&&opts.every(function(a){return a[0]!=amt})?"on":"")+'" data-a="ppAmt" data-x="custom"><b>✍️ Your choice</b><small>Enter amount</small></button></div>';
-  if(UI.ppCustom)h+='<label>Amount (USD)<input id="ppIn" inputmode="decimal" placeholder="e.g. 7" value="'+(amt||"")+'"></label><button class="btn g" data-a="ppCustomOk">Confirm amount</button>';
-  if(amt){var url="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business="+encodeURIComponent(PAYPAL_EMAIL)+"&item_name="+encodeURIComponent("Coffee for Smart Caddie developer")+"&amount="+amt.toFixed(2)+"&currency_code=USD&no_shipping=1";
-    h+='<div class="tip"><b>$'+amt.toFixed(2)+' USD</b> → PayPal: '+PAYPAL_EMAIL+'</div><a class="btn big" target="_blank" rel="noopener" href="'+url+'">💙 Pay with PayPal</a>'+
-    '<p class="mu small">Prefer the PayPal app? Choose “Send” and paste this email:</p><button class="btn g" data-a="ppCopy">📋 Copy PayPal email</button>'+
-    '<button class="btn g" data-a="ppDone">I have sent it ✓</button>'}
-  h+='<button class="lnk" data-a="vnTip">🇻🇳 Vietnamese bank transfer (VietQR) instead</button><button class="btn g big" data-a="tipLater">Thanks, maybe next time 😊</button></div>';
-  var m=$("#modal");m.innerHTML=h;m.className="on"};
-A.ppAmt=function(x){if(x=="custom"){UI.ppCustom=1;tipSheet(UI.ptip);return}UI.ppCustom=0;tipSheet(+x)};
-A.ppCustomOk=function(){var v=parseFloat(String($("#ppIn").value||"").replace(",","."));if(!v||v<1||v>500){toast("Please enter an amount between $1 and $500");return}tipSheet(Math.round(v*100)/100)};
-A.ppCopy=function(){var t=PAYPAL_EMAIL;try{navigator.clipboard.writeText(t).then(function(){toast("Copied "+t)},function(){toast(t)})}catch(e){toast(t)}};
-A.ppDone=function(){if(S.feedback&&S.feedback.length){var f=S.feedback[S.feedback.length-1];f.tip=UI.ptip;f.cur="USD"}save();$("#modal").innerHTML='<div class="sheet"><h2>💛 Thank you!</h2><p>Your support keeps Smart Caddie improving. Wishing you good health and great rounds!</p><button class="btn big" data-a="closeSheet">Close</button></div>'};
-A.vnTip=function(){UI.vnTip=1;_tipSheetVN(null)};
-var _cs9=closeSheet;closeSheet=function(){UI.vnTip=0;UI.ppCustom=0;UI.tipCustom=0;_cs9()};
-A.closeSheet=function(){closeSheet()};
-A.previewTip=function(){UI.vnTip=0;tipSheet(null)};

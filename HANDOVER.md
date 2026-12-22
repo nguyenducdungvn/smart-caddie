@@ -16,7 +16,7 @@ Nhánh thương mại của PHATECO Golf Caddie cho khách cá nhân (không ph�
 - DNS (Cloudflare, tài khoản nddzungx@gmail.com): `CNAME caddie → nguyenducdungvn.github.io`, **DNS only** (mây xám) để GitHub cấp chứng chỉ HTTPS.
 
 ## Còn tồn tại
-- Lời mời ủng hộ: giữ như PHATECO (đã chốt 03/12); tiếng Anh dùng PayPal (ndd.phateco@gmail.com) – chưa thử thanh toán thật.
+- Lời mời chia sẻ cho một người bạn quan tâm: giống bản PHATECO (22/12/2026, thay lời mời cà phê; không còn số tài khoản, mã QR, PayPal).
 - Học & hướng dẫn, dữ liệu sân dùng chung với PHATECO.
 
 ## Bản 1.2.0 (03/12/2026)
@@ -28,7 +28,7 @@ Nhánh thương mại của PHATECO Golf Caddie cho khách cá nhân (không ph�
 
 ## Bản 1.3.0 (04/12/2026)
 - Đồng bộ PHATECO 6.4.0 (`src/v9.js`): tip chỉ hiện khi Caddie *Rất hài lòng* + trận ≥ *Hài lòng*; hạn dùng mã + nút **Xin gia hạn** (email ndd.phateco@gmail.com / SMS / Zalo + `/renew`); HDC theo đúng tee.
-- `brand/v9s.js`: **EN/VI** (nút đầu trang + thẻ Ngôn ngữ ở Mục khác, nhớ lựa chọn, mặc định theo ngôn ngữ máy); **tip PayPal** khi tiếng Anh ($3/$5/$10/tự nhập, vẫn có VietQR); **khóa Claude API riêng của khách** (chỉ lưu trên máy, không vào sao lưu, gọi thẳng api.anthropic.com, chọn model).
+- `brand/v9s.js`: **EN/VI** (nút đầu trang + thẻ Ngôn ngữ ở Mục khác, nhớ lựa chọn, mặc định theo ngôn ngữ máy); **khóa Claude API riêng của khách** (chỉ lưu trên máy, không vào sao lưu, gọi thẳng api.anthropic.com, chọn model).
 - `brand/i18n.js` + `brand/en.tsv`: lớp dịch theo từ điển cụm, chèn sau bước đổi xưng hô trong `build.py`. Thêm chữ mới → thêm dòng vào en.tsv → build lại.
 - Worker mới: `ACCESS_CODES` = `khach1:MA:2027-01-31` (ngày hết hạn tuỳ chọn). Gia hạn = sửa ngày, giữ mã. Chi tiết: backend/README.md cuối tệp.
 - Kiểm thử: `python3 ../ptc-golf-caddie/tools/guide/test_v9.py . smart` (40/40 đạt).

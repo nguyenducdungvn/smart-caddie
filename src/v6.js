@@ -1,4 +1,4 @@
-/* ===== v6 (03/12/2026): sửa ô thêm tên, mức đánh giá để mời ủng hộ, xưng hô "phát triển", màn xác nhận kết quả đọc ảnh ===== */
+/* ===== v6 (03/12/2026): sửa ô thêm tên, mức đánh giá để mời chia sẻ, xưng hô "phát triển", màn xác nhận kết quả đọc ảnh ===== */
 function norm(s){return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/gi,"d").toLowerCase().replace(/^(anh|a\.?|chi|c\.?|ong|ba|mr\.?|ms\.?|sep)\s+/,"").trim()}
 function lev(a,b){var m=[],i,j;for(i=0;i<=b.length;i++)m[i]=[i];for(j=0;j<=a.length;j++)m[0][j]=j;for(i=1;i<=b.length;i++)for(j=1;j<=a.length;j++)m[i][j]=Math.min(m[i-1][j-1]+(b[i-1]==a[j-1]?0:1),m[i][j-1]+1,m[i-1][j]+1);return m[b.length][a.length]}
 function knownNames(){var s={};mine("friends").forEach(function(f){s[f.n]=1});S.rounds.forEach(function(r){r.pl.forEach(function(p){s[p.n]=1})});return Object.keys(s)}
@@ -11,9 +11,8 @@ A.formAddName=function(k,b){var i=b.previousElementSibling,v=(i.value||"").trim(
 
 /* ---------- xưng hô ---------- */
 function devCall(){var y=+me().birth||1969;return y<DUNG_YEAR?"em Dũng":y>DUNG_YEAR?"anh Dũng":"Dũng"}
-var _ts6=tipSheet;tipSheet=function(amt){_ts6(amt);var m=$("#modal");m.innerHTML=m.innerHTML.replace(/PHATECO Caddie do <b>[^<]*<\/b> tự làm và chăm chút ngoài giờ/,"PHATECO Caddie do <b>"+devCall()+"</b> phát triển và chăm chút ngoài giờ")};
 
-/* ---------- mời ủng hộ: chọn mức đánh giá ---------- */
+/* ---------- mời chia sẻ: chọn mức đánh giá ---------- */
 function tipLevel(){return+(me().tipLv||4)}
 A.rateSend=function(){var R=UI.rate;if(!R.a||!R.b){toast("Sếp chọn giúp em cả hai mục ạ");return}
   S.feedback=S.feedback||[];S.feedback.push({rid:R.rid,pid:S.cur,date:today(),game:R.a,app:R.b,txt:($("#fbTxt").value||"").trim()});save();
@@ -22,7 +21,7 @@ A.rateSend=function(){var R=UI.rate;if(!R.a||!R.b){toast("Sếp chọn giúp em 
   $("#modal").innerHTML='<div class="sheet"><h2>🙏 Cảm ơn sếp</h2><p>'+msg+'</p><button class="btn big" data-a="closeSheet">Đóng</button></div>'};
 A.editProf=function(){var p=me();if(!p.tipLv)p.tipLv="4";
   form("Cài đặt người dùng",[{k:"name",l:"Tên hiển thị"},{k:"birth",l:"Năm sinh",t:"number"},{k:"beforeTet",l:"Sinh trước Tết âm lịch năm đó?",t:"select",o:[["0","Không"],["1","Có"]]},{k:"hcp",l:"Điểm HDC hiện tại",t:"number"},{k:"goal",l:"Mục tiêu điểm/trận",t:"number"},{k:"tee",l:"Tee hay đánh",t:"select",o:[["W","Trắng"],["Blue","Xanh"],["Red","Đỏ"],["Gold","Vàng"]]},
-   {k:"tipOn",l:"Lời mời ủng hộ sau trận",t:"select",o:[["1","Mỗi trận"],["14","Tối đa 1 lần mỗi 14 ngày"],["0","Không hiện"]]},{k:"tipLv",l:"Hiện lời mời khi sếp đánh giá",t:"select",o:[["4","Chỉ khi “Rất hài lòng”"],["3","Từ “Hài lòng” trở lên"]]},{k:"photo",l:"Ảnh đại diện",t:"photo"}],p,
+   {k:"tipOn",l:"Lời mời chia sẻ sau trận",t:"select",o:[["1","Mỗi trận"],["14","Tối đa 1 lần mỗi 14 ngày"],["0","Không hiện"]]},{k:"tipLv",l:"Hiện lời mời khi sếp đánh giá",t:"select",o:[["4","Chỉ khi “Rất hài lòng”"],["3","Từ “Hài lòng” trở lên"]]},{k:"photo",l:"Ảnh đại diện",t:"photo"}],p,
   function(o){if(!o.name){toast("Cần nhập tên");return false}if(o.birth&&(o.birth<1920||o.birth>2015)){toast("Năm sinh chưa đúng");return false}for(var k in o)if(k!="photo")p[k]=o[k];if(o.photo)p.photo=o.photo;p.demo=false},null)};
 
 /* ---------- Ghi bảng điểm: chọn trận đã lên kế hoạch + bảng xác nhận ---------- */
